@@ -1776,6 +1776,8 @@
   "ios.ui.details": "세부 정보",
   "ios.ui.discardChanges": "변경 사항 취소",
   "ios.ui.discardChangesTitle": "변경 사항을 취소할까요?",
+  "ios.ui.donateLink": "후원 링크",
+  "ios.ui.donateTitle": "포트 제작을 응원해 주세요",
   "ios.ui.done": "완료",
   "ios.ui.doubleTapToSelect": "두 번 탭하여 선택",
   "ios.ui.emptyLibraryGuide": "Mac 또는 PC의 NX2Apple에서 게임을 전송하거나 설정에서 게임 데이터 폴더를 선택하세요.",

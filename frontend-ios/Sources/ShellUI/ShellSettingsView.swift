@@ -62,6 +62,8 @@ enum ShellSettingsRows {
 /// Native grouped settings for shell-wide defaults; per-game choices retain precedence.
 struct ShellSettingsView: View {
     @Environment(\.shellNativeBars) private var nativeBars
+    @Environment(\.openURL) private var openURL
+    private static let donationURL = URL(string: "https://longtran9xx.github.io/donate/")!
     var store: ShellSettingsStore = .current
     var actions: ShellActions
     var players: [ShellPlayerProfile] = [ShellPlayerProfile(id: ShellPlayerProfile.defaultID, slot: 1, name: "")]
@@ -100,6 +102,28 @@ struct ShellSettingsView: View {
                                 .shellTarget("shs.close", action: onClose)
                         }
                     }.id("shs.top")
+                }
+
+                Section {
+                    Button {
+                        _ = openURL(Self.donationURL)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Label(ShellStrings.text("Support my port"), systemImage: "heart.fill")
+                                .labelStyle(SettingsRowLabelStyle())
+                            Spacer(minLength: 8)
+                            Text(ShellStrings.text("Donate link"))
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "arrow.up.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("shellSettings.donate")
+                    .shellTarget("shs.donate") { _ = openURL(Self.donationURL) }
                 }
 
                 if let onOpenPlayers {

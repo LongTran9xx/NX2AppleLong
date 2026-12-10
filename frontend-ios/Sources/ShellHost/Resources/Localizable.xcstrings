@@ -57,6 +57,12 @@
             "value": "”%@” är ingen DM_-växel."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"%@\" is not a DM_ switch."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -119,6 +125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ (från Inställningar)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (từ Cài đặt)"
           }
         },
         "zh-Hans": {
@@ -185,6 +197,12 @@
             "value": "%@ förekommer två gånger i launcher.json."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ appears twice in launcher.json."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -247,6 +265,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kunde inte startas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ could not be launched."
           }
         },
         "zh-Hans": {
@@ -313,6 +337,12 @@
             "value": "%@ har ett felaktigt eller saknat värde vid ”%@”."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has a wrong or missing value at \"%@\"."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -375,6 +405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ saknar ”%@” (i %@)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no \"%@\" (in %@)."
           }
         },
         "zh-Hans": {
@@ -441,6 +477,12 @@
             "value": "%@ saknar ”%@”."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no \"%@\"."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -503,6 +545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ har ingen game.manifest.json."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has no game.manifest.json."
           }
         },
         "zh-Hans": {
@@ -569,6 +617,12 @@
             "value": "%@ har samma titel-ID %@ som %@, som används i stället."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has the same title ID %@ as %@, which is used instead."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -631,6 +685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ har den okända typen ”%@”."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has the unknown kind \"%@\"."
           }
         },
         "zh-Hans": {
@@ -697,6 +757,12 @@
             "value": "%@ träffar"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hits"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -759,6 +825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ är ett val utan [value, label]-alternativ."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is a choice without [value, label] options."
           }
         },
         "zh-Hans": {
@@ -825,6 +897,12 @@
             "value": "%@ är ett intervall utan min, max och step."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is a range without min, max and step."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -887,6 +965,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ finns inte i spelets mapp. Installera spelet igen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not in this game's folder. Install the game again."
           }
         },
         "zh-Hans": {
@@ -953,6 +1037,12 @@
             "value": "%@ är inte redo att startas."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not ready to launch."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1015,6 +1105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ är inte giltig JSON."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is not valid JSON."
           }
         },
         "zh-Hans": {
@@ -1081,6 +1177,12 @@
             "value": "%@, angiven i env.txt"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, set in env.txt"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1143,6 +1245,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld extrainnehåll"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld additional content packs"
           }
         },
         "zh-Hans": {
@@ -1209,6 +1317,12 @@
             "value": "%lld filer · %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld files · %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1271,6 +1385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 extrainnehåll"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 additional content pack"
           }
         },
         "zh-Hans": {
@@ -1337,6 +1457,12 @@
             "value": "1 fil · %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file · %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1399,6 +1525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ett spel körs redan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A game is already running."
           }
         },
         "zh-Hans": {
@@ -1465,6 +1597,12 @@
             "value": "Adress: %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1527,6 +1665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lägger till denna adress i %@.txt och laddar om fusk."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds this address to %@.txt and reloads cheats."
           }
         },
         "zh-Hans": {
@@ -1593,6 +1737,12 @@
             "value": "Alltid på"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always on"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1652,6 +1802,12 @@
           }
         },
         "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amiibo"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Amiibo"
@@ -1721,6 +1877,12 @@
             "value": "En amiibo ligger redan på läsaren"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amiibo already on the reader"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1783,6 +1945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "En annan enhet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device"
           }
         },
         "zh-Hans": {
@@ -1849,6 +2017,12 @@
             "value": "Tillämpa"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -1911,6 +2085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det gick inte att fastställa spelets bygg-ID."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build ID could not be determined for this game."
           }
         },
         "zh-Hans": {
@@ -1977,6 +2157,12 @@
             "value": "Spelet kan inte läsas"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't read this game"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2039,6 +2225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avbryt"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
         "zh-Hans": {
@@ -2105,6 +2297,12 @@
             "value": "Ändrat"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2167,6 +2365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fusknamn"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheat name"
           }
         },
         "zh-Hans": {
@@ -2233,6 +2437,12 @@
             "value": "Fusk"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheats"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2295,6 +2505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Välj datatyp och ange ett startvärde för att söka i spelminnet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a data type and enter a starting value to scan game memory."
           }
         },
         "zh-Hans": {
@@ -2361,6 +2577,12 @@
             "value": "Välj en plats utanför sparmappen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a destination outside the save folder."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2423,6 +2645,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Välj mappen som innehåller romfs.img (eller spelets titel-ID-mapp) på den här enheten, en extern enhet eller iCloud Drive."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the folder holding romfs.img (or the game's title ID folder) on this device, an external drive, or iCloud Drive."
           }
         },
         "zh-Hans": {
@@ -2489,6 +2717,12 @@
             "value": "Stäng det pågående spelet innan du ändrar sparfiler."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the running game before modifying saves."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2551,6 +2785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Handkontroll"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controller"
           }
         },
         "zh-Hans": {
@@ -2617,6 +2857,12 @@
             "value": "Handkontroll frånkopplad"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controller Disconnected"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2679,6 +2925,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontrollerlayout"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controller layout"
           }
         },
         "zh-Hans": {
@@ -2745,6 +2997,12 @@
             "value": "Det gick inte att ta bort fuskfilen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete the cheat file."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2807,6 +3065,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det gick inte att läsa in spelramverket eftersom signeringscertifikatet inte stämmer överens med appen. Installera om appen från datorn."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not load the game framework because the signing certificate does not match this app. Reinstall the app from your computer."
           }
         },
         "zh-Hans": {
@@ -2873,6 +3137,12 @@
             "value": "Kunde inte öppna filen"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open file"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -2935,6 +3205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunde inte spara fusk"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save cheat"
           }
         },
         "zh-Hans": {
@@ -3001,6 +3277,12 @@
             "value": "Kunde inte spara fuskinställningarna."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save cheat settings."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3063,6 +3345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunde inte spara fuskfilen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the cheat file."
           }
         },
         "zh-Hans": {
@@ -3129,6 +3417,12 @@
             "value": "Kunde inte skriva till %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not write to %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3191,6 +3485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Styrkors"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D-pad"
           }
         },
         "zh-Hans": {
@@ -3257,6 +3557,12 @@
             "value": "Minskat"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decreased"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3319,6 +3625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Standard"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
           }
         },
         "zh-Hans": {
@@ -3385,6 +3697,12 @@
             "value": "Klar"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3447,6 +3765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktivera alla fusk"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable All Cheats"
           }
         },
         "zh-Hans": {
@@ -3513,6 +3837,12 @@
             "value": "Ange ett giltigt värde för den valda typen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid value for the selected type."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3575,6 +3905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ange värde"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter value"
           }
         },
         "zh-Hans": {
@@ -3641,6 +3977,12 @@
             "value": "Lika med"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equals"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3703,6 +4045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exporterade %lld sparfiler som JKSV-arkiv."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exported %lld save files as a JKSV archive."
           }
         },
         "zh-Hans": {
@@ -3769,6 +4117,12 @@
             "value": "Exporterade 1 sparfil som JKSV-arkiv."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exported 1 save file as a JKSV archive."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3831,6 +4185,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Första sökning"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First Scan"
           }
         },
         "zh-Hans": {
@@ -3897,6 +4257,12 @@
             "value": "Spelet ”%@” hittades inte."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game \"%@\" was not found."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3959,6 +4325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelkod saknas"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game code missing"
           }
         },
         "zh-Hans": {
@@ -4025,6 +4397,12 @@
             "value": "Speldata för %@ i ”%@” har inte hämtats från iCloud Drive än. Hämta dem först i Filer och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game data for %@ in “%@” has not been downloaded from iCloud Drive yet. Download it in Files first, then try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4087,6 +4465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speldata för %@ ligger i undermappen ”%@”. Välj den inre mappen direkt så att spelet kan läsa sina filer."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game data for %@ is inside the subfolder “%@”. Choose that inner folder directly so the game can read its files."
           }
         },
         "zh-Hans": {
@@ -4153,6 +4537,12 @@
             "value": "Spelfilerna är skadade"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game files damaged"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4215,6 +4605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelmanifest saknas"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game manifest missing"
           }
         },
         "zh-Hans": {
@@ -4281,6 +4677,12 @@
             "value": "Spelet är pausat. Återanslut handkontrollen eller tryck på Återuppta för att fortsätta med pekkontroller."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game paused. Reconnect your controller or tap Resume to continue with touch controls."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4343,6 +4745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dölj"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
           }
         },
         "zh-Hans": {
@@ -4409,6 +4817,12 @@
             "value": "Håll in {-} och {+} för att avsluta"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold {-} and {+} to quit"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4471,6 +4885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ökat"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increased"
           }
         },
         "zh-Hans": {
@@ -4537,6 +4957,12 @@
             "value": "Slår ihop .nxpart-delfiler i den här appens mapp (%@ av %@)."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joining .nxpart split files in this app's folder (%@ of %@)."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4599,6 +5025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fortsätt hålla in för att avsluta"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep holding to quit"
           }
         },
         "zh-Hans": {
@@ -4665,6 +5097,12 @@
             "value": "Tangentbord"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4724,6 +5162,12 @@
           }
         },
         "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L3 / R3"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "L3 / R3"
@@ -4793,6 +5237,12 @@
             "value": "Senaste lokala säkerhetskopia: %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest local backup: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4855,6 +5305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starten avbröts."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch cancelled."
           }
         },
         "zh-Hans": {
@@ -4921,6 +5377,12 @@
             "value": "Starta spelet en gång för att slutföra föregående molnsynkronisering innan du importerar."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch this game once to finish syncing your previous cloud save before importing."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4983,6 +5445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det går inte att starta ännu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launching is not available yet."
           }
         },
         "zh-Hans": {
@@ -5049,6 +5517,12 @@
             "value": "Vänster spak"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left stick"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5111,6 +5585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manifestet stöds inte"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manifest not supported"
           }
         },
         "zh-Hans": {
@@ -5177,6 +5657,12 @@
             "value": "Minnessökning"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory Scanner"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5239,6 +5725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minnessökning…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory Scanner…"
           }
         },
         "zh-Hans": {
@@ -5305,6 +5797,12 @@
             "value": "Ändra"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modify"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5367,6 +5865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ändra värde"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modify Value"
           }
         },
         "zh-Hans": {
@@ -5433,6 +5937,12 @@
             "value": "Fler inställningar på startskärmen"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt thêm ở màn hình bắt đầu"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5492,6 +6002,12 @@
           }
         },
         "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NX2Apple"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "NX2Apple"
@@ -5561,6 +6077,12 @@
             "value": "Kräver inbakning"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs builder bake"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5623,6 +6145,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inget extrainnehåll"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No additional content"
           }
         },
         "zh-Hans": {
@@ -5689,6 +6217,12 @@
             "value": "Ingen amiibo på läsaren"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No amiibo on the reader"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5751,6 +6285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ingen speldata för %@ hittades i mappen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No game data for %@ was found in that folder."
           }
         },
         "zh-Hans": {
@@ -5817,6 +6357,12 @@
             "value": "Ingen speldata för dina installerade spel hittades i ”%@”. Välj en mapp som innehåller ett spels romfs.img."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No game data for your installed games was found in “%@”. Choose a folder containing a game's romfs.img."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5879,6 +6425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inget spel angavs i genvägslänken."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No game was specified in the shortcut link."
           }
         },
         "zh-Hans": {
@@ -5945,6 +6497,12 @@
             "value": "Inga matchande adresser hittades. Försök återställa sökningen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching addresses found. Try resetting the scan."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6007,6 +6565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inga sparfiler hittades i det valda objektet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No save files were found in the selected item."
           }
         },
         "zh-Hans": {
@@ -6073,6 +6637,12 @@
             "value": "Inget certifikat för sidoladdning har importerats."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sideload certificate is imported."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6135,6 +6705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ingen uppdateringsadress är inställd för appen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No update address is set up for this app."
           }
         },
         "zh-Hans": {
@@ -6201,6 +6777,12 @@
             "value": "Inga giltiga Atmosphere-fusk hittades i den filen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No valid Atmosphere cheats were found in that file."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6265,6 +6847,12 @@
             "value": "Inte en amiibo-dump"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not an amiibo dump"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6324,6 +6912,12 @@
           }
         },
         "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -6393,6 +6987,12 @@
             "value": "Av"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6455,6 +7055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "På"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
           }
         },
         "zh-Hans": {
@@ -6521,6 +7127,12 @@
             "value": "Endast externa spelframeworks i Documents/Frameworks kan signeras på den här enheten."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only external game frameworks in Documents/Frameworks can be signed on this device."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6583,6 +7195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bara slutet av loggen visas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the end of the log is shown."
           }
         },
         "zh-Hans": {
@@ -6649,6 +7267,12 @@
             "value": "Opacitet"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacity"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6711,6 +7335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelare %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player %@"
           }
         },
         "zh-Hans": {
@@ -6777,6 +7407,12 @@
             "value": "Spelare 1"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người chơi 1"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6839,6 +7475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Förbereder spelet…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing game…"
           }
         },
         "zh-Hans": {
@@ -6905,6 +7547,12 @@
             "value": "Avsluta"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6967,6 +7615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avsluta %@?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit %@?"
           }
         },
         "zh-Hans": {
@@ -7033,6 +7687,12 @@
             "value": "Ta bort %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7095,6 +7755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ta bort den aktuella amiibon eller vänta tills spelet har läst klart den innan du skannar en annan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the current amiibo or wait for the game to finish reading it before scanning another."
           }
         },
         "zh-Hans": {
@@ -7161,6 +7827,12 @@
             "value": "Byt namn på filen till det 16-siffriga bygg-ID:t (.txt) och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename the file to the 16-digit build ID (.txt) and try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7223,6 +7895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Återställ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
           }
         },
         "zh-Hans": {
@@ -7289,6 +7967,12 @@
             "value": "Återställde säkerhetskopian från %@. Din tidigare sparfil säkerhetskopierades först."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored the save backup from %@. Your previous save was backed up first."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7351,6 +8035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Återuppta"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
           }
         },
         "zh-Hans": {
@@ -7417,6 +8107,12 @@
             "value": "Höger spak"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right stick"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7479,6 +8175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Höger spak: dra här"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right stick: drag here"
           }
         },
         "zh-Hans": {
@@ -7545,6 +8247,12 @@
             "value": "Spara"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7607,6 +8315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spara som fusk"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as Cheat"
           }
         },
         "zh-Hans": {
@@ -7673,6 +8387,12 @@
             "value": "Sparfil importerad."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save imported."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7735,6 +8455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparfil importerad. Din tidigare sparfil säkerhetskopierades (%@)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save imported. Your previous save was backed up (%@)."
           }
         },
         "zh-Hans": {
@@ -7801,6 +8527,12 @@
             "value": "Sparåtgärden misslyckades: %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save operation failed: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7863,6 +8595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparade \"%@\" och uppdaterade fusk"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved \"%@\" and refreshed cheats"
           }
         },
         "zh-Hans": {
@@ -7929,6 +8667,12 @@
             "value": "Det går inte att spara fusk utan ett bygg-ID."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving cheats is unavailable without a build ID."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -7991,6 +8735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparar skärmbild…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving screenshot…"
           }
         },
         "zh-Hans": {
@@ -8057,6 +8807,12 @@
             "value": "Sökning %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8119,6 +8875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skanna amiibo…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan Amiibo…"
           }
         },
         "zh-Hans": {
@@ -8185,6 +8947,12 @@
             "value": "Söker i minnet…"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning memory…"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8247,6 +9015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skärmbilden sparades inte"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot not saved"
           }
         },
         "zh-Hans": {
@@ -8313,6 +9087,12 @@
             "value": "Skärmbild sparad i Filer"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot saved to Files"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8375,6 +9155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skärmbild sparad i Bilder"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot saved to Photos"
           }
         },
         "zh-Hans": {
@@ -8441,6 +9227,12 @@
             "value": "Angiven i env.txt"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set in env.txt"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8503,6 +9295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inställningslistan är skadad"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách cài đặt bị hỏng"
           }
         },
         "zh-Hans": {
@@ -8569,6 +9367,12 @@
             "value": "Inställningslista saknas"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiếu danh sách cài đặt"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8631,6 +9435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inställningslistan stöds inte"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách cài đặt không được hỗ trợ"
           }
         },
         "zh-Hans": {
@@ -8697,6 +9507,12 @@
             "value": "Shaderfilerna (msl) för det här spelet är ofullständiga eller överförs fortfarande. Vänta tills överföringen är klar eller skicka speldatan igen från NX2Apple."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader files (msl) for this game are incomplete or still transferring. Wait for transfer to complete or send the game data again from NX2Apple."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8759,6 +9575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shaderfilerna (msl) för det här spelet saknas i dess datamapp. Skicka eller kopiera speldatan igen från NX2Apple."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader files (msl) for this game are missing from its data folder. Send or copy the game data again from NX2Apple."
           }
         },
         "zh-Hans": {
@@ -8825,6 +9647,12 @@
             "value": "Shaderfilerna i den här speldatan (%@) matchar inte appens version (%@). Skicka eller kopiera uppdaterad speldata från NX2Apple."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader files in this game data (%@) do not match this app's version (%@). Send or copy updated game data from NX2Apple."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -8887,6 +9715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shaderfilerna i den här speldatan matchar inte appens version. Skicka eller kopiera uppdaterad speldata från NX2Apple."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader files in this game data do not match this app's version. Send or copy updated game data from NX2Apple."
           }
         },
         "zh-Hans": {
@@ -8953,6 +9787,12 @@
             "value": "Visar de första %@ av %@ träffar. Fortsätt filtrera för att begränsa."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing first %@ of %@ hits. Narrow down to refine."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9015,6 +9855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Storlek"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
           }
         },
         "zh-Hans": {
@@ -9081,6 +9927,12 @@
             "value": "Några filer för %@ kunde inte raderas."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some files of %@ could not be deleted."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9143,6 +9995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Byt A och B"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap A and B"
           }
         },
         "zh-Hans": {
@@ -9209,6 +10067,12 @@
             "value": "Byt A/B och X/Y"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap A/B and X/Y"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9271,6 +10135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ta skärmbild"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Screenshot"
           }
         },
         "zh-Hans": {
@@ -9337,6 +10207,12 @@
             "value": "Tryck"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9399,6 +10275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arkivet överskrider gränsen för sparfilsstorlek eller antal filer."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That archive exceeds the save size or file count limit."
           }
         },
         "zh-Hans": {
@@ -9465,6 +10347,12 @@
             "value": "Filen kunde inte läsas som ett giltigt spararkiv."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file could not be read as a valid save archive."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9527,6 +10415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filen eller arkivet innehåller en osäker sökväg eller symbolisk länk och avvisades."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file or archive contains an unsafe path or symbolic link and was rejected."
           }
         },
         "zh-Hans": {
@@ -9593,6 +10487,12 @@
             "value": "Mappen kunde inte sparas. Prova en annan."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That folder could not be remembered. Try a different one."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9655,6 +10555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den mappen innehåller speldata för %@, inte %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That folder holds game data for %@, not %@."
           }
         },
         "zh-Hans": {
@@ -9721,6 +10627,12 @@
             "value": "Den mappen innehåller speldata för ett annat spel, inte %@."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That folder holds game data for another game, not %@."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9783,6 +10695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Platsen kunde inte sparas. Prova en annan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That location could not be remembered. Try a different one."
           }
         },
         "zh-Hans": {
@@ -9849,6 +10767,12 @@
             "value": "Certifikatet kunde inte sparas säkert i nyckelringen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate could not be saved securely to Keychain."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -9911,6 +10835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det gick inte att läsa certifikatinformationen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate details could not be read."
           }
         },
         "zh-Hans": {
@@ -9977,6 +10907,12 @@
             "value": "Certifikatfilen saknar signeringsidentitet och privat nyckel."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate file does not contain a signing identity and private key."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10039,6 +10975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Certifikatlösenordet är felaktigt."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The certificate password is incorrect."
           }
         },
         "zh-Hans": {
@@ -10105,6 +11047,12 @@
             "value": "Mappen för molnsparfiler kunde inte nås på den här enheten."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cloud saves folder could not be reached on this device."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10167,6 +11115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det egna omslaget kunde inte sparas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The custom cover could not be saved."
           }
         },
         "zh-Hans": {
@@ -10233,6 +11187,12 @@
             "value": "Exportpanelen kunde inte öppnas här. Öppna appen fristående och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The export sheet could not open here. Open the app on its own and try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10295,6 +11255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filen är inte en rå amiibo-avbild (en .bin-fil på 520 till 572 byte)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is not a raw amiibo image (a .bin of 520 to 572 bytes)."
           }
         },
         "zh-Hans": {
@@ -10361,6 +11327,12 @@
             "value": "Filväljaren kunde inte öppnas här. Öppna appen fristående och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file picker could not open here. Open the app on its own and try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10423,6 +11395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mappen heter %@ men manifestet anger %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The folder is named %@ but the manifest says %@."
           }
         },
         "zh-Hans": {
@@ -10489,6 +11467,12 @@
             "value": "Mappväljaren kunde inte öppnas här. Öppna appen på egen hand och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The folder picker could not open here. Open the app on its own and try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10551,6 +11535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mappen du valde tidigare går inte längre att läsa. Välj den igen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The folder you chose before is no longer readable. Please choose it again."
           }
         },
         "zh-Hans": {
@@ -10617,6 +11607,12 @@
             "value": "Spelframeworkets binärfil saknar tillräckligt huvudutrymme för en kodsignatur."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework binary does not have enough header space for a code signature."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10679,6 +11675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelframeworkets binärfil är skadad eller stöds inte."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework binary is damaged or unsupported."
           }
         },
         "zh-Hans": {
@@ -10745,6 +11747,12 @@
             "value": "Det gick inte att signera spelframeworket med det importerade certifikatet."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework could not be signed with the imported certificate."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10807,6 +11815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelframeworkets körbara fil saknas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework executable is missing."
           }
         },
         "zh-Hans": {
@@ -10873,6 +11887,12 @@
             "value": "Namnet på spelframeworkets körbara fil är ogiltigt."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework executable name is invalid."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -10935,6 +11955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelframeworket saknar Info.plist."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game framework is missing Info.plist."
           }
         },
         "zh-Hans": {
@@ -11001,6 +12027,12 @@
             "value": "Spelets kod saknas i den här appen. Bygg och installera om det."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game's code is missing from this app. Rebuild and reinstall it."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11063,6 +12095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelets ramverksfil kunde inte läsas. Installera spelet igen från NX2Apple."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game's framework executable could not be read. Install the game again from NX2Apple."
           }
         },
         "zh-Hans": {
@@ -11129,6 +12167,12 @@
             "value": "Spelets manifest"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game's manifest"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11191,6 +12235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelets startargument är ofullständiga."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game's start arguments are incomplete."
           }
         },
         "zh-Hans": {
@@ -11257,6 +12307,12 @@
             "value": "Det importerade certifikatet använder en nyckeltyp som inte stöds."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The imported certificate uses an unsupported signing key type."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11319,6 +12375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Platsen du valde tidigare går inte längre att läsa (appen signerades på ett annat sätt). Välj den igen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The location you picked before is no longer readable (the app was signed differently). Please choose it again."
           }
         },
         "zh-Hans": {
@@ -11385,6 +12447,12 @@
             "value": "Manifestet listar inga moduler."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The manifest lists no modules."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11447,6 +12515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filen romfs.img för %@ i ”%@” matchar inte versionen av det här bygget. Kopiera matchande speldata eller uppdatera spelet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The romfs.img for %@ in “%@” does not match this build's version. Copy the matching game data or refresh the game."
           }
         },
         "zh-Hans": {
@@ -11513,6 +12587,12 @@
             "value": "Filen romfs.img för %@ i ”%@” är ofullständig eller skadad. Kopiera eller bygg om speldata igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The romfs.img for %@ in “%@” is incomplete or damaged. Copy or rebuild the game data again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11575,6 +12655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Säkerhetskopian kunde inte återställas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save backup could not be restored."
           }
         },
         "zh-Hans": {
@@ -11641,6 +12727,12 @@
             "value": "Sparfilen på iCloud Drive tillhör ett annat spel."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save file in iCloud Drive belongs to another game."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11703,6 +12795,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparfilen på iCloud Drive är skadad eller ofullständig."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save file in iCloud Drive is damaged or incomplete."
           }
         },
         "zh-Hans": {
@@ -11769,6 +12867,12 @@
             "value": "Den valda certifikatfilen kunde inte läsas."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected certificate file could not be read."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11831,6 +12935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den valda certifikatfilen är tom."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected certificate file is empty."
           }
         },
         "zh-Hans": {
@@ -11897,6 +13007,12 @@
             "value": "Den valda certifikatfilen är för stor."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected certificate file is too large."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -11959,6 +13075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den valda fuskfilen kunde inte läsas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected cheat file could not be read."
           }
         },
         "zh-Hans": {
@@ -12025,6 +13147,12 @@
             "value": "Den valda fuskfilen är tom."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected cheat file is empty."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12087,6 +13215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den valda fuskfilen är för stor."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected cheat file is too large."
           }
         },
         "zh-Hans": {
@@ -12153,6 +13287,12 @@
             "value": "Den valda filen kunde inte läsas från Filer."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file could not be read from Files."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12215,6 +13355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den valda filen är inte ett giltigt .p12-certifikat."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file is not a valid .p12 certificate."
           }
         },
         "zh-Hans": {
@@ -12281,6 +13427,12 @@
             "value": "Den valda sparfilen kunde inte läsas. Hämta den i Filer först om den ligger i iCloud Drive och försök igen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected save could not be read. Download it in Files first if it is in iCloud Drive, then try again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12343,6 +13495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inställningslistan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách cài đặt"
           }
         },
         "zh-Hans": {
@@ -12409,6 +13567,12 @@
             "value": "Det signerade spelframeworket kunde inte sparas."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The signed game framework could not be saved."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12471,6 +13635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det här JKSV-arkivet tillhör %@, inte %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This JKSV archive belongs to %@, not %@."
           }
         },
         "zh-Hans": {
@@ -12537,6 +13707,12 @@
             "value": "Den här appsignaturen stöder inte inläsning av spel från Documents/Frameworks. Installera om appen från NX2Apple på datorn."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app signature does not support loading games from Documents/Frameworks. Reinstall the app from NX2Apple on your computer."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12599,6 +13775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appens mapp"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app's folder"
           }
         },
         "zh-Hans": {
@@ -12665,6 +13847,12 @@
             "value": "Appens mapp har ännu ingen data för det här spelet. Kopiera den till games/%@ i appens mapp i Filer."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app's folder has no data for this game yet. Copy it to games/%@ in this app's folder in Files."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12727,6 +13915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det här spelet kunde inte hittas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game could not be found."
           }
         },
         "zh-Hans": {
@@ -12793,6 +13987,12 @@
             "value": "Spelet har ingen launcher.json."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game has no launcher.json."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12855,6 +14055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelet har ingen logg ännu. Den visas när spelet har körts."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game has no log yet. It appears after the game has run."
           }
         },
         "zh-Hans": {
@@ -12921,6 +14127,12 @@
             "value": "Det här spelet har ingen sparfil att exportera ännu."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game has no save to export yet."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -12983,6 +14195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det här spelet byggdes för en annan version av appen. Uppdatera appen eller bygg om spelet i launchern på din Mac."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game was built for a different version of this app. Update the app or rebuild the game in the launcher on your Mac."
           }
         },
         "zh-Hans": {
@@ -13049,6 +14267,12 @@
             "value": "Det här spelet uppdaterades medan appen var öppen. Stäng och öppna appen igen för att läsa in den nya versionen."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game was updated while the app was open. Close and reopen the app to load the new build."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13111,6 +14335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelets filer är skadade. Bygg om spelet i launchern på din Mac."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's files are damaged. Rebuild the game in the launcher on your Mac."
           }
         },
         "zh-Hans": {
@@ -13177,6 +14407,12 @@
             "value": "Spelets mapp har ingen game.manifest.json."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's folder has no game.manifest.json."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13239,6 +14475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det här spelets framework i Documents/Frameworks saknar signatur. Installera om det med samma signeringsteam från NX2Apple eller importera ditt .p12-certifikat för sidoladdning i Inställningar för automatisk signering på den här enheten."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's framework in Documents/Frameworks is unsigned. Reinstall it with the same signing team from NX2Apple, or import your sideload .p12 certificate in Settings to sign it automatically on this device."
           }
         },
         "zh-Hans": {
@@ -13305,6 +14547,12 @@
             "value": "Det här spelets framework är signerat för %@, medan den här appen är signerad för team %@. Installera om det med samma signeringsteam från NX2Apple eller importera ditt .p12-certifikat för sidoladdning i Inställningar för automatisk signering på den här enheten."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's framework is signed for %@, while this app is signed for team %@. Reinstall it with the same signing team from NX2Apple, or import your sideload .p12 certificate in Settings to sign it automatically on this device."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13367,6 +14615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelets manifest är skadat. Bygg om spelet i launchern på din Mac."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's manifest is damaged. Rebuild the game in the launcher on your Mac."
           }
         },
         "zh-Hans": {
@@ -13433,6 +14687,12 @@
             "value": "Spelets manifest saknas. Bygg om spelet i launchern på din Mac."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's manifest is missing. Rebuild the game in the launcher on your Mac."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13495,6 +14755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelets inställningslista är skadad. Bygg om spelet i launchern på din Mac."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách cài đặt của game bị hỏng. Hãy build lại game trong launcher trên Mac."
           }
         },
         "zh-Hans": {
@@ -13561,6 +14827,12 @@
             "value": "Spelets inställningslista saknas. Bygg om spelet i launchern på din Mac."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiếu danh sách cài đặt của game. Hãy build lại game trong launcher trên Mac."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13623,6 +14895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pekkontroller"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển cảm ứng"
           }
         },
         "zh-Hans": {
@@ -13689,6 +14967,12 @@
             "value": "Inte tillgängligt"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13751,6 +15035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oförändrat"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unchanged"
           }
         },
         "zh-Hans": {
@@ -13817,6 +15107,12 @@
             "value": "Okänt spel"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown game"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -13879,6 +15175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Osparade framsteg går förlorade. Du återvänder till dina spel."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsaved progress will be lost. You will return to your games."
           }
         },
         "zh-Hans": {
@@ -13945,6 +15247,12 @@
             "value": "Uppdaterade %@ till %@"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %@ to %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14007,6 +15315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Din molnsparfil synkroniseras vid nästa start."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your cloud save will sync on the next launch."
           }
         },
         "zh-Hans": {
@@ -14073,6 +15387,12 @@
             "value": "chain ”%@” har inte formen b-<hex>."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chain \"%@\" is not of the form b-<hex>."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14135,6 +15455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "framework ”%@” är inget .framework-namn."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "framework \"%@\" is not a .framework name."
           }
         },
         "zh-Hans": {
@@ -14201,6 +15527,12 @@
             "value": "game ”%@” i launcher.json har inte 16 hexsiffror."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "game \"%@\" in launcher.json is not 16 hex digits."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14263,6 +15595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "game.manifest.json har schema %lld, appen läser schema %lld."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "game.manifest.json has schema %lld, this app reads schema %lld."
           }
         },
         "zh-Hans": {
@@ -14329,6 +15667,12 @@
             "value": "iOS nekade kodsignaturen för det här spelets framework. Installera om det med samma signeringsteam från NX2Apple eller importera ditt .p12-certifikat för sidoladdning i Inställningar för automatisk signering på den här enheten."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS refused the code signature of this game's framework. Reinstall it with the same signing team from NX2Apple, or import your sideload .p12 certificate in Settings to sign it automatically on this device."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14391,6 +15735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "launcher.json har schema %lld, appen läser schema 1."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launcher.json has schema %lld, this app reads schema 1."
           }
         },
         "zh-Hans": {
@@ -14457,6 +15807,12 @@
             "value": "launcher.json gäller %@, manifestet %@."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launcher.json is for %@, the manifest for %@."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14519,6 +15875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "loader ”%@” är varken FR eller FH."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loader \"%@\" is neither FR nor FH."
           }
         },
         "zh-Hans": {
@@ -14585,6 +15947,12 @@
             "value": "title_id ”%@” har inte 16 hexsiffror."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "title_id \"%@\" is not 16 hex digits."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -14647,6 +16015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "”%@” innehåller oihopsatta .nxpart-delfiler. Externa mappar kan inte läsa delfiler direkt. Kopiera dem till games/%@ i den här appens mapp i Filer för att slå ihop dem automatiskt, eller använd en hel romfs.img."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” holds unjoined .nxpart split files. External folders cannot read split parts directly. Copy them to games/%@ in this app's folder in Files to join automatically, or use a whole romfs.img."
           }
         },
         "zh-Hans": {

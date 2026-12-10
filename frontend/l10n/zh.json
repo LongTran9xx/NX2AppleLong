@@ -1776,6 +1776,8 @@
   "ios.ui.details": "详情",
   "ios.ui.discardChanges": "放弃更改",
   "ios.ui.discardChangesTitle": "放弃更改？",
+  "ios.ui.donateLink": "赞助链接",
+  "ios.ui.donateTitle": "支持我的移植版",
   "ios.ui.done": "完成",
   "ios.ui.doubleTapToSelect": "轻点两下以选择",
   "ios.ui.emptyLibraryGuide": "从 Mac 或 PC 上的 NX2Apple 传输游戏，或在「设置」中选择游戏数据目录。",
