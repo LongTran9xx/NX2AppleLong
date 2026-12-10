@@ -1777,6 +1777,8 @@
   "ios.ui.details": "Detalhes",
   "ios.ui.discardChanges": "Descartar alterações",
   "ios.ui.discardChangesTitle": "Descartar as alterações?",
+  "ios.ui.donateLink": "Link para doação",
+  "ios.ui.donateTitle": "Apoie meu port",
   "ios.ui.done": "Concluir",
   "ios.ui.doubleTapToSelect": "Toque duas vezes para selecionar",
   "ios.ui.emptyLibraryGuide": "Transfira jogos pelo NX2Apple no seu Mac ou PC, ou escolha uma pasta de dados nos Ajustes.",

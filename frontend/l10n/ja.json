@@ -1776,6 +1776,8 @@
   "ios.ui.details": "詳細",
   "ios.ui.discardChanges": "変更を破棄",
   "ios.ui.discardChangesTitle": "変更を破棄しますか？",
+  "ios.ui.donateLink": "寄付リンク",
+  "ios.ui.donateTitle": "移植版を応援",
   "ios.ui.done": "完了",
   "ios.ui.doubleTapToSelect": "ダブルタップで選択",
   "ios.ui.emptyLibraryGuide": "Mac または PC の NX2Apple からゲームを転送するか、設定でゲームデータフォルダを選択してください。",

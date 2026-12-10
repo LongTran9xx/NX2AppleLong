@@ -1777,6 +1777,8 @@
   "ios.ui.details": "Detaljer",
   "ios.ui.discardChanges": "Kasta ändringar",
   "ios.ui.discardChangesTitle": "Kasta ändringar?",
+  "ios.ui.donateLink": "Donationslänk",
+  "ios.ui.donateTitle": "Stöd min portning",
   "ios.ui.done": "Klar",
   "ios.ui.doubleTapToSelect": "Dubbeltryck för att välja",
   "ios.ui.emptyLibraryGuide": "För över spel från NX2Apple på din Mac eller PC, eller välj en mapp för speldata i Inställningar.",

@@ -1778,6 +1778,8 @@
   "ios.ui.details": "Einzelheiten",
   "ios.ui.discardChanges": "Änderungen verwerfen",
   "ios.ui.discardChangesTitle": "Änderungen verwerfen?",
+  "ios.ui.donateLink": "Spendenlink",
+  "ios.ui.donateTitle": "Unterstütze meinen Port",
   "ios.ui.done": "Fertig",
   "ios.ui.doubleTapToSelect": "Zum Auswählen doppeltippen",
   "ios.ui.emptyLibraryGuide": "Übertrage Spiele über NX2Apple auf deinem Mac oder PC oder wähle in den Einstellungen einen Spieldaten-Ordner.",

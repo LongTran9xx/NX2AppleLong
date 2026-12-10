@@ -9,8 +9,12 @@ struct NativeCreamToggleStyle: ToggleStyle {
         #if os(iOS)
         HStack(spacing: 16) {
             configuration.label.frame(maxWidth: .infinity, alignment: .leading)
-            NativeCreamSwitch(isOn: configuration.$isOn).fixedSize()
+                .layoutPriority(1)
+            Spacer(minLength: 12)
+            NativeCreamSwitch(isOn: configuration.$isOn)
+                .frame(width: 52, alignment: .trailing)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch)
         }

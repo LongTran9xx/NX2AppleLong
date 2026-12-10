@@ -604,12 +604,20 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
         # lives in its own folder (the shim's PATH has it, but not every caller goes through it).
         dn = tc.dotnet_dir()
         dotnet = str(dn / 'dotnet.exe') if dn else 'dotnet'
+        # `build_ipa_from_nsp.run()` supervises dotnet in a Windows Job Object and treats
+        # surviving descendants as a failed step. MSBuild node reuse / build servers can keep
+        # worker processes alive after `dotnet build` has returned successfully, so make this
+        # short-lived extractor build fully non-reusable.
+        build_env = dict(env or os.environ)
+        build_env['MSBUILDDISABLENODEREUSE'] = '1'
+        build_env['DOTNET_CLI_USE_MSBUILD_SERVER'] = '0'
         with tempfile.TemporaryDirectory(prefix='nx_extract_') as td, \
                 tempfile.TemporaryDirectory(prefix='nx_extract_art_') as art:
             mod.run([dotnet, 'build', proj, '-c', 'Release',
-                     '-p:PublishAot=false', *tc.csc_tool_args(), '--artifacts-path', art,
+                     '-p:PublishAot=false', '-nr:false', '--disable-build-servers',
+                     *tc.csc_tool_args(), '--artifacts-path', art,
                      '-o', td, '-v', 'quiet', '-nologo'],
-                    Path(logs) / 'nx_extract_build.log', env=env)
+                    Path(logs) / 'nx_extract_build.log', env=build_env)
             exe = Path(td) / 'nx_extract.exe'
             if not exe.exists():
                 raise BuildError(f'nx_extract built without nx_extract.exe (see '
