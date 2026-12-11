@@ -41,7 +41,7 @@ CATALOGS = {
 
 # More prefixes whose texts go into a catalog. Two keys with the same English text share an entry when every language reads the same.
 EXTRA_PREFIXES = {
-    'ShellUI': ('ios.setting.', 'launch.section.', 'launch.set.', 'launch.opt.'),
+    'ShellUI': ('ios.setting.', 'launch.section.', 'launch.set.', 'launch.opt.', 'launch.scaleOf'),
 }
 
 

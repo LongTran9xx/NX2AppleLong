@@ -194,7 +194,7 @@ struct CoverFlowView: View, Equatable {
 
     private func topBar(short: Bool) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            SectionHeading(title: ShellStrings.text("Your games"))
+            SectionHeading(title: ShellStrings.text("Long Trần Port"))
             Text(ShellStrings.text("\(position) of \(games.count)")).shellText(12, .medium, relativeTo: .caption)
                 .monospacedDigit().foregroundStyle(.white.opacity(0.62)).padding(.leading, 4)
             Spacer(minLength: 12)

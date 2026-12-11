@@ -62,7 +62,7 @@ struct PortraitLibrary: View, Equatable {
     /// A short screen (the folded foldable is about 1.4:1) gets a smaller hero and smaller covers, so the hero,
     /// the row and Play all fit without scrolling.
     private var short: Bool { size.height + topInset < 700 }
-    /// One height for the hero per layout, a little under half the screen, so "Your games" sits high.
+    /// One height for the hero per layout, a little under half the screen, so the port title sits high.
     private var heroHeight: CGFloat {
         let tall = size.height + topInset
         return wide ? min(tall * 0.42, size.width * 0.62) : tall * 0.42
@@ -278,7 +278,7 @@ struct PortraitLibrary: View, Equatable {
 
     private var gridHeading: some View {
         HStack {
-            Text(ShellStrings.text("Your games")).textCase(.uppercase)
+            Text(ShellStrings.text("Long Trần Port")).textCase(.uppercase)
                 .font(.caption.weight(.semibold)).tracking(1.8)
                 .foregroundStyle(.primary)
             Spacer()
