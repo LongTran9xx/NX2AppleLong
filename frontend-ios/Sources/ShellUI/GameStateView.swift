@@ -141,7 +141,7 @@ public struct EmptyLibraryView: View {
                                 .frame(width: tileSize, height: tileSize)
                         }
                     }.padding(.bottom, compactVertical ? 4 : 14).accessibilityHidden(true)
-                    SectionHeading(title: ShellStrings.text("Long Trần Port"))
+                    RainbowPortTitle(compact: true)
                     Text(ShellStrings.text("A little room for adventure")).shellType(ShellType.heroTitle(compactVertical ? 24 : 30))
                         .fixedSize(horizontal: false, vertical: true)
                     Text(ShellStrings.text("Your games will appear here when they are included in this app."))

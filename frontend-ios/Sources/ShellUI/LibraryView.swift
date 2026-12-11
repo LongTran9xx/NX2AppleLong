@@ -625,7 +625,7 @@ public struct LibraryView: View {
         if landscapeLibrary, let selected {
             ToolbarItem(placement: libraryTitlePlacement) {
                 HStack(spacing: 8) {
-                    Text(ShellStrings.text("Long Trần Port")).textCase(.uppercase).font(.caption).tracking(1.8)
+                    RainbowPortTitle(compact: true)
                     Text(ShellStrings.text("\((games.firstIndex { $0.id == selected.id } ?? 0) + 1) of \(games.count)"))
                         .font(.caption).monospacedDigit().foregroundStyle(.secondary)
                         .fixedSize().layoutPriority(1)

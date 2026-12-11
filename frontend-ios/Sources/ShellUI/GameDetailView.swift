@@ -826,20 +826,28 @@ struct NativeChoiceControl: View {
 
     var body: some View {
         if case .choice(let options) = row.kind {
+            // The mode labels include their target resolutions. Keep a compact menu in portrait;
+            // in landscape, use the two trailing segmented options like the wider settings rows.
+            let compactConsoleMode = inline && row.id == "DM_OPMODE" && (width.map { $0 < 600 } ?? false)
             let segmented = Self.usesSegmentedControl(
                 options: options,
-                menuOnly: menuOnly,
+                menuOnly: menuOnly || compactConsoleMode,
                 inline: inline,
                 width: width,
                 textScale: ChoicePresentation.textScale(typeSize)
             )
             VStack(alignment: .leading, spacing: 8) {
                 if inline {
-                    LabeledContent {
-                        choiceControl(options: options, segmented: segmented)
-                    } label: {
+                    HStack(alignment: .center, spacing: 12) {
                         ChangedSettingLabel(row: row)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        choiceControl(options: options, segmented: segmented)
+                            // Keep the selected value's control at the trailing edge; the label wraps into
+                            // its own column instead of making the control jump to another line.
+                            .fixedSize(horizontal: true, vertical: false)
+                            .layoutPriority(1)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Text(row.label).shellType(ShellType.settingLabel)
                         .fixedSize(horizontal: false, vertical: true)

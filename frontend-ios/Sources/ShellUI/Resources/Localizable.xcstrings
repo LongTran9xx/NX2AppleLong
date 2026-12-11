@@ -12520,7 +12520,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gắn đế"
+            "value": "Docked (1080p)"
           }
         },
         "zh-Hans": {
@@ -18400,7 +18400,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cầm tay"
+            "value": "Handheld (720p)"
           }
         },
         "zh-Hans": {
@@ -41686,7 +41686,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "TV (gắn đế)"
+            "value": "Docked (1080p)"
           }
         },
         "zh-Hans": {

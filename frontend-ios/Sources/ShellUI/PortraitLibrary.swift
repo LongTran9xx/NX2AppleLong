@@ -295,9 +295,7 @@ struct PortraitLibrary: View, Equatable {
 
     private var gridHeading: some View {
         HStack {
-            Text(ShellStrings.text("Long Trần Port")).textCase(.uppercase)
-                .font(.caption.weight(.semibold)).tracking(1.8)
-                .foregroundStyle(.primary)
+            RainbowPortTitle(compact: true)
             Spacer()
             Text("\(games.count)").font(.caption).monospacedDigit().foregroundStyle(.secondary)
 
