@@ -63,6 +63,8 @@ enum ShellSettingsRows {
 struct ShellSettingsView: View {
     @Environment(\.shellNativeBars) private var nativeBars
     @Environment(\.openURL) private var openURL
+    private static let portHomeURL = URL(string: "https://game-port-ios.pages.dev/")!
+    private static let telegramURL = URL(string: "https://t.me/gameportiosipad")!
     private static let donationURL = URL(string: "https://longtran9xx.github.io/donate/")!
     var store: ShellSettingsStore = .current
     var actions: ShellActions
@@ -105,23 +107,36 @@ struct ShellSettingsView: View {
                 }
 
                 Section {
+                    RainbowPortTitle()
+                        .accessibilityIdentifier("shellSettings.portTitle")
+
+                    Button {
+                        _ = openURL(Self.portHomeURL)
+                    } label: {
+                        Label(ShellStrings.text("Home page"), systemImage: "house.fill")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("shellSettings.portHome")
+                    .shellTarget("shs.portHome") { _ = openURL(Self.portHomeURL) }
+
+                    Button {
+                        _ = openURL(Self.telegramURL)
+                    } label: {
+                        Label(ShellStrings.text("Telegram group"), systemImage: "paperplane.fill")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("shellSettings.portTelegram")
+                    .shellTarget("shs.portTelegram") { _ = openURL(Self.telegramURL) }
+
                     Button {
                         _ = openURL(Self.donationURL)
                     } label: {
-                        HStack(spacing: 12) {
-                            Label(ShellStrings.text("Support my port"), systemImage: "heart.fill")
-                                .labelStyle(SettingsRowLabelStyle())
-                            Spacer(minLength: 8)
-                            Text(ShellStrings.text("Donate link"))
-                                .foregroundStyle(.secondary)
-                            Image(systemName: "arrow.up.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
-                        }
-                        .contentShape(Rectangle())
+                        Label(ShellStrings.text("Donate"), systemImage: "heart.fill")
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.bordered)
                     .accessibilityIdentifier("shellSettings.donate")
                     .shellTarget("shs.donate") { _ = openURL(Self.donationURL) }
                 }
@@ -711,6 +726,52 @@ struct ShellSettingsView: View {
             locale = .autoupdatingCurrent
         }
         return date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale))
+    }
+}
+
+/// A gently moving seven-colour heading for the creator links; Reduce Motion keeps it static.
+private struct RainbowPortTitle: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let colors: [Color] = [
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+        Color(red: 1.00, green: 0.53, blue: 0.16),
+        Color(red: 1.00, green: 0.82, blue: 0.18),
+        Color(red: 0.24, green: 0.82, blue: 0.39),
+        Color(red: 0.15, green: 0.72, blue: 0.96),
+        Color(red: 0.36, green: 0.38, blue: 0.98),
+        Color(red: 0.75, green: 0.32, blue: 0.91),
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+    ]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
+            let phase = CGFloat(reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
+                .truncatingRemainder(dividingBy: 3.0) / 3.0)
+            let title = ShellStrings.text("Long Trần Port")
+            Text(title)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(LinearGradient(
+                    colors: colors,
+                    startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
+                    endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
+                ))
+                .overlay {
+                    if !reduceMotion {
+                        GeometryReader { geometry in
+                            LinearGradient(
+                                colors: [.clear, .white.opacity(0.9), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .frame(width: max(24, geometry.size.width * 0.35))
+                            .offset(x: phase * geometry.size.width * 1.65 - geometry.size.width * 0.35)
+                            .mask(Text(title).font(.headline.weight(.bold)))
+                        }
+                        .clipped()
+                        .accessibilityHidden(true)
+                    }
+                }
+        }
     }
 }
 
