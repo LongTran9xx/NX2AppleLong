@@ -209,14 +209,11 @@ jobs:
             || curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors "$GLSLANG_URL" -o glslang.zip
           got_sha=$(sha256sum glslang.zip | awk '{print $1}')
           [ "$got_sha" = "$GLSLANG_SHA" ] || { echo "glslang.zip sha256 is $got_sha, expected $GLSLANG_SHA" >&2; exit 1; }
-          python - <<'PY'
-          import zipfile
-          with zipfile.ZipFile('glslang.zip') as zf:
-              zf.extract('bin/glslang.exe')
-          PY
-          cp bin/glslang.exe engine-tree/dm/gfx/tools/spirv_cross_bin/glslangValidator.exe
+          # The Windows Git Bash image does not include unzip; extract the one verified member with Python.
+          python -c "import zipfile; z=zipfile.ZipFile('glslang.zip'); z.extract('bin/glslang.exe', 'glslang-extracted'); z.close()"
+          cp glslang-extracted/bin/glslang.exe engine-tree/dm/gfx/tools/spirv_cross_bin/glslangValidator.exe
           engine-tree/dm/gfx/tools/spirv_cross_bin/glslangValidator.exe --version
-          rm -rf glslang.zip bin
+          rm -rf glslang.zip glslang-extracted
 
       - name: Build Windows arm32_xlate for the bundled engine
         shell: bash
