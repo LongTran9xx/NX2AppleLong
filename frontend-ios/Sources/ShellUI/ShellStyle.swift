@@ -141,6 +141,61 @@ struct SectionHeading: View {
     }
 }
 
+/// A seven-colour Long Trần Port heading shared by the settings sheet and game library.
+struct RainbowPortTitle: View {
+    var compact = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let colors: [Color] = [
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+        Color(red: 1.00, green: 0.53, blue: 0.16),
+        Color(red: 1.00, green: 0.82, blue: 0.18),
+        Color(red: 0.24, green: 0.82, blue: 0.39),
+        Color(red: 0.15, green: 0.72, blue: 0.96),
+        Color(red: 0.36, green: 0.38, blue: 0.98),
+        Color(red: 0.75, green: 0.32, blue: 0.91),
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+    ]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
+            let phase = CGFloat(reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
+                .truncatingRemainder(dividingBy: 3.0) / 3.0)
+            let title = ShellStrings.text("Long Trần Port")
+            let renderedTitle = compact ? title.uppercased() : title
+            let titleFont = compact
+                ? ShellFonts.font(ShellType.sectionCaps.size, weight: .semibold, relativeTo: .caption)
+                : ShellFonts.font(17, weight: .bold, relativeTo: .headline)
+            let tracking = compact ? ShellType.sectionCaps.tracking : 0
+            Text(renderedTitle)
+                .font(titleFont)
+                .tracking(tracking)
+                .foregroundStyle(LinearGradient(
+                    colors: colors,
+                    startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
+                    endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
+                ))
+                .overlay {
+                    if !reduceMotion {
+                        GeometryReader { geometry in
+                            LinearGradient(
+                                colors: [.clear, .white.opacity(0.9), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .frame(width: max(24, geometry.size.width * 0.35))
+                            .offset(x: phase * geometry.size.width * 1.65 - geometry.size.width * 0.35)
+                            .mask(Text(renderedTitle).font(titleFont).tracking(tracking))
+                        }
+                        .clipped()
+                        .accessibilityHidden(true)
+                    }
+                }
+                .accessibilityLabel(title)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+}
+
 /// The Mac's secondary button: white 0.055, a 0.10 hairline, radius 9.
 struct ShellButtonStyle: ButtonStyle {
     /// Take all the width offered, as the buttons inside a settings card do.

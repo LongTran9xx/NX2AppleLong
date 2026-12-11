@@ -729,52 +729,6 @@ struct ShellSettingsView: View {
     }
 }
 
-/// A gently moving seven-colour heading for the creator links; Reduce Motion keeps it static.
-private struct RainbowPortTitle: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private let colors: [Color] = [
-        Color(red: 1.00, green: 0.22, blue: 0.28),
-        Color(red: 1.00, green: 0.53, blue: 0.16),
-        Color(red: 1.00, green: 0.82, blue: 0.18),
-        Color(red: 0.24, green: 0.82, blue: 0.39),
-        Color(red: 0.15, green: 0.72, blue: 0.96),
-        Color(red: 0.36, green: 0.38, blue: 0.98),
-        Color(red: 0.75, green: 0.32, blue: 0.91),
-        Color(red: 1.00, green: 0.22, blue: 0.28),
-    ]
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let phase = CGFloat(reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
-                .truncatingRemainder(dividingBy: 3.0) / 3.0)
-            let title = ShellStrings.text("Long Trần Port")
-            Text(title)
-                .font(.headline.weight(.bold))
-                .foregroundStyle(LinearGradient(
-                    colors: colors,
-                    startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
-                    endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
-                ))
-                .overlay {
-                    if !reduceMotion {
-                        GeometryReader { geometry in
-                            LinearGradient(
-                                colors: [.clear, .white.opacity(0.9), .clear],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                            .frame(width: max(24, geometry.size.width * 0.35))
-                            .offset(x: phase * geometry.size.width * 1.65 - geometry.size.width * 0.35)
-                            .mask(Text(title).font(.headline.weight(.bold)))
-                        }
-                        .clipped()
-                        .accessibilityHidden(true)
-                    }
-                }
-        }
-    }
-}
-
 struct SettingsRowLabelStyle: LabelStyle {
     @ScaledMetric(relativeTo: .body) private var iconSize = 30
 
