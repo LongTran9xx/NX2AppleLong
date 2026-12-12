@@ -15611,6 +15611,76 @@
         }
       }
     },
+    "Fixed in this game's env.txt. Edit or remove DM_LAN_PEERS there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der env.txt dieses Spiels festgelegt. Ändere oder entferne dort die Zeile DM_LAN_PEERS."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed in this game's env.txt. Edit or remove DM_LAN_PEERS there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fijado en el env.txt de este juego. Edita o elimina allí la línea DM_LAN_PEERS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défini dans le fichier env.txt de ce jeu. Modifiez ou supprimez-y la ligne DM_LAN_PEERS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostato nell'env.txt di questo gioco. Modifica o rimuovi lì la riga DM_LAN_PEERS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このゲームの env.txt で固定されています。DM_LAN_PEERS の行を編集または削除してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 게임의 env.txt에서 고정되었습니다. DM_LAN_PEERS 줄을 그 파일에서 수정하거나 삭제하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definido no env.txt deste jogo. Edite ou remova a linha DM_LAN_PEERS nesse arquivo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anges i spelets env.txt. Ändra eller ta bort raden DM_LAN_PEERS där."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được cố định trong env.txt của game này. Hãy sửa hoặc xóa dòng DM_LAN_PEERS tại đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在此游戏的 env.txt 中固定。请在该文件中编辑或删除 DM_LAN_PEERS 行。"
+          }
+        }
+      }
+    },
     "Fixed offset": {
       "localizations": {
         "de": {
@@ -19527,6 +19597,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "如何更新"
+          }
+        }
+      }
+    },
+    "IPv4 addresses, separated by commas": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPv4-Adressen, durch Kommas getrennt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPv4 addresses, separated by commas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direcciones IPv4 separadas por comas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresses IPv4 séparées par des virgules"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzi IPv4 separati da virgole"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カンマ区切りの IPv4 アドレス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쉼표로 구분한 IPv4 주소"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereços IPv4 separados por vírgulas"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPv4-adresser separerade med kommatecken"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Địa chỉ IPv4, phân tách bằng dấu phẩy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用逗号分隔的 IPv4 地址"
           }
         }
       }
@@ -31637,6 +31777,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "玩家"
+          }
+        }
+      }
+    },
+    "Players on this network": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieler in diesem Netzwerk"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Players on this network"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugadores en esta red"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joueurs sur ce réseau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giocatori su questa rete"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このネットワーク上のプレイヤー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 네트워크의 플레이어"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogadores nesta rede"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelare i det här nätverket"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người chơi trong mạng này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此网络中的玩家"
           }
         }
       }
@@ -46897,6 +47107,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "你想使用哪一份存档？"
+          }
+        }
+      }
+    },
+    "Wi-Fi players are found automatically. Add local IPv4 addresses only when someone does not appear.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieler im selben WLAN werden automatisch gefunden. Füge lokale IPv4-Adressen nur hinzu, wenn jemand nicht erscheint."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi players are found automatically. Add local IPv4 addresses only when someone does not appear."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los jugadores en la misma Wi-Fi se detectan automáticamente. Añade direcciones IPv4 locales solo si alguien no aparece."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les joueurs sur le même Wi-Fi sont détectés automatiquement. Ajoutez des adresses IPv4 locales uniquement si un joueur n'apparaît pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I giocatori sulla stessa rete Wi-Fi vengono trovati automaticamente. Aggiungi indirizzi IPv4 locali solo se qualcuno non compare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ Wi-Fi のプレイヤーは自動検出されます。見つからない場合のみ、ローカル IPv4 アドレスを追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 Wi-Fi의 플레이어는 자동으로 검색됩니다. 누군가 표시되지 않을 때만 로컬 IPv4 주소를 추가하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogadores na mesma rede Wi-Fi são encontrados automaticamente. Adicione endereços IPv4 locais somente se alguém não aparecer."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelare på samma Wi-Fi hittas automatiskt. Lägg bara till lokala IPv4-adresser om någon inte visas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người chơi cùng Wi-Fi được tự động tìm thấy. Chỉ thêm địa chỉ IPv4 nội bộ nếu không thấy người chơi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同一 Wi-Fi 下的玩家会自动发现。只有在找不到玩家时才添加本地 IPv4 地址。"
           }
         }
       }

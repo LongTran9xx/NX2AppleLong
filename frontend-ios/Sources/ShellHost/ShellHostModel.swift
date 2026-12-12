@@ -995,17 +995,22 @@ public struct ShellHostConfig: Sendable {
         var shellFolder = false
         if case .url = shellCloud.resolve() { shellFolder = true }
         let snapshot = settingsSnapshot(for: entry.id, profile: profile)
+        let peerEnvOverride = gameEnvOverrides(for: entry.id)["DM_LAN_PEERS"]
+        let savedLanPeers = config.defaults(entry.id).string(forKey: GameDefaults.lanPeersKey) ?? ""
         let cheatsSummary = cheatsSummaries[entry.id]
         let saveSummary = localSaveSummaries[entry.id]
         return GameDetail(
             game: tile, sections: snapshot.sections,
             dataSource: dataSource(data), dataNote: dataNote(for: entry.id, data: data, found: data.found, readiness: readiness),
-            cloudSaves: cloud, cloudNote: cloudNote, dlc: dlc(data), hasModifiedSettings: snapshot.hasModifiedSettings,
+            cloudSaves: cloud, cloudNote: cloudNote, dlc: dlc(data),
+            hasModifiedSettings: snapshot.hasModifiedSettings || peerEnvOverride != nil || !savedLanPeers.isEmpty,
             dataFromShell: data.source == .shell, cloudFromShell: cloudFromShell,
             cloudCanUseShell: shellFolder && !cloudFromShell,
             latestSaveBackup: latestBackup, playSummary: playSummary, cheatsSummary: cheatsSummary,
             hasLocalSave: saveSummary?.hasEntries == true,
-            localSaveSummary: formattedLocalSaveSummary(saveSummary))
+            localSaveSummary: formattedLocalSaveSummary(saveSummary),
+            lanPeers: peerEnvOverride ?? savedLanPeers,
+            lanPeersFromEnvFile: peerEnvOverride != nil)
     }
 
     private func dataSource(_ data: DataResolution) -> String {
@@ -1383,7 +1388,17 @@ public struct ShellHostConfig: Sendable {
 
     public func change(_ id: String, setting: String, value: String) {
         guard let profile = cachedOrResolvedProfile(for: id) else { return }
-        if setting.hasPrefix("pad.") {
+        if setting == "DM_LAN_PEERS" {
+            // An explicit env.txt value stays authoritative, matching the other per-game settings.
+            guard gameEnvOverrides(for: id)[setting] == nil else { return }
+            let peers = Self.normalizedLANPeers(value)
+            let defaults = config.defaults(id)
+            if peers.isEmpty {
+                defaults.removeObject(forKey: GameDefaults.lanPeersKey)
+            } else {
+                defaults.set(peers, forKey: GameDefaults.lanPeersKey)
+            }
+        } else if setting.hasPrefix("pad.") {
             GamePadMapStore(defaults: config.defaults(id)).change(setting, value: value)
         } else if setting.hasPrefix("key.") {
             GameKeyMapStore(defaults: config.defaults(id)).change(setting, value: value)
@@ -1399,7 +1414,8 @@ public struct ShellHostConfig: Sendable {
     public func resetDefaults(_ id: String) {
         guard let profile = cachedOrResolvedProfile(for: id) else { return }
         GameSettingsStore(profile: profile, defaults: config.defaults(id)).reset()
-        GameEnvFileSync.clearKeys(Set(profile.settings.map(\.env)), in: gameEnvURL(for: id))
+        config.defaults(id).removeObject(forKey: GameDefaults.lanPeersKey)
+        GameEnvFileSync.clearKeys(Set(profile.settings.map(\.env)).union(["DM_LAN_PEERS"]), in: gameEnvURL(for: id))
         GamePadMapStore(defaults: config.defaults(id)).reset()
         GameKeyMapStore(defaults: config.defaults(id)).reset()
         refreshSettings(id, profile: profile)
@@ -2399,6 +2415,10 @@ public struct ShellHostConfig: Sendable {
             }
             env[key] = value
         }
+        if env["DM_NETWORK"] == "lan", envOverrides["DM_LAN_PEERS"] == nil,
+           let peers = config.defaults(id).string(forKey: GameDefaults.lanPeersKey), !peers.isEmpty {
+            env["DM_LAN_PEERS"] = peers
+        }
         // The words the engine shows once per launch where the 3D layout's undrawn right stick is (patch 0067), in the player's language.
         env["DM_TOUCH_HINT"] = Self.touchHint
         // Shown once below the gear button while a physical controller is connected, in the player's language.
@@ -2442,6 +2462,22 @@ public struct ShellHostConfig: Sendable {
             }
         }
         return env
+    }
+
+    private static func normalizedLANPeers(_ raw: String) -> String {
+        var seen = Set<String>()
+        let addresses = raw.split(whereSeparator: { $0 == "," || $0 == ";" || $0.isWhitespace }).compactMap { token -> String? in
+            let octets = token.split(separator: ".", omittingEmptySubsequences: false)
+            guard octets.count == 4 else { return nil }
+            var normalized: [String] = []
+            for octet in octets {
+                guard !octet.isEmpty, octet.allSatisfy({ $0.isASCII && $0.isNumber }),
+                      let value = UInt16(octet), value <= 255 else { return nil }
+                normalized.append(String(value))
+            }
+            return normalized.joined(separator: ".")
+        }
+        return addresses.filter { seen.insert($0).inserted }.joined(separator: ",")
     }
 
     func launchShellFallbackKeys(profile: LauncherProfile, id: String) -> Set<String> {

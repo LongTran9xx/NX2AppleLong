@@ -173,6 +173,13 @@ public struct GameDetailView: View {
                     ForEach(section.rows) { row in
                         // Equatable on its row: a change re-renders the changed row only, not every row of the game.
                         SettingControl(gameID: detail.id, row: row) { actions.onChange(detail.id, row.id, $0) }.equatable()
+                        if row.id == "DM_NETWORK", row.value == "lan" {
+                            divider
+                            LANPeerAddressesRow(value: detail.lanPeers, fixedByEnvFile: detail.lanPeersFromEnvFile) {
+                                actions.onChange(detail.id, "DM_LAN_PEERS", $0)
+                            }
+                            .id("set.row.DM_LAN_PEERS")
+                        }
                         if row.id != section.rows.last?.id { divider }
                     }
                 }
@@ -920,5 +927,61 @@ struct NativeChoiceControl: View {
         guard !options.isEmpty else { return nil }
         let index = options.firstIndex { $0.id == value } ?? -1
         return options[(index + 1) % options.count].id
+    }
+}
+
+private struct LANPeerAddressesRow: View {
+    let value: String
+    let fixedByEnvFile: Bool
+    let save: (String) -> Void
+    @State private var draft: String
+    @FocusState private var focused: Bool
+
+    init(value: String, fixedByEnvFile: Bool, save: @escaping (String) -> Void) {
+        self.value = value
+        self.fixedByEnvFile = fixedByEnvFile
+        self.save = save
+        _draft = State(initialValue: value)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(ShellStrings.text("Players on this network"))
+                .shellType(ShellType.settingLabel)
+            TextField(ShellStrings.text("IPv4 addresses, separated by commas"), text: $draft)
+                .font(.system(.body, design: .monospaced))
+                .tint(ShellPalette.cream)
+                .padding(10)
+                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.white.opacity(0.10)))
+                #if os(iOS)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .keyboardType(.numbersAndPunctuation)
+                #endif
+                .disabled(fixedByEnvFile)
+                .focused($focused)
+                .accessibilityIdentifier("setting.DM_LAN_PEERS")
+                .onSubmit(commit)
+                .onChange(of: focused) { _, isFocused in
+                    if !isFocused { commit() }
+                }
+            Text(ShellStrings.text(fixedByEnvFile
+                ? "Peer addresses are fixed in this game's env.txt. Edit or remove DM_LAN_PEERS there."
+                : "Wi-Fi players are discovered automatically. Add comma-separated local IPv4 addresses only if someone does not appear."))
+                .shellType(ShellType.note)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 6)
+        .onChange(of: value) { _, newValue in
+            if !focused { draft = newValue }
+        }
+    }
+
+    private func commit() {
+        guard !fixedByEnvFile else { return }
+        save(draft)
     }
 }

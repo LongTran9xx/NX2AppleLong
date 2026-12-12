@@ -10,6 +10,8 @@ import ShellUI
 public enum GameDefaults {
     public static let padMapKey = "padMap"
     public static let keyMapKey = "keyMap"
+    /// Optional manually entered local IPv4 peers for `DM_NETWORK=lan`.
+    public static let lanPeersKey = "launcher.DM_LAN_PEERS"
     public static let suitePrefix = "dev.nx2apple.shell.game."
     /// True when the player turned cloud saves off for this game. It wins over the shell's cloud-saves folder, and
     /// choosing a folder for the game clears it.

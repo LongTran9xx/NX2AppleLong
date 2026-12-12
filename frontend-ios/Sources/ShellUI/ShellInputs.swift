@@ -261,6 +261,10 @@ public struct GameDetail: Identifiable, Equatable, Sendable {
     public var cloudNote: String
     public var dlc: String
     public var hasModifiedSettings: Bool
+    /// Optional manual IPv4 peer list for LAN games. Bonjour discovery remains automatic on Wi-Fi.
+    public var lanPeers: String
+    /// The peer list is supplied by the per-game env.txt and cannot be overridden in the UI.
+    public var lanPeersFromEnvFile: Bool
     /// The data or cloud-saves folder is the shell settings' one, not one the player picked for this game.
     public var dataFromShell: Bool
     public var cloudFromShell: Bool
@@ -280,7 +284,8 @@ public struct GameDetail: Identifiable, Equatable, Sendable {
                 cloudSaves: String? = nil, cloudNote: String = "", dlc: String = "", hasModifiedSettings: Bool = false,
                 dataFromShell: Bool = false, cloudFromShell: Bool = false, cloudCanUseShell: Bool = false,
                 latestSaveBackup: String? = nil, playSummary: String? = nil, cheatsSummary: GameCheatsSummary? = nil,
-                hasLocalSave: Bool = false, localSaveSummary: String? = nil) {
+                hasLocalSave: Bool = false, localSaveSummary: String? = nil,
+                lanPeers: String = "", lanPeersFromEnvFile: Bool = false) {
         self.game = game
         self.sections = sections
         self.dataSource = dataSource
@@ -297,6 +302,8 @@ public struct GameDetail: Identifiable, Equatable, Sendable {
         self.cheatsSummary = cheatsSummary
         self.hasLocalSave = hasLocalSave
         self.localSaveSummary = localSaveSummary
+        self.lanPeers = lanPeers
+        self.lanPeersFromEnvFile = lanPeersFromEnvFile
     }
 }
 
