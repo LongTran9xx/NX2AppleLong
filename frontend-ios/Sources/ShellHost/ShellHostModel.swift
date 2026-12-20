@@ -2418,6 +2418,7 @@ public struct ShellHostConfig: Sendable {
         env["DM_TOUCH_MENU_TEXT"] = Self.touchMenuText
         // Localized in-game screenshot toast messages for front_ios.m.
         env["DM_SCREENSHOT_TEXT"] = Self.screenshotText()
+        env["DM_TV_DISPLAY_TEXT"] = hostText("Viewing on external display")
         if let cheatsMenuText = ShellCheatsMenuText.encode() {
             env["DM_CHEATS_MENU_TEXT"] = cheatsMenuText
         }

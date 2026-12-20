@@ -57,6 +57,12 @@ typedef struct {
 
 static dm_glue_present_fn g_present;
 static dm_glue_focus_fn g_focus;
+typedef void (*dm_tv_window_fn)(void *);
+typedef void (*dm_tv_opmode_fn)(int);
+static dm_tv_window_fn g_tv_window_fn;
+static dm_tv_opmode_fn g_tv_opmode_fn;
+static UIWindow *g_tv_window;
+static UIWindowScene *g_tv_scene;
 static UIViewController *g_library_vc;
 static char g_active_exe[1024];
 static char g_active_game_id[64];
@@ -362,6 +368,10 @@ void dm_shell_return_to_library(void) {
         char finished_exe[1024];
         strlcpy(finished_exe, g_active_exe, sizeof finished_exe);
         const void *fbase = g_active_fbase;
+        if (g_tv_window_fn) g_tv_window_fn(NULL);   // detach while the game framework is still loaded
+        g_tv_window_fn = NULL;
+        g_tv_opmode_fn = NULL;
+        if (g_tv_window) { g_tv_window.hidden = YES; g_tv_window = nil; }
         g_active_fbase = NULL;
         g_active_exe[0] = '\0';
         g_active_game_id[0] = '\0';
@@ -580,6 +590,8 @@ const char *dm_shell_start_game(const char *const *keys, const char *const *valu
     dm_glue_start_fn start = (dm_glue_start_fn)dlsym(h, "dm_glue_start_game");
     dm_glue_present_fn present = (dm_glue_present_fn)dlsym(h, "dm_glue_present_game");
     dm_glue_focus_fn focus = (dm_glue_focus_fn)dlsym(h, "dm_glue_focus_event");
+    dm_tv_window_fn tv_window = (dm_tv_window_fn)dlsym(h, "front_tv_window");
+    dm_tv_opmode_fn tv_opmode = (dm_tv_opmode_fn)dlsym(h, "front_tv_opmode");
     if (!ver || *ver != DM_GLUE_VERSION || !start || !present || !focus) {
         snprintf(err, sizeof err, "This game's framework was built without its host (glue version %d, expected %d). Rebuild the game in the launcher.",
                  ver ? *ver : 0, DM_GLUE_VERSION);
@@ -601,6 +613,8 @@ const char *dm_shell_start_game(const char *const *keys, const char *const *valu
     g_active_fbase = info.dli_fbase;
     g_present = present;
     g_focus = focus;
+    g_tv_window_fn = tv_window;
+    g_tv_opmode_fn = tv_opmode;
     g_boot_ok = 1;
     return NULL;
 }
@@ -721,6 +735,27 @@ static void shell_arm_picture_stretch(UIWindow *window) {
     shell_apply_picture_stretch(window);
 }
 
+static void shell_tv_handoff(void) {
+    if (!g_tv_scene) return;
+    if (!g_tv_window_fn) {
+        if (g_boot_ok) fprintf(stderr, "shell: this game's framework has no external-display hook; the display mirrors the phone\n");
+        return;
+    }
+    int mode = (int)ShellTVDisplay.mode;   // 0 phone only, 1 TV 720p, 2 TV 1080p
+    if (!g_tv_window) {
+        g_tv_window = [[UIWindow alloc] initWithWindowScene:g_tv_scene];
+        g_tv_window.backgroundColor = UIColor.blackColor;
+        g_tv_window.hidden = NO;           // visible but not key; the phone keeps the controls
+    }
+    if (mode == 0) {
+        g_tv_window_fn(NULL);              // keep the TV black and the game on the phone
+        fprintf(stderr, "shell: external display mode is Phone only\n");
+        return;
+    }
+    if (g_tv_opmode_fn) g_tv_opmode_fn(mode == 1 ? 0 : 1);   // 720p handheld or 1080p docked
+    g_tv_window_fn((__bridge void *)g_tv_window);
+    fprintf(stderr, "shell: game handed to external display at %s\n", mode == 1 ? "720p handheld" : "1080p docked");
+}
 void dm_shell_present_game(void) {
     UIWindow *window = shell_key_window();
     if (!window || !g_present) { fprintf(stderr, "[RED] shell: no window for the game view\n"); return; }
@@ -729,6 +764,7 @@ void dm_shell_present_game(void) {
     dc_arm_observers();
     shell_sync_focus();
     shell_arm_picture_stretch(window);
+    shell_tv_handoff();
 }
 
 const char *dm_shell_active_game_id(void) {
@@ -741,6 +777,20 @@ void dm_shell_request_stop_game(void) {
     }
 }
 
+@interface ShellTVSceneDelegate : UIResponder <UIWindowSceneDelegate>
+@end
+@implementation ShellTVSceneDelegate
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
+    (void)session; (void)options;
+    g_tv_scene = (UIWindowScene *)scene;
+    shell_tv_handoff();
+}
+- (void)sceneDidDisconnect:(UIScene *)scene {
+    if (g_tv_window_fn) g_tv_window_fn(NULL);
+    if (g_tv_window) { g_tv_window.hidden = YES; g_tv_window = nil; }
+    if (g_tv_scene == (UIWindowScene *)scene) g_tv_scene = nil;
+}
+@end
 @interface App : UIResponder <UIApplicationDelegate>
 @end
 // Browsing may be portrait. Gameplay honors DM_ROTATION (auto follows the device: all except upside down on iPhone, all on iPad).
@@ -752,10 +802,22 @@ static UIInterfaceOrientationMask shell_orientations(UITraitCollection *traits) 
     return (UIInterfaceOrientationMask)dm_shell_orientation_mask(g_boot_ok != 0, rot, isPhone);
 }
 @implementation App
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    (void)application; (void)launchOptions;
+    [NSNotificationCenter.defaultCenter addObserverForName:ShellTVDisplay.changeNotificationName object:nil
+        queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) { (void)note; shell_tv_handoff(); }];
+    return YES;
+}
 - (UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
     return shell_orientations(window.traitCollection);   // iOS 26
 }
 - (UISceneConfiguration *)application:(UIApplication *)a configurationForConnectingSceneSession:(UISceneSession *)s options:(UISceneConnectionOptions *)o {
+    (void)a; (void)o;
+    if ([s.role isEqualToString:UIWindowSceneSessionRoleExternalDisplayNonInteractive]) {
+        UISceneConfiguration *configuration = [[UISceneConfiguration alloc] initWithName:@"TV" sessionRole:s.role];
+        configuration.delegateClass = ShellTVSceneDelegate.class;
+        return configuration;
+    }
     return [[UISceneConfiguration alloc] initWithName:@"Default" sessionRole:s.role];
 }
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {

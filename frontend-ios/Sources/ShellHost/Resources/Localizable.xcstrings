@@ -14897,6 +14897,12 @@
             "value": "Den här sparfilen innehåller delad enhetsdata (save_device). Byt till Spelare 1 innan du importerar den."
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản lưu này chứa dữ liệu thiết bị dùng chung (save_device). Hãy chuyển sang Người chơi 1 trước khi nhập."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -15321,6 +15327,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "已将 %@ 修改为 %@"
+          }
+        }
+      }
+    },
+    "Viewing on external display": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeige auf externem Bildschirm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viewing on external display"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrando en pantalla externa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage sur écran externe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizzazione sullo schermo esterno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外部ディスプレイに表示中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "외부 디스플레이에 표시 중"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exibindo na tela externa"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visas på extern skärm"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang hiển thị trên màn hình rời"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在外接显示器上显示"
           }
         }
       }

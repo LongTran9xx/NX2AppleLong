@@ -6,6 +6,7 @@ enum ShellSettingsRows {
     static let gameID = "shell"
     static let hud = "shell.hud"
     static let showFPS = "shell.showFPS"
+    static let astc4x4 = "shell.astc4x4"
     static let audioMix = "shell.audioMix"
     static let touchSize = "shell.touchSize"
     static let touchStick = "shell.touchStick"
@@ -384,6 +385,41 @@ struct ShellSettingsView: View {
                 } footer: {
                     Text(ShellStrings.text("Used by games that have no choice of their own."))
                 }
+
+                Section {
+                    Toggle(isOn: Binding(get: { store.astc4x4Fallback }, set: { store.storeASTC4x4Fallback($0); revision += 1 })) {
+                        Label(ShellStrings.text("ASTC 4×4 for older devices"), systemImage: "memorychip")
+                            .labelStyle(SettingsRowLabelStyle())
+                    }
+                    .toggleStyle(NativeCreamToggleStyle())
+                    .accessibilityIdentifier("setting.shell.astc4x4")
+                    .shellTarget("shs.row.\(ShellSettingsRows.astc4x4)") {
+                        store.storeASTC4x4Fallback(!store.astc4x4Fallback)
+                        revision += 1
+                    }
+                } header: {
+                    Text(ShellStrings.text("Graphics compatibility"))
+                } footer: {
+                    Text(ShellStrings.text("On GPUs without native BC support, this uses ASTC 4×4 for supported BC textures. Turning it off decompresses all BC textures and can use much more memory. It has no effect on GPUs with native BC support. Applies when a game starts."))
+                }
+
+                Section {
+                    Picker(selection: Binding(get: { store.tvDisplay }, set: { store.storeTVDisplay($0); revision += 1 })) {
+                        Text(ShellStrings.text("Phone only")).tag("off")
+                        Text(ShellStrings.text("TV · 720p (light)")).tag("720p")
+                        Text(ShellStrings.text("TV · 1080p (docked)")).tag("1080p")
+                    } label: {
+                        Label(ShellStrings.text("External display mode"), systemImage: "tv")
+                            .labelStyle(SettingsRowLabelStyle())
+                    }
+                    .accessibilityIdentifier("setting.shell.tvDisplay")
+                } header: {
+                    Text(ShellStrings.text("External display"))
+                } footer: {
+                    Text(ShellStrings.text("When a TV or monitor is connected, the game can use its screen while the phone keeps the touch controls. 720p stays in handheld mode; 1080p uses docked mode."))
+                }
+
+
             }
             .formStyle(.grouped)
             .labelStyle(SettingsRowLabelStyle())

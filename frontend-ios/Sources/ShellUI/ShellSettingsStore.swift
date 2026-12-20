@@ -26,6 +26,7 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public static let cloudSavesKey = "globalCloudSavesBookmark"
     public static let performanceHUDKey = "performanceHUD"       // true/false; a game's own row wins when set
     public static let showFPSKey = "showFPS"                   // true/false; a game's own row wins when set
+    public static let astc4x4FallbackKey = "astc4x4Fallback"     // true: use engine default ASTC fallback on GPUs without BC
     public static let dataFolderNameKey = "globalDataFolderName"
     public static let cloudSavesNameKey = "globalCloudSavesFolderName"
     public static let touchSizeKey = "touchSize"                 // small, medium or large: DM_TOUCH_SIZE (landscape)
@@ -41,6 +42,9 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public static let touchOrientationMigratedKey = "touchOrientationMigrated"
     public static let touchLayoutKey = "touchLayout"             // the player's arrangement: DM_TOUCH_LAYOUT for every game
     public static let landscapeLibraryModeKey = "landscapeLibraryMode"
+    public static let tvDisplayKey = "tvDisplay"                       // off, 720p or 1080p external-display mode
+    public static let tvDisplays = ["off", "720p", "1080p"]
+    public static let tvDisplayDidChange = Notification.Name("DMShellTVDisplayDidChange")
 
     public enum LandscapeLibraryMode: String, Equatable, Sendable {
         case coverFlow
@@ -123,12 +127,29 @@ public final class ShellSettingsStore: @unchecked Sendable {
         defaults.object(forKey: Self.showFPSKey) as? Bool
     }
 
+    /// The engine defaults to BC1-3 → ASTC 4×4 on GPUs without native BC. False opts out to full decompression.
+    public var astc4x4Fallback: Bool { defaults.object(forKey: Self.astc4x4FallbackKey) as? Bool ?? true }
+
+    /// Where the connected external display gets the game picture: phone only, 720p handheld, or 1080p docked.
+    public var tvDisplay: String {
+        let value = defaults.string(forKey: Self.tvDisplayKey) ?? "1080p"
+        return Self.tvDisplays.contains(value) ? value : "1080p"
+    }
+
+
     public func storeDataFolderName(_ name: String) { defaults.set(name, forKey: Self.dataFolderNameKey) }
     public func storeCloudSavesFolderName(_ name: String) { defaults.set(name, forKey: Self.cloudSavesNameKey) }
     public func clearDataFolderName() { defaults.removeObject(forKey: Self.dataFolderNameKey) }
     public func clearCloudSavesFolderName() { defaults.removeObject(forKey: Self.cloudSavesNameKey) }
     public func storePerformanceHUD(_ on: Bool) { defaults.set(on, forKey: Self.performanceHUDKey) }
     public func storeShowFPS(_ on: Bool) { defaults.set(on, forKey: Self.showFPSKey) }
+    public func storeASTC4x4Fallback(_ on: Bool) { defaults.set(on, forKey: Self.astc4x4FallbackKey) }
+    public func storeTVDisplay(_ value: String) {
+        guard Self.tvDisplays.contains(value), value != tvDisplay else { return }
+        if value == "1080p" { defaults.removeObject(forKey: Self.tvDisplayKey) }
+        else { defaults.set(value, forKey: Self.tvDisplayKey) }
+        NotificationCenter.default.post(name: Self.tvDisplayDidChange, object: nil)
+    }
 
     /// The touch controls' size for the given orientation: small, medium (built-in) or large.
     public func touchSize(for orientation: TouchOrientation) -> String {
@@ -459,6 +480,7 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public var gameDefaults: [String: String] {
         var values = performanceHUD.map { ["DM_METAL_HUD": $0 ? "1" : "0"] } ?? [:]
         if let showFPS { values["DM_SHOW_FPS"] = showFPS ? "1" : "0" }
+        if !astc4x4Fallback { values["DM_NO_BC_ASTC"] = "0" }
         if padMerge { values["DM_PAD_MERGE"] = "1" }
         if audioMix { values["DM_AUDIO_MIX"] = "1" }
         let landscapeSize = touchSize(for: .landscape)

@@ -1,0 +1,162 @@
+From 4d382cb2d12abfded4060e078249de12b2987d69 Mon Sep 17 00:00:00 2001
+From: Long Tran <trantkeelong95@gmail.com>
+Date: Mon, 21 Dec 2026 01:01:23 +0800
+Subject: [PATCH] ios: shell-driven external display modes
+
+Upstream-Status: pending
+
+Reason: the shared shell needs selectable phone-only, handheld 720p, and docked 1080p external-display hand-off on the v1.5.5 engine pin
+
+Issue: LNPANDY/NX2Apple#502
+---
+ dm/ios/Sources/DmGameMenu.h   |  1 +
+ dm/ios/Sources/GameMenu.swift |  7 ++--
+ dm/ios/Sources/front_ios.m    | 63 +++++++++++++++++++++++++++++++++--
+ 3 files changed, 67 insertions(+), 4 deletions(-)
+
+diff --git a/dm/ios/Sources/DmGameMenu.h b/dm/ios/Sources/DmGameMenu.h
+index 7dd9414..ad6b259 100644
+--- a/dm/ios/Sources/DmGameMenu.h
++++ b/dm/ios/Sources/DmGameMenu.h
+@@ -6,6 +6,7 @@
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
++int dm_opmode(void);          // current operation mode: 0 handheld, 1 docked
+ void *dm_game_menu(void);   // GameMenu.swift: a retained UIMenu, rebuilt each time it opens
+ void front_screenshot_take(void);   // front_ios.m: clean async screenshot of the next presented frame → Photos (fallback: DM_ALBUM_DIR / Documents/album)
+ bool dm_pad_tap(void);   // DmGamepad.m: Tap mode (no controls, every touch to the game)
+diff --git a/dm/ios/Sources/GameMenu.swift b/dm/ios/Sources/GameMenu.swift
+index b15849e..82ffc58 100644
+--- a/dm/ios/Sources/GameMenu.swift
++++ b/dm/ios/Sources/GameMenu.swift
+@@ -105,8 +105,11 @@ private func touchControlsMenu() -> UIMenu {
+ }
+ 
+ private func gameMenuRow(_ m: LauncherModel, _ s: Setting) -> UIMenuElement {
+-    let now = m.values[s.env] ?? s.def, fixed = m.fixed.contains(s.env)
+-    let attributes: UIMenuElement.Attributes = fixed ? .disabled : []
++    let initialNow = m.values[s.env] ?? s.def
++    let tvLocked = s.env == "DM_OPMODE" && dm_tv_connected()
++    let now = tvLocked ? (dm_opmode() != 0 ? "1" : "0") : initialNow
++    let fixed = m.fixed.contains(s.env)
++    let attributes: UIMenuElement.Attributes = (fixed || tvLocked) ? .disabled : []
+     func pick(_ v: String) { m.choose(s, v); _ = dm_setting_live(s.env, v) }
+     if s.kind == "toggle" {
+         let a = UIAction(title: s.label, attributes: attributes, state: now == s.onValue ? .on : .off) { _ in pick(now == s.onValue ? s.offValue : s.onValue) }
+diff --git a/dm/ios/Sources/front_ios.m b/dm/ios/Sources/front_ios.m
+index 13f818e..22dbcd9 100644
+--- a/dm/ios/Sources/front_ios.m
++++ b/dm/ios/Sources/front_ios.m
+@@ -47,6 +47,8 @@ static void screen_refresh(void);
+ static void front_ios_audio_watch(void);
+ static void front_ios_audio_mute_changed(void);
+ static UILabel *front_ios_fps_label(void);
++static UILabel *front_ios_docked_label(void);
++static NSString *front_ios_docked_text(void);
+ 
+ @interface DmGameView : UIView
+ @property (nonatomic) CGFloat maxPixelWidth;   // 0: the screen's own pixels; a TV caps the drawable at 1920 across (tv_attach)
+@@ -101,6 +103,7 @@ static void tv_attach(void);
+ @property (nonatomic, strong) DmGameView *game;
+ @property (nonatomic, strong) UIView *pad;
+ @property (nonatomic, strong) UILabel *fps;
++@property (nonatomic, strong) UILabel *docked;
+ @property (nonatomic) BOOL launched;
+ @property (nonatomic, strong) id tv;   // the TV scene accessory's registration (iOS 27)
+ @property (nonatomic) BOOL customPicture;   // DM_VIEWPORT_CUSTOM: custom landscape viewport (DmLayout.h dm_layout_custom_picture)
+@@ -258,6 +261,12 @@ static void launcher_done(void) { [g_root startGame]; }
+         CGFloat u = layout.separated ? MIN(MIN(s.size.height / 430.0, s.size.width / 700.0), 1.3) : MIN(b.size.height / 430.0, 1.3);
+         self.fps.frame = CGRectMake(floor(CGRectGetMinX(s) + 130 * u), floor(CGRectGetMinY(s) + 22 * u - 11), 64, 22);
+     }
++    if (onTV && !self.docked) {   // the docked notice: the picture is on the TV, this screen is the controller — a dim line mid-screen
++        self.docked = front_ios_docked_label();
++        [self.view addSubview:self.docked];
++    }
++    self.docked.hidden = !onTV;
++    if (onTV) self.docked.center = CGPointMake(CGRectGetMidX(b), CGRectGetMidY(b));
+ }
+ - (void)showFPS:(BOOL)on {   // the frame-rate counter: DM_SHOW_FPS at Play, then the in-game menu
+     if (on && !self.fps) { self.fps = front_ios_fps_label(); [self.view addSubview:self.fps]; [self.view setNeedsLayout]; }   // above the pad, which hides while a controller is connected
+@@ -324,6 +333,7 @@ void dm_rotation_set(const char *value) {
+ - (void)viewDidLayoutSubviews { [super viewDidLayoutSubviews]; for (UIView *v in self.view.subviews) v.frame = dm_aspect_fit(self.view.bounds, g_picture_aspect); }
+ @end
+ static UIWindow *g_tv; static int g_tv_mode_was = -1;
++static int g_tv_opmode = 1;   // 1 docked at 1080p, 0 handheld at 720p while the picture stays on the TV
+ static void tv_attach(void) {
+     DmGameView *v = g_root.game; if (!g_tv || !v || v.superview == g_tv.rootViewController.view) return;
+     // at most 1080p: the game renders 1080p docked, and a 4K drawable only adds an upscale and a 4K stream (an AirPlay TV showed black, the GPU went from 15 to 60 ms a frame).
+@@ -332,8 +342,9 @@ static void tv_attach(void) {
+     [g_tv.rootViewController.view addSubview:v]; [g_tv.rootViewController.view setNeedsLayout]; [g_root.view setNeedsLayout];   // the phone's pad takes the whole screen
+     CGRect f = dm_aspect_fit(g_tv.bounds, g_picture_aspect); CGFloat scale = MIN(g_tv.windowScene.screen.nativeScale, 1920.0 / MAX(f.size.width, 1));
+     if (g_tv_mode_was < 0) g_tv_mode_was = dm_opmode();
+-    dm_set_opmode(1); dm_gamepad_opmode_changed();
+-    LOG("front end: TV connected (%.0fx%.0f points), the picture moves there at %.0fx%.0f, console mode", g_tv.bounds.size.width, g_tv.bounds.size.height, f.size.width * scale, f.size.height * scale);
++    dm_set_opmode(g_tv_opmode); dm_gamepad_opmode_changed();
++    LOG("front end: TV connected (%.0fx%.0f points), the picture moves there at %.0fx%.0f, %s", g_tv.bounds.size.width, g_tv.bounds.size.height, f.size.width * scale, f.size.height * scale, g_tv_opmode ? "console mode" : "handheld mode (720p light)");
++    g_root.docked.text = front_ios_docked_text();
+ }
+ static void tv_detach(void) {
+     DmGameView *v = g_root.game; g_tv = nil; v.maxPixelWidth = 0;
+@@ -341,6 +352,38 @@ static void tv_detach(void) {
+     if (g_tv_mode_was >= 0) { dm_set_opmode(g_tv_mode_was); g_tv_mode_was = -1; dm_gamepad_opmode_changed(); }
+     LOG("front end: TV disconnected, the picture is back on the phone");
+ }
++static void tv_opmode_set(int mode) {
++    mode = mode ? 1 : 0;
++    if (mode == g_tv_opmode) return;
++    g_tv_opmode = mode;
++    LOG("front end: external display at %s%s", mode ? "1080p (docked)" : "720p (handheld)", g_tv ? ", applied to the running game" : "");
++    if (g_tv) { dm_set_opmode(mode); dm_gamepad_opmode_changed(); }
++    g_root.docked.text = front_ios_docked_text();
++}
++// The shell's own TV scene (DmShell's manifest declares the role and its app binary holds the delegate, because DmTVSceneDelegate
++// below is only loaded with a game's framework, dlopen'd at Play): the window it made arrives here, at the scene's willConnect and
++// again when a game is presented into the phone's window. The engine installs its own TV view controller — the aspect fit reads
++// g_picture_aspect — and attaches as with a scene of its own; NULL detaches. The one-game app never calls it
++__attribute__((used, visibility("default")))
++void front_tv_window(void *win) {
++    dispatch_block_t work = ^{
++        UIWindow *w = (__bridge UIWindow *)win;
++        if (w == g_tv) return;
++        if (g_tv) tv_detach();   // a different window, or none: the picture back on the phone first
++        if (!w) return;
++        w.rootViewController = [DmTVVC new]; w.hidden = NO;   // as DmTVSceneDelegate's willConnect: without a window iOS goes on mirroring the phone
++        g_tv = w; tv_attach();
++    };
++    if ([NSThread isMainThread]) work();
++    else dispatch_async(dispatch_get_main_queue(), work);
++}
++__attribute__((used, visibility("default")))
++void front_tv_opmode(int mode) {
++    dispatch_block_t work = ^{ tv_opmode_set(mode); };
++    if ([NSThread isMainThread]) work();
++    else dispatch_async(dispatch_get_main_queue(), work);
++}
++
+ void front_picture_shape(int w, int h) {   // front.h: the views take the presented picture's shape (a taller one under DM_SCREEN_ASPECT) instead of 16:9
+     if (w <= 0 || h <= 0) return;
+     CGFloat a = (CGFloat)w / h;
+@@ -444,6 +487,22 @@ static UILabel *front_ios_fps_label(void) {
+     return l;
+ }
+ 
++// The docked notice (DmRootVC keeps it centered over the pad while the picture is on the TV): dim, untouchable
++static NSString *front_ios_docked_text(void) {
++    const char *raw = getenv("DM_TV_DISPLAY_TEXT");
++    NSString *prefix = raw ? [NSString stringWithUTF8String:raw] : nil;
++    if (!prefix.length) prefix = @"Viewing on external display";
++    return [NSString stringWithFormat:@"%@ · %@", prefix, g_tv_opmode ? @"1080p" : @"720p"];
++}
++static UILabel *front_ios_docked_label(void) {
++    UILabel *l = [UILabel new];
++    l.font = [UIFont systemFontOfSize:15 weight:UIFontWeightMedium]; l.textColor = [UIColor colorWithWhite:1 alpha:0.55];
++    l.textAlignment = NSTextAlignmentCenter; l.userInteractionEnabled = NO;
++    l.text = front_ios_docked_text();
++    [l sizeToFit];
++    return l;
++}
++
+ // Progress screen of the prepare step (front.h front_progress): a dark view over the game's view and the pad, the title, a bar and a count, centered; UIKit views, so it draws while the game's thread waits
+ static UIView *g_prog; static UILabel *g_prog_count; static UIProgressView *g_prog_bar; static UILabel *g_prog_title;
+ void (*front_progress_hook)(const char *title, long done, long total);

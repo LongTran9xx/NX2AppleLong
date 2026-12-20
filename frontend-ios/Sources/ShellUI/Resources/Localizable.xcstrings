@@ -3991,6 +3991,76 @@
         }
       }
     },
+    "ASTC 4×4 for older devices": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 für ältere Geräte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 for older devices"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 para dispositivos antiguos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 pour les appareils anciens"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 per dispositivi meno recenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旧世代デバイス向け ASTC 4×4"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구형 기기용 ASTC 4×4"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 para dispositivos antigos"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 för äldre enheter"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASTC 4×4 cho thiết bị đời cũ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旧款设备使用 ASTC 4×4"
+          }
+        }
+      }
+    },
     "Activity log": {
       "localizations": {
         "de": {
@@ -7200,7 +7270,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hãy tạo lại trò chơi này trên máy Mac rồi cài lên thiết bị này. Ứng dụng NX2Apple kiểm tra từng tệp khi tạo bản build để bảo đảm bản mới đầy đủ."
+            "value": "Build lại game này trên máy Mac rồi cài vào thiết bị. Ứng dụng Mac kiểm tra từng tệp trong lúc build để đảm bảo bản mới đầy đủ."
           }
         },
         "zh-Hans": {
@@ -12520,7 +12590,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docked (1080p)"
+            "value": "Gắn đế"
           }
         },
         "zh-Hans": {
@@ -14697,6 +14767,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出存档…"
+          }
+        }
+      }
+    },
+    "External display": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Externer Bildschirm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External display"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla externa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran externe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo esterno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外部ディスプレイ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "외부 디스플레이"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tela externa"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extern skärm"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình rời"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外接显示器"
+          }
+        }
+      }
+    },
+    "External display mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigemodus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External display mode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modalità schermo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示モード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "디스플레이 모드"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de exibição"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visningsläge"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ hiển thị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示模式"
           }
         }
       }
@@ -18271,6 +18481,76 @@
         }
       }
     },
+    "Graphics compatibility": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafikkompatibilität"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphics compatibility"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilidad gráfica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilité graphique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilità grafica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラフィック互換性"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그래픽 호환성"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilidade gráfica"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafikkompatibilitet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tương thích đồ họa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图形兼容性"
+          }
+        }
+      }
+    },
     "HDR": {
       "localizations": {
         "de": {
@@ -18400,7 +18680,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Handheld (720p)"
+            "value": "Cầm tay"
           }
         },
         "zh-Hans": {
@@ -26657,6 +26937,12 @@
             "value": "Stäng av ljudet"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt tiếng"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -29185,6 +29471,76 @@
         }
       }
     },
+    "On GPUs without native BC support, this uses ASTC 4×4 for supported BC textures. Turning it off decompresses all BC textures and can use much more memory. It has no effect on GPUs with native BC support. Applies when a game starts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf GPUs ohne native BC-Unterstützung werden geeignete BC-Texturen mit ASTC 4×4 gespeichert. Beim Ausschalten werden alle BC-Texturen dekomprimiert und können deutlich mehr Speicher belegen. Keine Auswirkung auf GPUs mit nativer BC-Unterstützung. Gilt ab dem nächsten Spielstart."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On GPUs without native BC support, this uses ASTC 4×4 for supported BC textures. Turning it off decompresses all BC textures and can use much more memory. It has no effect on GPUs with native BC support. Applies when a game starts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En GPU sin compatibilidad BC nativa, usa ASTC 4×4 para las texturas BC compatibles. Al desactivarlo, todas las texturas BC se descomprimen y pueden usar mucha más memoria. No afecta a GPU con BC nativo. Se aplica al iniciar un juego."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur les GPU sans prise en charge BC native, utilise ASTC 4×4 pour les textures BC compatibles. La désactivation décompresse toutes les textures BC et peut utiliser beaucoup plus de mémoire. Aucun effet sur les GPU avec BC natif. Le réglage prend effet au prochain lancement du jeu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulle GPU senza supporto BC nativo, usa ASTC 4×4 per le texture BC compatibili. Disattivandolo, tutte le texture BC vengono decompresse e possono usare molta più memoria. Nessun effetto sulle GPU con BC nativo. Si applica al prossimo avvio del gioco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BCに標準対応していないGPUでは、対応するBCテクスチャにASTC 4×4を使用します。オフにするとすべてのBCテクスチャを展開するため、メモリ使用量が大幅に増える場合があります。BC対応GPUには影響しません。次回のゲーム起動時に適用されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 BC를 지원하지 않는 GPU에서 호환되는 BC 텍스처에 ASTC 4×4를 사용합니다. 끄면 모든 BC 텍스처를 압축 해제하므로 메모리를 훨씬 더 많이 사용할 수 있습니다. 기본 BC 지원 GPU에는 영향이 없습니다. 다음 게임 실행부터 적용됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em GPUs sem suporte nativo a BC, usa ASTC 4×4 nas texturas BC compatíveis. Ao desativar, todas as texturas BC são descompactadas e podem usar muito mais memória. Não afeta GPUs com BC nativo. Vale na próxima inicialização do jogo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "På GPU:er utan inbyggt BC-stöd används ASTC 4×4 för kompatibla BC-texturer. När funktionen stängs av packas alla BC-texturer upp och kan använda mycket mer minne. Ingen påverkan på GPU:er med inbyggt BC-stöd. Gäller nästa gång spelet startas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trên GPU không hỗ trợ BC, chế độ này dùng ASTC 4×4 cho các texture BC tương thích. Khi tắt, engine giải nén mọi texture BC và có thể dùng nhiều bộ nhớ hơn. Không ảnh hưởng GPU có hỗ trợ BC. Áp dụng khi mở game lần tới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在不原生支持 BC 的 GPU 上，对兼容的 BC 纹理使用 ASTC 4×4。关闭后会解压所有 BC 纹理，可能占用更多内存。对原生支持 BC 的 GPU 没有影响。下次启动游戏时生效。"
+          }
+        }
+      }
+    },
     "On a controller": {
       "localizations": {
         "de": {
@@ -30515,6 +30871,76 @@
         }
       }
     },
+    "Phone only": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur iPhone"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo teléfono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléphone uniquement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo telefono"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneのみ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone만"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Somente telefone"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endast telefon"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ iPhone"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅手机"
+          }
+        }
+      }
+    },
     "Picture": {
       "localizations": {
         "de": {
@@ -31619,6 +32045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spelare %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người dùng %lld"
           }
         },
         "zh-Hans": {
@@ -41485,6 +41917,12 @@
             "value": "Byt till omslagsflöde"
           }
         },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển sang dạng Cover Flow"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -41547,6 +41985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Byt till rutnätsvy"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển sang chế độ lưới"
           }
         },
         "zh-Hans": {
@@ -41686,7 +42130,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docked (1080p)"
+            "value": "TV (gắn đế)"
           }
         },
         "zh-Hans": {
@@ -41763,6 +42207,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "电视分辨率"
+          }
+        }
+      }
+    },
+    "TV · 1080p (docked)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (angedockt)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (docked)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (acoplado)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (station)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (dock)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p（ドック）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (도킹)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (dock)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (dockat)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p (gắn đế)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 1080p（底座）"
+          }
+        }
+      }
+    },
+    "TV · 720p (light)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (leicht)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (light)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (ligero)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (léger)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (leggera)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p（軽量）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (가벼움)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (leve)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (lätt)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p (nhẹ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV · 720p（轻量）"
           }
         }
       }
@@ -43156,7 +43740,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dữ liệu trò chơi trên thiết bị này sẽ bị xóa và trò chơi sẽ biến khỏi danh sách. Thư mục bạn tự chọn không bị ảnh hưởng. Hãy gửi lại dữ liệu trò chơi từ máy Mac để khôi phục."
+            "value": "Dữ liệu game trên thiết bị này sẽ bị xóa và game bị gỡ khỏi danh sách. Thư mục bạn tự chọn sẽ không bị đụng đến. Hãy gửi lại dữ liệu game từ máy tính để thêm lại."
           }
         },
         "zh-Hans": {
@@ -43786,7 +44370,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trò chơi này cần phiên bản ứng dụng mới hơn. Hãy cập nhật NX2Apple trên máy Mac, rồi cài lại ứng dụng lên thiết bị này."
+            "value": "Game này cần phiên bản ứng dụng mới hơn. Hãy cập nhật bằng ứng dụng trên máy Mac, rồi cài lại vào thiết bị này."
           }
         },
         "zh-Hans": {
@@ -46317,79 +46901,6 @@
         }
       }
     },
-
-
-    "User %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Benutzer %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "User %lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usuario %lld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisateur %lld"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utente %lld"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ユーザー %lld"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사용자 %lld"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usuário %lld"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Användare %lld"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Người dùng %lld"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用户 %lld"
-          }
-        }
-      }
-    },
-
     "Uses more GPU time and can increase heat.": {
       "localizations": {
         "de": {
@@ -47016,6 +47527,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "通过 SideStore、AltStore 等工具以开发描述文件侧载安装 NX2Apple 时，在此导入与签壳同一张的 .p12 证书，即可让放入 Frameworks 文件夹的游戏框架在启动时以一致证书自动签名运行。分发证书或证书不一致无法从 Frameworks 加载，需在电脑上重新安装。通过 Mac Xcode 直接安装无需设置。"
+          }
+        }
+      }
+    },
+    "When a TV or monitor is connected, the game can use its screen while the phone keeps the touch controls. 720p stays in handheld mode; 1080p uses docked mode.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn ein Fernseher oder Monitor verbunden ist, kann das Spiel dort erscheinen, während das Telefon die Touch-Steuerung behält. 720p nutzt den Handheld-Modus; 1080p den angedockten Modus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a TV or monitor is connected, the game can use its screen while the phone keeps the touch controls. 720p stays in handheld mode; 1080p uses docked mode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al conectar un televisor o monitor, el juego puede mostrarse allí mientras el teléfono conserva los controles táctiles. 720p mantiene el modo portátil; 1080p usa el modo acoplado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jeu peut être affiché sur un téléviseur ou moniteur connecté, tandis que le téléphone conserve les commandes tactiles. 720p utilise le mode portable ; 1080p le mode dock."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando è collegato un televisore o monitor, il gioco può apparire sullo schermo esterno mentre il telefono mantiene i controlli touch. 720p usa la modalità portatile; 1080p la modalità dock."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テレビまたはモニター接続時に、ゲームを外部画面へ表示し、iPhoneにはタッチ操作を残します。720pは携帯モード、1080pはドックモードで動作します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV나 모니터가 연결되면 게임은 외부 화면에 표시하고 휴대폰에는 터치 조작을 유지합니다. 720p는 휴대 모드, 1080p는 도킹 모드로 실행됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando uma TV ou monitor estiver conectado, o jogo pode aparecer nessa tela enquanto o telefone mantém os controles por toque. 720p usa o modo portátil; 1080p usa o modo dock."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "När en TV eller skärm är ansluten kan spelet visas där medan telefonen behåller touchkontrollerna. 720p använder handhållet läge; 1080p använder dockat läge."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi kết nối TV hoặc màn hình, game có thể hiển thị trên màn hình rời còn iPhone giữ các nút cảm ứng. 720p dùng chế độ cầm tay; 1080p dùng chế độ gắn đế."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接电视或显示器后，游戏可显示在外屏，手机保留触控按键。720p 使用掌机模式；1080p 使用底座模式。"
           }
         }
       }
