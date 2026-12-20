@@ -1467,8 +1467,9 @@ class LibraryAndSpaceTests(unittest.TestCase):
         for sym in build_app.REQUIRED_DYLIB_SYMBOLS:
             c_name = sym.lstrip('_')
             self.assertRegex(combined_src, rf'\b{re.escape(c_name)}\b')
+        classified = set(build_app.REQUIRED_DYLIB_SYMBOLS) | set(build_app.OPTIONAL_DYLIB_SYMBOLS)
         for sym in re.findall(r'dlsym\([^,]+,\s*"([^"]+)"\)', main_src + '\n' + boot_hdr):
-            self.assertIn(f'_{sym}', build_app.REQUIRED_DYLIB_SYMBOLS)
+            self.assertIn(f'_{sym}', classified)
 
         # Verify shader_lib_real_path uses the synced engine's shader_lib.view(lib) for both .img and folder
         self.assertIsNotNone(build_app._shader_lib_module(eng))

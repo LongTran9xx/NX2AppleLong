@@ -530,15 +530,17 @@ def link(clang: Path, sdk: Path, objs: list[Path], frameworks: list[str], out: P
 # What the shell dlsym()s out of a game framework, by the names the engine itself defines:
 # `dmgame_image_marker` is DmGameMarker.m (FrameworkBootstrap.h finds it through
 # DM_FRAMEWORK_MARKER), and `dm_glue_version` / `dm_glue_start_game` / `dm_glue_present_game` /
-# `dm_glue_focus_event` are ShellGlue.m (ShellMain.m checks all four). The optional TV hand-off
-# hooks are also required so an external-display mode works in the shared shell. Internal host
-# symbols stay hidden behind `-exported_symbol` so multiple game frameworks never collide in one shell process.
+# `dm_glue_focus_event` are ShellGlue.m (ShellMain.m checks all four). Internal host symbols stay
+# hidden behind `-exported_symbol` so multiple game frameworks never collide in one shell process.
+# TV hand-off hooks are optional so frameworks built before external-display support still load.
 REQUIRED_DYLIB_SYMBOLS = (
     '_dmgame_image_marker',
     '_dm_glue_version',
     '_dm_glue_start_game',
     '_dm_glue_present_game',
     '_dm_glue_focus_event',
+)
+OPTIONAL_DYLIB_SYMBOLS = (
     '_front_tv_window',
     '_front_tv_opmode',
 )
