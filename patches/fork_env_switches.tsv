@@ -53,5 +53,6 @@ DM_TOUCH_SIZE	player	iOS touch-control size: small, medium (default) or large. C
 DM_TOUCH_SIZE_PORTRAIT	player	iOS portrait touch-control size: small, medium or large. Unset inherits DM_TOUCH_SIZE
 DM_TOUCH_STICK	player	iOS left touch-stick position: corner (default), higher or inward
 DM_TOUCH_STICK_PORTRAIT	player	iOS portrait left touch-stick position: corner, higher or inward. Unset inherits DM_TOUCH_STICK
+DM_TV_DISPLAY_TEXT	switch	Localized iOS shared-shell notice shown on the phone while the game picture is on an external display; appends the current 720p or 1080p mode
 DM_UI_HOLD	test	When set, keeps the controller mapping test window open for 60 seconds after its UI screenshot for manual inspection
 DM_VIRTUAL_NMOUSE	player	0 disables virtual Switch 2 Nmouse emulation from Mac mouse or iOS touch and pointer input (enabled by default while the game requests Nmouse and no physical Joy-Con 2 mouse is connected)
