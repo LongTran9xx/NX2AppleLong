@@ -46,3 +46,4 @@
 0094-ios-shell-driven-external-display-modes.patch
 0095-build-reuse-stamped-defaults-romfs.patch
 0096-ios-keep-external-display-phone-blank-with-a-con.patch
+0097-ios-blank-the-phone-surface-while-tv-uses-a-cont.patch
