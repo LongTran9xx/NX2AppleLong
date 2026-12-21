@@ -24,6 +24,7 @@ struct NativeGameSettingControl: View {
                         FromEnvFileMark(rowID: row.id)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             case .range(let lower, let upper, let step, let unit):
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .firstTextBaseline) {

@@ -826,26 +826,38 @@ struct NativeChoiceControl: View {
 
     var body: some View {
         if case .choice(let options) = row.kind {
+            let compactConsoleMode = inline && row.id == "DM_OPMODE" && (width.map { $0 < 600 } ?? true)
+            let effectiveMenuOnly = menuOnly || compactConsoleMode
+            let columnWidth = Self.inlineColumnWidth(containerWidth: width, menuOnly: effectiveMenuOnly)
             let segmented = Self.usesSegmentedControl(
                 options: options,
-                menuOnly: menuOnly,
+                menuOnly: effectiveMenuOnly,
                 inline: inline,
                 width: width,
                 textScale: ChoicePresentation.textScale(typeSize)
             )
             VStack(alignment: .leading, spacing: 8) {
                 if inline {
-                    LabeledContent {
+                    HStack(alignment: .center, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ChangedSettingLabel(row: row)
+                            if !row.note.isEmpty {
+                                Text(row.note).shellType(ShellType.note).foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
                         choiceControl(options: options, segmented: segmented)
-                    } label: {
-                        ChangedSettingLabel(row: row)
+                            .frame(width: columnWidth, alignment: .trailing)
+                            .layoutPriority(1)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     Text(row.label).shellType(ShellType.settingLabel)
                         .fixedSize(horizontal: false, vertical: true)
                     choiceControl(options: options, segmented: segmented)
                 }
-                if !row.note.isEmpty {
+                if !inline && !row.note.isEmpty {
                     Text(row.note).shellType(ShellType.note).foregroundStyle(.secondary)
                 }
                 if row.fromEnvFile {
@@ -865,17 +877,25 @@ struct NativeChoiceControl: View {
             NativeCreamSegmentedControl(
                 options: options,
                 value: row.value,
-                inline: inline,
+                inline: false,
                 accessibilityLabel: row.label,
                 accessibilityIdentifier: "setting.\(row.id)",
                 change: change
             )
+            .frame(maxWidth: .infinity, alignment: .trailing)
         } else {
             picker(options)
                 .pickerStyle(.menu)
                 .tint(ShellPalette.cream)
+                .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("setting.\(row.id)")
         }
+    }
+
+    nonisolated static func inlineColumnWidth(containerWidth: CGFloat?, menuOnly: Bool) -> CGFloat {
+        let total = containerWidth.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? 360
+        if menuOnly { return min(max(total * 0.42, 136), 180) }
+        return min(max(total * 0.65, 0), 240)
     }
 
     /// Resolves whether to render as segmented control, keeping the first layout pass (`width == nil`) consistent with
@@ -888,8 +908,8 @@ struct NativeChoiceControl: View {
         textScale: CGFloat
     ) -> Bool {
         guard !menuOnly else { return false }
-        if inline, let width, width * 0.65 < 200 { return false }
-        let availableWidth = inline ? width.map { $0 * 0.65 } : width
+        let availableWidth = inline ? width.map { min($0 * 0.65, 240) } : width
+        if inline, let availableWidth, availableWidth < NativeCreamSegmentedSizing.minimumWidth { return false }
         return ChoicePresentation.resolve(labels: options.map(\.label), width: availableWidth, textScale: textScale) == .segmented
     }
 

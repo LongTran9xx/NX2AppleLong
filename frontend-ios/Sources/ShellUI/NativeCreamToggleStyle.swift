@@ -7,10 +7,15 @@ import UIKit
 struct NativeCreamToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         #if os(iOS)
-        HStack(spacing: 16) {
-            configuration.label.frame(maxWidth: .infinity, alignment: .leading)
-            NativeCreamSwitch(isOn: configuration.$isOn).fixedSize()
+        ZStack(alignment: .trailing) {
+            configuration.label
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // Reserve the switch column so long translated labels and notes wrap before it.
+                .padding(.trailing, 64)
+            NativeCreamSwitch(isOn: configuration.$isOn)
+                .frame(width: 52, alignment: .trailing)
         }
+        .frame(maxWidth: .infinity, alignment: .trailing)
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch)
         }
