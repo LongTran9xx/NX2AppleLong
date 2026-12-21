@@ -96,6 +96,8 @@ public struct LauncherProfile: Decodable, Equatable, Sendable {
     public static let fillNote = "Fill crops the game's 16:9 picture to cover the screen. Health bars, subtitles or maps near the edges can be cut off. A full-screen picture without cropping needs a patch for each game."
     public static let stretchNote = "Stretch fills the screen without cropping, but the picture is stretched to the screen's shape."
     public static let fillAndStretchNote = fillNote + " " + stretchNote
+    public static let iPad11ScreenOption = ["1.439", "iPad 11-inch screen (1.44:1)"]
+    public static let iPadLargeScreenOption = ["1.333", "iPad 12.9/13-inch screen (4:3)"]
 
     func withShellPictureFit() -> LauncherProfile {
         var copy = self
@@ -123,6 +125,15 @@ public struct LauncherProfile: Decodable, Equatable, Sendable {
                     copy.settings[i].note += Self.stretchNote
                 }
             }
+            copy.settings[i].options = options
+        }
+        for i in copy.settings.indices where copy.settings[i].env == "DM_SCREEN_ASPECT" && copy.settings[i].kind == "choice" {
+            guard var options = copy.settings[i].options else { continue }
+            let iPadOptions = [Self.iPad11ScreenOption, Self.iPadLargeScreenOption]
+                .filter { candidate in !options.contains { $0.first == candidate[0] } }
+            guard !iPadOptions.isEmpty else { continue }
+            let switchIndex = options.firstIndex { $0.first == "0" } ?? options.endIndex
+            options.insert(contentsOf: iPadOptions, at: switchIndex)
             copy.settings[i].options = options
         }
         return copy

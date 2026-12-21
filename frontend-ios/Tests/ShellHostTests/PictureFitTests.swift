@@ -283,6 +283,39 @@ import ShellUI
         #expect(launcher.launched.last?.environment["DM_PICTURE_FIT"] == "fit")
     }
 
+    @Test func iPadScreenShapePresetsAreAddedOnlyWhenTheGameSupportsScreenShape() throws {
+        let row: [String: Any] = [
+            "env": "DM_SCREEN_ASPECT",
+            "kind": "choice",
+            "section": "Game",
+            "label": "Picture shape",
+            "note": "",
+            "default": "auto",
+            "options": [
+                ["auto", "Match screen"],
+                ["1.43", "iPhone Duo screen (1.43:1)"],
+                ["0", "16:9 (Switch)"],
+            ],
+        ]
+        let supportedData = try JSONSerialization.data(withJSONObject: [
+            "schema": 1,
+            "game": Fixtures.orbit,
+            "settings": [row],
+        ])
+        let supported = try LauncherProfile.parse(supportedData)
+        let screenShape = try #require(supported.settings.first { $0.env == "DM_SCREEN_ASPECT" })
+        #expect(screenShape.options?.map { $0.first ?? "" } == ["auto", "1.43", "1.439", "1.333", "0"])
+        #expect(screenShape.accepts("1.439") && screenShape.accepts("1.333"))
+
+        let unsupportedData = try JSONSerialization.data(withJSONObject: [
+            "schema": 1,
+            "game": Fixtures.orbit,
+            "settings": [],
+        ] as [String: Any])
+        let unsupported = try LauncherProfile.parse(unsupportedData)
+        #expect(!unsupported.settings.contains { $0.env == "DM_SCREEN_ASPECT" })
+    }
+
     @Test func perGamePadLayoutPreventsShellPortraitPadLayoutFromLeaking() async throws {
         let box = try box()
         let url = box.games.appendingPathComponent(Fixtures.orbit).appendingPathComponent("launcher.json")

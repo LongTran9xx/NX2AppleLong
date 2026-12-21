@@ -15,11 +15,18 @@ struct NativeGameSettingControl: View {
             case .toggle(let on, let off):
                 VStack(alignment: .leading, spacing: 6) {
                     Toggle(isOn: Binding(get: { row.value == on }, set: { change($0 ? on : off) })) {
-                        label
+                        ChangedSettingLabel(row: row)
                     }
                     .toggleStyle(NativeCreamToggleStyle())
                     .accessibilityIdentifier("setting.\(row.id)")
                     .shellTarget(targetPrefix + row.id, enabled: row.enabled) { change(row.value == on ? off : on) }
+                    if !row.note.isEmpty {
+                        Text(row.note)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if row.fromEnvFile {
                         FromEnvFileMark(rowID: row.id)
                     }
