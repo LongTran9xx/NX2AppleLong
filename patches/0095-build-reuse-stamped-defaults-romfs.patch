@@ -1,0 +1,54 @@
+From deb8819cfc54377641712d32cd3e5111c663020c Mon Sep 17 00:00:00 2001
+From: LongTran9xx <trantkeelong95@gmail.com>
+Date: Mon, 21 Dec 2026 13:37:20 +0800
+Subject: [PATCH] build: reuse stamped defaults RomFS when extraction is absent
+
+Upstream-Status: pending
+
+Reason: a fast refresh can stage an older work folder without extract/v*/RomFS while its validated RomFS.defaults.img and stamp remain; packaging should reuse that complete image instead of statting the missing source
+
+Issue: LNPANDY/NX2Apple#1967
+---
+ scripts/build_ipa_from_nsp.py | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/scripts/build_ipa_from_nsp.py b/scripts/build_ipa_from_nsp.py
+index 346f766..f7f7c70 100755
+--- a/scripts/build_ipa_from_nsp.py
++++ b/scripts/build_ipa_from_nsp.py
+@@ -2251,6 +2251,26 @@ def stage_upgrade_split(game, app, dlc_roms):
+ 
+ def packed_romfs(repo, game, app, *, trinity_overlay=None, source=None):
+     source = rfs.source(game) if source is None else source
++    dst = game / 'RomFS.defaults.img'
++    stamp = dst.with_suffix('.key')
++    if not Path(source).exists():
++        # A fast refresh may stage a build seed into an older work folder whose extracted RomFS has
++        # already been cleaned, while the last successfully packed defaults image and its stamp remain.
++        # That image is complete and lives beside this exact package version, so reuse it rather than
++        # trying to stat the missing extract/v*/RomFS path. Never accept an unstamped or malformed image.
++        try:
++            cached_stamp = stamp.read_text(encoding='ascii').strip()
++            if not re.fullmatch(r'[0-9a-f]{64}', cached_stamp):
++                raise ValueError('missing or invalid RomFS.defaults.img stamp')
++            rfs.Image(dst)
++            romfs_image.file_identity(dst)
++        except (OSError, ValueError, struct.error) as error:
++            raise BuildError(
++                f'RomFS source is missing ({source}) and no valid cached RomFS.defaults.img is available; '
++                f'pass --romfs-from with a matching image or rebuild from the game packages ({error})'
++            ) from error
++        say(f'RomFS source is absent; reusing the stamped defaults image from this package version: {dst}')
++        return rfs.Path(dst)
+     profile = repo / 'dm/games' / f'{app:016X}'
+     defaults = profile / 'romfs_defaults'
+     files = sorted(p for p in defaults.rglob('*') if p.is_file())
+@@ -2278,8 +2298,6 @@ def packed_romfs(repo, game, app, *, trinity_overlay=None, source=None):
+             return source
+         adapter, path = None, None
+     # The title can have a provisional profile. Keep its native defaults with the title's build inputs in the repository.
+-    dst = game / 'RomFS.defaults.img'
+-    stamp = dst.with_suffix('.key')
+     source_id = romfs_image.file_identity(source)
+     relpaths = [p.relative_to(defaults) for p in files]
+     input_files = [Path(romfs_image.__file__), *files]

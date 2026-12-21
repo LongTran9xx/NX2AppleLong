@@ -44,3 +44,4 @@
 0089-tools-arm32-xlate-use-binary-stdin-and-lf-fixups.patch
 0090-tools-romfs-image-include-supplemental-gl-shader.patch
 0094-ios-shell-driven-external-display-modes.patch
+0095-build-reuse-stamped-defaults-romfs.patch
