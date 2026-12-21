@@ -2226,6 +2226,8 @@
   "launch.opt.DM_NVN_TEX_MIP_SKIP.0": "Original",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.1": "Rekommenderad",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.2": "Följsam",
+  "launch.opt.DM_SCREEN_ASPECT.1.439": "iPad-skärm 11 tum (1,44:1)",
+  "launch.opt.DM_SCREEN_ASPECT.1.333": "iPad-skärm 12,9/13 tum (4:3)",
   "launch.opt.DM_OPMODE.0": "Handhållen",
   "launch.opt.DM_OPMODE.1": "Dockad",
   "launch.opt.DM_PICTURE_FIT.fill": "Fyll",

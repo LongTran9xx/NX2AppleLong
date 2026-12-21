@@ -45,3 +45,6 @@
 0090-tools-romfs-image-include-supplemental-gl-shader.patch
 0094-ios-shell-driven-external-display-modes.patch
 0095-build-reuse-stamped-defaults-romfs.patch
+0096-launcher-add-ipad-screen-shape-presets.patch
+0097-ios-keep-external-display-phone-blank-with-a-con.patch
+0098-test-cover-explicit-ipad-screen-shape-options.patch

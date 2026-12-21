@@ -91,17 +91,39 @@ public struct LauncherProfile: Decodable, Equatable, Sendable {
     /// screen), so it adds the choice to the engine's Picture row (Fit, Fill) when present, and supplies a Fit / Stretch
     /// Picture row itself for newer engines whose `launcher.json` no longer emits `DM_PICTURE_FIT`.
     public static let fitOption = ["fit", "Fit"]
+    public static let fillOption = ["fill", "Fill"]
     public static let stretchOption = ["stretch", "Stretch"]
+    public static let fillNote = "Fill crops the game's 16:9 picture to cover the screen. Health bars, subtitles or maps near the edges can be cut off. A full-screen picture without cropping needs a patch for each game."
     public static let stretchNote = "Stretch fills the screen without cropping, but the picture is stretched to the screen's shape."
+    public static let fillAndStretchNote = fillNote + " " + stretchNote
 
     func withShellPictureFit() -> LauncherProfile {
         var copy = self
         for i in copy.settings.indices where copy.settings[i].env == "DM_PICTURE_FIT" && copy.settings[i].kind == "choice" {
-            guard var options = copy.settings[i].options, !options.contains(where: { $0.first == Self.stretchOption[0] }) else { continue }
-            options.append(Self.stretchOption)
+            guard var options = copy.settings[i].options else { continue }
+            let hasFill = options.contains { $0.first == Self.fillOption[0] }
+            let hasStretch = options.contains { $0.first == Self.stretchOption[0] }
+            guard !hasFill || !hasStretch else { continue }
+            if !hasFill {
+                let insertAt = options.firstIndex { $0.first == Self.stretchOption[0] } ?? options.endIndex
+                options.insert(Self.fillOption, at: insertAt)
+                if !copy.settings[i].note.contains(Self.fillNote) {
+                    if copy.settings[i].note.contains(Self.stretchNote) {
+                        copy.settings[i].note = Self.fillNote + " " + copy.settings[i].note
+                    } else {
+                        if !copy.settings[i].note.isEmpty { copy.settings[i].note += " " }
+                        copy.settings[i].note += Self.fillNote
+                    }
+                }
+            }
+            if !hasStretch {
+                options.append(Self.stretchOption)
+                if !copy.settings[i].note.contains(Self.stretchNote) {
+                    if !copy.settings[i].note.isEmpty { copy.settings[i].note += " " }
+                    copy.settings[i].note += Self.stretchNote
+                }
+            }
             copy.settings[i].options = options
-            if !copy.settings[i].note.isEmpty { copy.settings[i].note += " " }
-            copy.settings[i].note += Self.stretchNote
         }
         return copy
     }
@@ -117,11 +139,11 @@ public struct LauncherProfile: Decodable, Equatable, Sendable {
             kind: "choice",
             section: "Game",
             label: "Picture",
-            note: Self.stretchNote,
+            note: Self.fillAndStretchNote,
             def: Self.fitOption[0],
             needs: nil,
             level: nil,
-            options: [Self.fitOption, Self.stretchOption],
+            options: [Self.fitOption, Self.fillOption, Self.stretchOption],
             min: nil,
             max: nil,
             step: nil,

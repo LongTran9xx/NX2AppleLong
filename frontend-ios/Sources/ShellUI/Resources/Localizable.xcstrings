@@ -12590,7 +12590,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gắn đế"
+            "value": "Docked (1080p)"
           }
         },
         "zh-Hans": {
@@ -18680,7 +18680,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cầm tay"
+            "value": "Handheld (720p)"
           }
         },
         "zh-Hans": {
@@ -42130,7 +42130,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "TV (gắn đế)"
+            "value": "TV Docked (1080p)"
           }
         },
         "zh-Hans": {
@@ -48367,6 +48367,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS 兼容性分流与操作指引"
+          }
+        }
+      }
+    },
+    "iPad 11-inch screen (1.44:1)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 11-Zoll-Bildschirm (1,44:1)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 11-inch screen (1.44:1)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla de iPad de 11 pulgadas (1,44:1)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran iPad 11 pouces (1,44:1)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo iPad da 11 pollici (1,44:1)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 11インチ画面 (1.44:1)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 11형 화면 (1.44:1)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tela do iPad de 11 polegadas (1,44:1)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad-skärm 11 tum (1,44:1)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình iPad 11 inch (1,44:1)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 11 英寸屏幕 (1.44:1)"
+          }
+        }
+      }
+    },
+    "iPad 12.9/13-inch screen (4:3)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 12,9/13-Zoll-Bildschirm (4:3)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 12.9/13-inch screen (4:3)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla de iPad de 12,9/13 pulgadas (4:3)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran iPad 12,9/13 pouces (4:3)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo iPad da 12,9/13 pollici (4:3)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 12.9/13インチ画面 (4:3)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 12.9/13형 화면 (4:3)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tela do iPad de 12,9/13 polegadas (4:3)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad-skärm 12,9/13 tum (4:3)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình iPad 12,9/13 inch (4:3)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 12.9/13 英寸屏幕 (4:3)"
           }
         }
       }

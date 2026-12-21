@@ -2226,6 +2226,8 @@
   "launch.opt.DM_NVN_TEX_MIP_SKIP.0": "Originale",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.1": "Consigliato",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.2": "Fluido",
+  "launch.opt.DM_SCREEN_ASPECT.1.439": "Schermo iPad da 11 pollici (1,44:1)",
+  "launch.opt.DM_SCREEN_ASPECT.1.333": "Schermo iPad da 12,9/13 pollici (4:3)",
   "launch.opt.DM_OPMODE.0": "Portatile",
   "launch.opt.DM_OPMODE.1": "TV",
   "launch.opt.DM_PICTURE_FIT.fill": "Riempi",

@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: LongTran9xx <trantkeelong95@gmail.com>
+Date: Mon, 21 Dec 2026 18:16:17 +0800
+Subject: [PATCH] ios: keep external display phone blank with a controller
+
+Upstream-Status: pending
+Reason: Keep the phone surface blank when a physical controller has hidden touch controls; show the external-display notice with the touch pad and refresh it when controller state changes.
+Issue: none
+
+---
+ dm/ios/Sources/front_ios.m | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/dm/ios/Sources/front_ios.m b/dm/ios/Sources/front_ios.m
+index 73d1cf7..32722de 100644
+--- a/dm/ios/Sources/front_ios.m
++++ b/dm/ios/Sources/front_ios.m
+@@ -329,7 +329,9 @@ void front_ios_resolve_auto_screen_aspect(CGSize sz, UIEdgeInsets insets, NSInte
+         self.docked = front_ios_docked_label();
+         [self.view addSubview:self.docked];
+     }
+-    self.docked.hidden = !onTV;
++    // The virtual pad hides while a physical controller is connected. Keep the phone blank in that
++    // state; the notice sits with the touch controls when the player is using the phone.
++    self.docked.hidden = !onTV || !dm_pad_custom_offered();
+     if (onTV) self.docked.center = CGPointMake(CGRectGetMidX(b), CGRectGetMidY(b));
+ }
+ - (void)showFPS:(BOOL)on {   // the frame-rate counter: DM_SHOW_FPS at Play, then the in-game menu
+@@ -1414,6 +1416,7 @@ void *dm_quit_menu(void) {
+ // The Home button setting for apps, once, when the first controller is there (GameController reads it only while one is connected): the Home hold works when
+ // the app decides ("app"). Either way the in-game menu's Quit stays, as the gear stays with a controller
+ void front_ios_quit_controllers(void) {
++    [g_root.view setNeedsLayout];   // controller connect/disconnect also updates the external-display phone surface
+     quit_start();
+ #if defined(__IPHONE_27_0)
+     if (@available(iOS 27.0, *)) {

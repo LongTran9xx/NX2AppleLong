@@ -619,10 +619,10 @@ const char *dm_shell_start_game(const char *const *keys, const char *const *valu
     return NULL;
 }
 
-// Picture: Stretch (DM_PICTURE_FIT=stretch). The engine draws Fit: on current engines front_ios.m sizes the game's Metal
+// Picture: Fill / Stretch (DM_PICTURE_FIT). The engine draws Fit by default: on current engines front_ios.m sizes the game's Metal
 // view itself to the centered 16:9 aspect-fit rectangle inside its superview, whereas older engines kept the Metal view
-// full-screen and letterboxed inside Metal. Stretch scales the Metal view non-uniformly so that fitted 16:9 picture covers
-// the whole landscape container without cropping. Overlays (touch controls, menus) stay unscaled.
+// full-screen and letterboxed inside Metal. Fill scales uniformly until the picture covers the landscape container (cropping
+// its edges); Stretch scales non-uniformly without cropping. Overlays (touch controls, menus) stay unscaled.
 // Portrait, split/Duo half-open layouts, off-center layouts and Custom viewport (DM_VIEWPORT_CUSTOM=1) keep their own frame.
 static UIView *shell_find_metal_view(UIView *v) {
     if ([v.layer isKindOfClass:[CAMetalLayer class]]) return v;
@@ -648,9 +648,9 @@ static CGFloat shell_parse_screen_aspect(const char *screenAspect, CGSize contai
     return 16.0 / 9.0;
 }
 static CGAffineTransform shell_picture_stretch_transform(CGSize gameBounds, CGPoint gameCenter, CGSize containerSize,
-                                                         BOOL stretchEnabled, BOOL customViewport,
+                                                         BOOL fillEnabled, BOOL stretchEnabled, BOOL customViewport,
                                                          const char *screenAspect) {
-    if (!stretchEnabled || customViewport) return CGAffineTransformIdentity;
+    if ((!fillEnabled && !stretchEnabled) || customViewport) return CGAffineTransformIdentity;
     if (containerSize.width <= containerSize.height || containerSize.height <= 0) return CGAffineTransformIdentity;
     if (gameBounds.width <= 0 || gameBounds.height <= 0) return CGAffineTransformIdentity;
     // Leave split / Duo half-open / off-center layouts alone so Stretch only covers centered fullscreen landscape play.
@@ -678,6 +678,11 @@ static CGAffineTransform shell_picture_stretch_transform(CGSize gameBounds, CGPo
     if (fw <= 0 || fh <= 0) return CGAffineTransformIdentity;
     CGFloat sx = containerSize.width / fw;
     CGFloat sy = containerSize.height / fh;
+    if (fillEnabled) {
+        CGFloat cover = MAX(sx, sy);
+        sx = cover;
+        sy = cover;
+    }
     if (!isfinite(sx) || !isfinite(sy) || sx < 0.99 || sy < 0.99 || sx > 4.0 || sy > 4.0) {
         return CGAffineTransformIdentity;
     }
@@ -709,13 +714,15 @@ static void shell_apply_picture_stretch(UIWindow *window) {
     const char *fit = getenv("DM_PICTURE_FIT");
     const char *custom = getenv("DM_VIEWPORT_CUSTOM");
     const char *screenAspect = getenv("DM_SCREEN_ASPECT");
+    BOOL fillOn = (fit && strcmp(fit, "fill") == 0);
     BOOL stretchOn = (fit && strcmp(fit, "stretch") == 0);
     BOOL customOn = (custom && atoi(custom) != 0);
-    CGAffineTransform want = shell_picture_stretch_transform(game.bounds.size, game.center, cs, stretchOn, customOn, screenAspect);
+    CGAffineTransform want = shell_picture_stretch_transform(game.bounds.size, game.center, cs, fillOn, stretchOn, customOn, screenAspect);
     if (!CGAffineTransformEqualToTransform(game.transform, want)) {
         game.transform = want; g_stretch_set = want;
         g_stretch_container = CGAffineTransformIsIdentity(want) ? CGSizeZero : cs;
-        fprintf(stderr, "shell: picture %s (scale %.3f x %.3f)\n", CGAffineTransformIsIdentity(want) ? "as drawn" : "stretched", want.a, want.d);
+        const char *mode = CGAffineTransformIsIdentity(want) ? "as drawn" : fillOn ? "filled/cropped" : "stretched";
+        fprintf(stderr, "shell: picture %s (scale %.3f x %.3f)\n", mode, want.a, want.d);
     }
 }
 static void shell_disarm_picture_stretch(void) {

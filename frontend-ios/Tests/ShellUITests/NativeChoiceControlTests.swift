@@ -15,16 +15,19 @@ import UIKit
         #expect(NativeChoiceControl.nextValue([], after: "unknown") == nil)
     }
 
-    @Test func firstFrameWithUnknownWidthResolvesInlineShortChoicesAsSegmented() {
+    @Test func inlineChoiceUsesTheFixedTrailingColumnToChooseItsControl() {
         let options = [SettingOption("handheld", "Handheld"), SettingOption("docked", "Docked")]
-        #expect(NativeChoiceControl.usesSegmentedControl(
+        #expect(NativeChoiceControl.inlineColumnWidth(containerWidth: 360, menuOnly: true) == 120)
+        #expect(NativeChoiceControl.inlineColumnWidth(containerWidth: 360, menuOnly: false) == 160)
+        #expect(NativeChoiceControl.inlineColumnWidth(containerWidth: 600, menuOnly: false) == 220)
+        #expect(!NativeChoiceControl.usesSegmentedControl(
             options: options, menuOnly: false, inline: true, width: nil, textScale: 1
-        ))
+        ), "the first frame must use the same fixed trailing column as later frames")
         #expect(!NativeChoiceControl.usesSegmentedControl(
             options: options, menuOnly: false, inline: true, width: 280, textScale: 1
         ))
         #expect(NativeChoiceControl.usesSegmentedControl(
-            options: options, menuOnly: false, inline: true, width: 360, textScale: 1
+            options: options, menuOnly: false, inline: true, width: 600, textScale: 1
         ))
         #expect(!NativeChoiceControl.usesSegmentedControl(
             options: options, menuOnly: true, inline: true, width: 360, textScale: 1

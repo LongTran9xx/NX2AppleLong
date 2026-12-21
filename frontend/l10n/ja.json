@@ -2225,6 +2225,8 @@
   "launch.opt.DM_NVN_TEX_MIP_SKIP.0": "オリジナル",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.1": "おすすめ",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.2": "快適優先",
+  "launch.opt.DM_SCREEN_ASPECT.1.439": "iPad 11インチ画面 (1.44:1)",
+  "launch.opt.DM_SCREEN_ASPECT.1.333": "iPad 12.9/13インチ画面 (4:3)",
   "launch.opt.DM_OPMODE.0": "携帯モード",
   "launch.opt.DM_OPMODE.1": "TV モード",
   "launch.opt.DM_PICTURE_FIT.fill": "全体に表示",

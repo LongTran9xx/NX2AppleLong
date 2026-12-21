@@ -2226,6 +2226,8 @@
   "launch.opt.DM_NVN_TEX_MIP_SKIP.0": "Original",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.1": "Recommended",
   "launch.opt.DM_NVN_TEX_MIP_SKIP.2": "Smooth",
+  "launch.opt.DM_SCREEN_ASPECT.1.439": "iPad 11-inch screen (1.44:1)",
+  "launch.opt.DM_SCREEN_ASPECT.1.333": "iPad 12.9/13-inch screen (4:3)",
   "launch.opt.DM_OPMODE.0": "Handheld",
   "launch.opt.DM_OPMODE.1": "Docked",
   "launch.opt.DM_PICTURE_FIT.fill": "Fill",
