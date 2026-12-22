@@ -1,3 +1,4 @@
+
 import SwiftUI
 import CoreText
 #if os(iOS)
@@ -284,7 +285,7 @@ struct ShellButtonChrome: View {
             )
             ZStack {
                 if prominent {
-                    shape.fill(destructive ? ShellPalette.switchRed : splitFill)
+                    if destructive {    shape.fill(ShellPalette.switchRed)} else {    shape.fill(splitFill)}
                 } else {
                     shape.fill(Color(red: 0.055, green: 0.09, blue: 0.16))
                 }
