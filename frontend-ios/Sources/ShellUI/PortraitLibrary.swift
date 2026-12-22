@@ -103,7 +103,7 @@ struct PortraitLibrary: View, Equatable {
                                 .safeAreaBar(edge: .bottom, spacing: 0) { bottomBar }
                         }
                         .arrangementViewStyle(.split.axes(.vertical))
-                        .background(Color.black)
+                        .background(ShellPalette.background)
                     } else if expanded {
                         // Resize the scroll viewport with the hero so newly exposed tiles also receive touches.
                         VStack(spacing: 0) {
@@ -226,15 +226,15 @@ struct PortraitLibrary: View, Equatable {
         }
         .scrollPosition($position)
         .scrollIndicators(.hidden)
-        .background { Color.black.ignoresSafeArea() }
+        .background { ShellPalette.background.ignoresSafeArea() }
         .scrollEdgeEffectStyle(.soft, for: .top)
         .scrollEdgeEffectHidden(tabletop || !expanded, for: .top)
         .accessibilityIdentifier("library.grid")
         .overlay(alignment: .top) {
             if tabletop {
-                LinearGradient(stops: [.init(color: .black, location: 0),
-                                       .init(color: .black.opacity(0.75), location: 0.22),
-                                       .init(color: .black.opacity(0.25), location: 0.62),
+                LinearGradient(stops: [.init(color: ShellPalette.background, location: 0),
+                                       .init(color: ShellPalette.background.opacity(0.75), location: 0.22),
+                                       .init(color: ShellPalette.background.opacity(0.25), location: 0.62),
                                        .init(color: .clear, location: 1)],
                                startPoint: .top, endPoint: .bottom)
                     .frame(height: 28)

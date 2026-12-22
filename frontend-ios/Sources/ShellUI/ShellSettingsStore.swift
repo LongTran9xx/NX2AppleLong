@@ -1,5 +1,11 @@
 import Foundation
 
+public enum ShellTheme: String, CaseIterable, Hashable, Sendable {
+    case nx2apple
+    case cyberpunk
+    case nintendoSwitch
+}
+
 /// The shell-level settings, one suite shared by every game: the game-data folder, the cloud-saves folder,
 /// the default performance HUD and the touch controls. A game's own settings and bookmarks win over these, and
 /// these win over the built-in defaults (ShellSettingsStore priority: game > shell > built-in).
@@ -42,6 +48,7 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public static let touchOrientationMigratedKey = "touchOrientationMigrated"
     public static let touchLayoutKey = "touchLayout"             // the player's arrangement: DM_TOUCH_LAYOUT for every game
     public static let landscapeLibraryModeKey = "landscapeLibraryMode"
+    public static let launcherThemeKey = "launcherTheme"
     public static let tvDisplayKey = "tvDisplay"                       // off, 720p or 1080p external-display mode
     public static let tvDisplays = ["off", "720p", "1080p"]
     public static let tvDisplayDidChange = Notification.Name("DMShellTVDisplayDidChange")
@@ -134,6 +141,22 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public var tvDisplay: String {
         let value = defaults.string(forKey: Self.tvDisplayKey) ?? "1080p"
         return Self.tvDisplays.contains(value) ? value : "1080p"
+    }
+
+    public var launcherTheme: ShellTheme {
+        guard let raw = defaults.string(forKey: Self.launcherThemeKey),
+              let theme = ShellTheme(rawValue: raw) else {
+            return .nx2apple
+        }
+        return theme
+    }
+
+    public func storeLauncherTheme(_ theme: ShellTheme) {
+        if theme == .nx2apple {
+            defaults.removeObject(forKey: Self.launcherThemeKey)
+        } else {
+            defaults.set(theme.rawValue, forKey: Self.launcherThemeKey)
+        }
     }
 
 

@@ -272,6 +272,21 @@ struct ShellSettingsView: View {
                 }
 
                 Section {
+                    Picker(selection: Binding(get: { store.launcherTheme }, set: { theme in
+                        store.storeLauncherTheme(theme)
+                        ShellPalette.configureNativeAppearance()
+                        revision += 1
+                    })) {
+                        Text(ShellStrings.text("NX2Apple original")).tag(ShellTheme.nx2apple)
+                        Text(ShellStrings.text("Cyberpunk")).tag(ShellTheme.cyberpunk)
+                        Text(ShellStrings.text("Nintendo Switch")).tag(ShellTheme.nintendoSwitch)
+                    } label: {
+                        Label(ShellStrings.text("Launcher theme"), systemImage: "paintpalette.fill")
+                            .labelStyle(SettingsRowLabelStyle())
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("setting.shell.launcherTheme")
+
                     Toggle(isOn: Binding(get: { store.audioMix }, set: { on in
                         store.storeAudioMix(on)
                         revision += 1

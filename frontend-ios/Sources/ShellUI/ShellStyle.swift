@@ -5,29 +5,73 @@ import UIKit
 #endif
 
 public enum ShellPalette {
-    public static let background = Color(red: 0.055, green: 0.055, blue: 0.06)
-    public static let surface = Color(red: 0.10, green: 0.10, blue: 0.11)
-    public static let cream = Color(red: 1, green: 0.94, blue: 0.84)
-    public static let ready = Color(red: 0.25, green: 0.84, blue: 0.47)
-    public static let attention = Color(red: 1, green: 0.78, blue: 0.24)
-    public static let muted = Color(red: 0.57, green: 0.58, blue: 0.61)
+    private static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
+
+    public static var background: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.055, green: 0.055, blue: 0.06)
+        case .cyberpunk: Color(red: 0.025, green: 0.015, blue: 0.055)
+        case .nintendoSwitch: Color(red: 0.025, green: 0.045, blue: 0.095)
+        }
+    }
+    public static var surface: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.10, green: 0.10, blue: 0.11)
+        case .cyberpunk: Color(red: 0.075, green: 0.045, blue: 0.13)
+        case .nintendoSwitch: Color(red: 0.055, green: 0.09, blue: 0.16)
+        }
+    }
+    public static var cream: Color {
+        switch theme {
+        case .nx2apple: Color(red: 1, green: 0.94, blue: 0.84)
+        case .cyberpunk: Color(red: 0.24, green: 0.96, blue: 1)
+        case .nintendoSwitch: Color(red: 1, green: 0.20, blue: 0.24)
+        }
+    }
+    public static var ready: Color { Color(red: 0.25, green: 0.84, blue: 0.47) }
+    public static var attention: Color {
+        theme == .cyberpunk
+            ? Color(red: 1, green: 0.30, blue: 0.78)
+            : Color(red: 1, green: 0.78, blue: 0.24)
+    }
+    public static var muted: Color {
+        theme == .cyberpunk
+            ? Color(red: 0.62, green: 0.55, blue: 0.74)
+            : Color(red: 0.57, green: 0.58, blue: 0.61)
+    }
+    public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
+    public static var brandColors: [Color] {
+        switch theme {
+        case .nx2apple:
+            [Color(red: 1.00, green: 0.22, blue: 0.28), Color(red: 1.00, green: 0.53, blue: 0.16),
+             Color(red: 1.00, green: 0.82, blue: 0.18), Color(red: 0.24, green: 0.82, blue: 0.39),
+             Color(red: 0.15, green: 0.72, blue: 0.96), Color(red: 0.36, green: 0.38, blue: 0.98),
+             Color(red: 0.75, green: 0.32, blue: 0.91), Color(red: 1.00, green: 0.22, blue: 0.28)]
+        case .cyberpunk:
+            [Color(red: 0.16, green: 0.95, blue: 1), Color(red: 0.83, green: 0.27, blue: 1),
+             Color(red: 1, green: 0.19, blue: 0.65), Color(red: 0.16, green: 0.95, blue: 1)]
+        case .nintendoSwitch:
+            [Color(red: 1, green: 0.20, blue: 0.24), .white, Color(red: 0.12, green: 0.62, blue: 1),
+             Color(red: 1, green: 0.20, blue: 0.24)]
+        }
+    }
     /// Hairlines between rows and around cards.
-    static let hairline = Color.white.opacity(0.08)
+    static var hairline: Color {
+        switch theme {
+        case .nx2apple: Color.white.opacity(0.08)
+        case .cyberpunk: Color(red: 0.33, green: 0.18, blue: 0.50).opacity(0.72)
+        case .nintendoSwitch: Color(red: 0.15, green: 0.43, blue: 0.74).opacity(0.46)
+        }
+    }
 
     @MainActor static func configureNativeAppearance() {
         #if os(iOS)
-        _ = nativeAppearance
-        #endif
-    }
-
-    #if os(iOS)
-    @MainActor private static let nativeAppearance: Void = {
         let segments = UISegmentedControl.appearance()
         segments.selectedSegmentTintColor = UIColor(cream)
-        segments.setTitleTextAttributes([.foregroundColor: UIColor.black], for: .selected)
-    }()
-    #endif
-
+        let selectedText = theme == .nintendoSwitch ? UIColor.white : UIColor.black
+        segments.setTitleTextAttributes([.foregroundColor: selectedText], for: .selected)
+        #endif
+    }
 }
 
 public enum ShellStrings {
@@ -145,16 +189,6 @@ struct SectionHeading: View {
 struct RainbowPortTitle: View {
     var compact = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private let colors: [Color] = [
-        Color(red: 1.00, green: 0.22, blue: 0.28),
-        Color(red: 1.00, green: 0.53, blue: 0.16),
-        Color(red: 1.00, green: 0.82, blue: 0.18),
-        Color(red: 0.24, green: 0.82, blue: 0.39),
-        Color(red: 0.15, green: 0.72, blue: 0.96),
-        Color(red: 0.36, green: 0.38, blue: 0.98),
-        Color(red: 0.75, green: 0.32, blue: 0.91),
-        Color(red: 1.00, green: 0.22, blue: 0.28),
-    ]
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
@@ -169,11 +203,42 @@ struct RainbowPortTitle: View {
             Text(renderedTitle)
                 .font(titleFont)
                 .tracking(tracking)
+                .padding(.horizontal, 14)
+                .padding(.vertical, compact ? 8 : 10)
                 .foregroundStyle(LinearGradient(
-                    colors: colors,
+                    colors: ShellPalette.brandColors,
                     startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
                     endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
                 ))
+                .overlay {
+                    GeometryReader { geometry in
+                        let angle = phase * 2 * .pi
+                        let radiusX = max(8, geometry.size.width / 2 - (compact ? 8 : 10))
+                        let radiusY = max(6, geometry.size.height / 2 - (compact ? 7 : 9))
+                        ZStack {
+                            PortDragonWing()
+                                .fill(Color(red: 0.78, green: 0.38, blue: 0.04))
+                            PortDragon()
+                                .fill(ShellPalette.dragon)
+                            Circle()
+                                .fill(Color(red: 0.27, green: 0.12, blue: 0.02))
+                                .frame(width: 2, height: 2)
+                                .offset(x: 8, y: -4)
+                        }
+                        .frame(width: compact ? 17 : 22, height: compact ? 14 : 18)
+                        .overlay {
+                            PortDragon()
+                                .stroke(Color(red: 1, green: 0.9, blue: 0.45).opacity(0.9), lineWidth: 0.65)
+                        }
+                        .shadow(color: ShellPalette.dragon.opacity(0.55), radius: 4)
+                        .rotationEffect(.radians(Double(angle + .pi / 2)))
+                        .position(
+                            x: geometry.size.width / 2 + radiusX * CGFloat(cos(Double(angle))),
+                            y: geometry.size.height / 2 + radiusY * CGFloat(sin(Double(angle)))
+                        )
+                    }
+                    .accessibilityHidden(true)
+                }
                 .overlay {
                     if !reduceMotion {
                         GeometryReader { geometry in
@@ -193,6 +258,50 @@ struct RainbowPortTitle: View {
                 .accessibilityLabel(title)
                 .accessibilityAddTraits(.isHeader)
         }
+    }
+}
+
+/// A small gold dragon silhouette that follows an oval flight path around the port title.
+private struct PortDragon: Shape {
+    func path(in rect: CGRect) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
+        }
+        var body = Path()
+        body.move(to: p(0.04, 0.64))
+        body.addCurve(to: p(0.39, 0.80), control1: p(0.12, 0.92), control2: p(0.27, 0.94))
+        body.addCurve(to: p(0.65, 0.59), control1: p(0.53, 0.80), control2: p(0.64, 0.75))
+        body.addCurve(to: p(0.68, 0.40), control1: p(0.67, 0.52), control2: p(0.72, 0.47))
+        body.addCurve(to: p(0.65, 0.26), control1: p(0.67, 0.33), control2: p(0.66, 0.29))
+        body.addLine(to: p(0.72, 0.11))
+        body.addLine(to: p(0.79, 0.25))
+        body.addCurve(to: p(0.89, 0.19), control1: p(0.83, 0.24), control2: p(0.84, 0.16))
+        body.addLine(to: p(0.98, 0.25))
+        body.addLine(to: p(0.86, 0.32))
+        body.addCurve(to: p(0.76, 0.30), control1: p(0.82, 0.33), control2: p(0.79, 0.32))
+        body.addCurve(to: p(0.77, 0.47), control1: p(0.71, 0.36), control2: p(0.72, 0.42))
+        body.addCurve(to: p(0.87, 0.59), control1: p(0.82, 0.50), control2: p(0.88, 0.52))
+        body.addCurve(to: p(0.64, 0.55), control1: p(0.83, 0.64), control2: p(0.72, 0.62))
+        body.addCurve(to: p(0.42, 0.70), control1: p(0.56, 0.62), control2: p(0.52, 0.77))
+        body.closeSubpath()
+
+        return body
+    }
+}
+
+private struct PortDragonWing: Shape {
+    func path(in rect: CGRect) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
+        }
+        var wing = Path()
+        wing.move(to: p(0.43, 0.63))
+        wing.addCurve(to: p(0.48, 0.19), control1: p(0.42, 0.43), control2: p(0.40, 0.31))
+        wing.addLine(to: p(0.59, 0.42))
+        wing.addLine(to: p(0.70, 0.21))
+        wing.addLine(to: p(0.68, 0.57))
+        wing.closeSubpath()
+        return wing
     }
 }
 
