@@ -948,7 +948,10 @@ def _stage_and_pack_shell_ipa(
         _cleanup_tmp_sidecars(tmp_ipa)
         staged_app.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(tpl, staged_app, symlinks=True)
-        shutil.rmtree(staged_app / 'Frameworks', ignore_errors=True)
+        frameworks_dir = staged_app / 'Frameworks'
+        if frameworks_dir.is_dir():
+            for old_framework in frameworks_dir.glob('DmGame*.framework'):
+                shutil.rmtree(old_framework, ignore_errors=True)
 
         _prepare_fonts(staged_app, repo_p, py_exe)
         effective_bundle_id = normalize_custom_bundle_id(library.export_bundle_id) or library.bundle_id or DEFAULT_BUNDLE_ID
