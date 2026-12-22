@@ -133,10 +133,10 @@ def build_template(out_app: Path, engine: Path | None = None) -> Path:
         if not exe.is_file():
             raise SystemExit(f'no built executable at {exe}')
 
-        # Remove bundle-level signature folders or leftover Frameworks; keep only the executable's
-        # LC_CODE_SIGNATURE so Windows `macho_sign.sign` can stamp the entitlements in place.
+        # Preserve Swift package runtime frameworks such as GLTFKit2 in the template.
+        # Remove only the app signature and embedded profile; keep Frameworks intact.
         shutil.rmtree(built / '_CodeSignature', ignore_errors=True)
-        shutil.rmtree(built / 'Frameworks', ignore_errors=True)
+        
         (built / 'embedded.mobileprovision').unlink(missing_ok=True)
 
         if out_app.exists():
