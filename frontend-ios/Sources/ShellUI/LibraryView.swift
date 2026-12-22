@@ -569,16 +569,14 @@ public struct LibraryView: View {
             ForEach(items.filter { $0.placement == .done }) { item in
                 toolbarButton(ShellStrings.text(item.title), item.symbol, item.id, item.target, item.action)
                     .disabled(item.id == "touchLayout.done" && touchLayout?.invalidPlacement == true)
-                    .buttonStyle(.borderedProminent).tint(ShellPalette.cream).foregroundStyle(.black)
+                    .buttonStyle(ShellButtonStyle(prominent: true))
             }
         }
         if settingsOpen, !controllersOpen, !shellSettingsOpen, !activityLogOpen, !playersOpen, let selected {
             ToolbarItem(placement: .primaryAction) {
                 toolbarButton(selected.game.state.actionTitle, selected.game.state.actionSymbol, "state.action", "set.play") { primary(selected, fromSettings: true) }
                     .labelStyle(.iconOnly)
-                    .buttonStyle(.borderedProminent)
-                    .tint(ShellPalette.cream)
-                    .foregroundStyle(.black)
+                    .buttonStyle(ShellButtonStyle(prominent: true))
                     .disabled(selected.game.state.isJoining)
             }
         }

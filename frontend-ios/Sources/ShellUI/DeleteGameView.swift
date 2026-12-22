@@ -53,17 +53,17 @@ enum DeleteStyle {
     static let red = Color(red: 1, green: 0.42, blue: 0.40)
 }
 
-/// The destructive twin of `PrimaryPillStyle`: the same capsule in red with white type.
+/// The destructive twin of `PrimaryPillStyle`, with the selected theme's destructive treatment.
 struct DeletePillStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.shellType(ShellType.primaryButton)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 26).frame(minHeight: 50)
             .foregroundStyle(.white)
-            .background(Color(red: 0.86, green: 0.25, blue: 0.24), in: Capsule())
+            .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed, prominent: true, destructive: true) }
             .opacity(configuration.isPressed ? 0.78 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .contentShape(Capsule())
+            .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))
     }
 }
 

@@ -427,7 +427,7 @@ struct PadMappingCard: View {
             .accessibilityHidden(true)
             Spacer(minLength: 8)
             Button { confirmingReset = true } label: { Text(ShellStrings.text("Reset")) }
-                .buttonStyle(.bordered)
+                .buttonStyle(ShellButtonStyle())
                 .accessibilityHint(ShellStrings.text(isGame ? "Every button does what it does in all games." : "Every button does what it does by default."))
                 .disabled(!changedAny)
                 .accessibilityIdentifier("padMapping.reset")

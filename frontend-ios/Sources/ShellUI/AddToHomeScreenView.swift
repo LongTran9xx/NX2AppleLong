@@ -275,7 +275,7 @@ private struct HomeScreenIconPreview: View {
     }
 }
 
-/// Matching translucent capsule for secondary actions below `PrimaryPillStyle`.
+/// Matching secondary action face below `PrimaryPillStyle`.
 private struct SecondaryPillStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -287,10 +287,9 @@ private struct SecondaryPillStyle: ButtonStyle {
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 46)
             .foregroundStyle(.white.opacity(0.92))
-            .background(.white.opacity(configuration.isPressed ? 0.15 : 0.08), in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+            .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed) }
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .contentShape(Capsule())
+            .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))
     }
 }
 

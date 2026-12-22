@@ -117,7 +117,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Home page"), systemImage: "house.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(ShellButtonStyle(fills: true))
                     .accessibilityIdentifier("shellSettings.portHome")
                     .shellTarget("shs.portHome") { _ = openURL(Self.portHomeURL) }
 
@@ -127,7 +127,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Telegram group"), systemImage: "paperplane.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(ShellButtonStyle(fills: true))
                     .accessibilityIdentifier("shellSettings.portTelegram")
                     .shellTarget("shs.portTelegram") { _ = openURL(Self.telegramURL) }
 
@@ -137,7 +137,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Donate"), systemImage: "heart.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(ShellButtonStyle(fills: true))
                     .accessibilityIdentifier("shellSettings.donate")
                     .shellTarget("shs.donate") { _ = openURL(Self.donationURL) }
                 }

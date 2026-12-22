@@ -5,7 +5,7 @@ import UIKit
 #endif
 
 public enum ShellPalette {
-    private static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
+    static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
 
     public static var background: Color {
         switch theme {
@@ -40,20 +40,21 @@ public enum ShellPalette {
             : Color(red: 0.57, green: 0.58, blue: 0.61)
     }
     public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
-    public static var brandColors: [Color] {
+    public static var switchRed: Color { Color(red: 0.96, green: 0.12, blue: 0.20) }
+    public static var switchBlue: Color { Color(red: 0.10, green: 0.56, blue: 0.96) }
+    static var brandComponents: [(CGFloat, CGFloat, CGFloat)] {
         switch theme {
         case .nx2apple:
-            [Color(red: 1.00, green: 0.22, blue: 0.28), Color(red: 1.00, green: 0.53, blue: 0.16),
-             Color(red: 1.00, green: 0.82, blue: 0.18), Color(red: 0.24, green: 0.82, blue: 0.39),
-             Color(red: 0.15, green: 0.72, blue: 0.96), Color(red: 0.36, green: 0.38, blue: 0.98),
-             Color(red: 0.75, green: 0.32, blue: 0.91), Color(red: 1.00, green: 0.22, blue: 0.28)]
+            [(1.00, 0.22, 0.28), (1.00, 0.53, 0.16), (1.00, 0.82, 0.18), (0.24, 0.82, 0.39),
+             (0.15, 0.72, 0.96), (0.36, 0.38, 0.98), (0.75, 0.32, 0.91), (1.00, 0.22, 0.28)]
         case .cyberpunk:
-            [Color(red: 0.16, green: 0.95, blue: 1), Color(red: 0.83, green: 0.27, blue: 1),
-             Color(red: 1, green: 0.19, blue: 0.65), Color(red: 0.16, green: 0.95, blue: 1)]
+            [(0.16, 0.95, 1), (0.83, 0.27, 1), (1, 0.19, 0.65), (0.16, 0.95, 1)]
         case .nintendoSwitch:
-            [Color(red: 1, green: 0.20, blue: 0.24), .white, Color(red: 0.12, green: 0.62, blue: 1),
-             Color(red: 1, green: 0.20, blue: 0.24)]
+            [(0.96, 0.12, 0.20), (1, 1, 1), (0.10, 0.56, 0.96), (0.96, 0.12, 0.20)]
         }
+    }
+    public static var brandColors: [Color] {
+        brandComponents.map { Color(red: $0.0, green: $0.1, blue: $0.2) }
     }
     /// Hairlines between rows and around cards.
     static var hairline: Color {
@@ -185,145 +186,145 @@ struct SectionHeading: View {
     }
 }
 
-/// A seven-colour Long Trần Port heading shared by the settings sheet and game library.
+/// The 3D Long Trần Port logo shared by the settings sheet and game library.
 struct RainbowPortTitle: View {
     var compact = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let phase = CGFloat(reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
-                .truncatingRemainder(dividingBy: 3.0) / 3.0)
-            let title = ShellStrings.text("Long Trần Port")
-            let renderedTitle = compact ? title.uppercased() : title
-            let titleFont = compact
-                ? ShellFonts.font(ShellType.sectionCaps.size, weight: .semibold, relativeTo: .caption)
-                : ShellFonts.font(17, weight: .bold, relativeTo: .headline)
-            let tracking = compact ? ShellType.sectionCaps.tracking : 0
-            Text(renderedTitle)
-                .font(titleFont)
-                .tracking(tracking)
-                .padding(.horizontal, 14)
-                .padding(.vertical, compact ? 8 : 10)
-                .foregroundStyle(LinearGradient(
-                    colors: ShellPalette.brandColors,
-                    startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
-                    endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
+        let title = ShellStrings.text("Long Trần Port")
+        DragonOrbitTitle(title: title, compact: compact, theme: ShellPalette.theme, reduceMotion: reduceMotion)
+            .id(ShellPalette.theme)
+            .accessibilityLabel(title)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+enum ShellButtonForm {
+    case rounded(CGFloat)
+    case pill
+    case icon
+}
+
+struct ShellButtonShape: Shape {
+    let form: ShellButtonForm
+    let theme: ShellTheme
+
+    func path(in rect: CGRect) -> Path {
+        if theme == .cyberpunk {
+            let cut = min(min(rect.width, rect.height) * 0.27, 12)
+            var path = Path()
+            path.move(to: CGPoint(x: rect.minX + cut, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + cut))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - cut))
+            path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.maxY))
+            path.addLine(to: CGPoint(x: rect.minX + cut, y: rect.maxY))
+            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY - cut))
+            path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + cut))
+            path.closeSubpath()
+            return path
+        }
+        return switch form {
+        case .rounded(let radius): RoundedRectangle(cornerRadius: radius, style: .continuous).path(in: rect)
+        case .pill: Capsule().path(in: rect)
+        case .icon:
+            theme == .nintendoSwitch
+                ? RoundedRectangle(cornerRadius: min(rect.width, rect.height) * 0.28, style: .continuous).path(in: rect)
+                : Circle().path(in: rect)
+        }
+    }
+}
+
+/// A theme-specific button face: original soft panels, beveled neon cyberpunk, or split Switch red/blue.
+struct ShellButtonChrome: View {
+    let form: ShellButtonForm
+    var pressed = false
+    var prominent = false
+    var destructive = false
+    private var theme: ShellTheme { ShellPalette.theme }
+    private var shape: ShellButtonShape { ShellButtonShape(form: form, theme: theme) }
+
+    @ViewBuilder var body: some View {
+        switch theme {
+        case .nx2apple:
+            shape.fill(prominent ? (destructive ? Color(red: 0.86, green: 0.25, blue: 0.24) : ShellPalette.cream)
+                         : (destructive ? DeleteStyle.red.opacity(pressed ? 0.28 : 0.16) : .white.opacity(pressed ? 0.13 : 0.055)))
+                .overlay(shape.stroke(.white.opacity(prominent ? 0.14 : 0.10), lineWidth: 1))
+        case .cyberpunk:
+            shape.fill(LinearGradient(
+                colors: destructive ? [Color(red: 0.20, green: 0.035, blue: 0.14), Color(red: 0.10, green: 0.025, blue: 0.12)]
+                    : [Color(red: 0.045, green: 0.055, blue: 0.15), Color(red: 0.10, green: 0.025, blue: 0.16)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ))
+                .overlay(shape.stroke(
+                    LinearGradient(colors: destructive ? [ShellPalette.attention, ShellPalette.cream] : [ShellPalette.cream, ShellPalette.attention, ShellPalette.cream], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: prominent ? 1.8 : 1.1
                 ))
-                .overlay {
-                    GeometryReader { geometry in
-                        let angle = phase * 2 * .pi
-                        let radiusX = max(8, geometry.size.width / 2 - (compact ? 8 : 10))
-                        let radiusY = max(6, geometry.size.height / 2 - (compact ? 7 : 9))
-                        ZStack {
-                            PortDragonWing()
-                                .fill(Color(red: 0.78, green: 0.38, blue: 0.04))
-                            PortDragon()
-                                .fill(ShellPalette.dragon)
-                            Circle()
-                                .fill(Color(red: 0.27, green: 0.12, blue: 0.02))
-                                .frame(width: 2, height: 2)
-                                .offset(x: 8, y: -4)
-                        }
-                        .frame(width: compact ? 17 : 22, height: compact ? 14 : 18)
-                        .overlay {
-                            PortDragon()
-                                .stroke(Color(red: 1, green: 0.9, blue: 0.45).opacity(0.9), lineWidth: 0.65)
-                        }
-                        .shadow(color: ShellPalette.dragon.opacity(0.55), radius: 4)
-                        .rotationEffect(.radians(Double(angle + .pi / 2)))
-                        .position(
-                            x: geometry.size.width / 2 + radiusX * CGFloat(cos(Double(angle))),
-                            y: geometry.size.height / 2 + radiusY * CGFloat(sin(Double(angle)))
-                        )
-                    }
-                    .accessibilityHidden(true)
+                .overlay(alignment: .topLeading) {
+                    Rectangle()
+                        .fill(destructive ? ShellPalette.attention : ShellPalette.cream)
+                        .frame(width: prominent ? 25 : 15, height: 1.5)
+                        .padding(.leading, 9)
+                        .padding(.top, 4)
                 }
-                .overlay {
-                    if !reduceMotion {
-                        GeometryReader { geometry in
-                            LinearGradient(
-                                colors: [.clear, .white.opacity(0.9), .clear],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                            .frame(width: max(24, geometry.size.width * 0.35))
-                            .offset(x: phase * geometry.size.width * 1.65 - geometry.size.width * 0.35)
-                            .mask(Text(renderedTitle).font(titleFont).tracking(tracking))
-                        }
-                        .clipped()
-                        .accessibilityHidden(true)
-                    }
+                .shadow(color: (destructive ? ShellPalette.attention : ShellPalette.cream).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
+        case .nintendoSwitch:
+            let splitFill = LinearGradient(stops: [
+                    .init(color: ShellPalette.switchRed, location: 0),
+                    .init(color: ShellPalette.switchRed, location: 0.48),
+                    .init(color: ShellPalette.switchBlue, location: 0.52),
+                    .init(color: ShellPalette.switchBlue, location: 1)
+                ], startPoint: .leading, endPoint: .trailing)
+            let border = LinearGradient(
+                colors: destructive ? [ShellPalette.switchRed, ShellPalette.switchRed] : [ShellPalette.switchRed, ShellPalette.switchBlue],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+            ZStack {
+                if prominent {
+                    shape.fill(destructive ? ShellPalette.switchRed : splitFill)
+                } else {
+                    shape.fill(Color(red: 0.055, green: 0.09, blue: 0.16))
                 }
-                .accessibilityLabel(title)
-                .accessibilityAddTraits(.isHeader)
+                shape.stroke(
+                    border,
+                    lineWidth: prominent ? 1.8 : 1.35
+                )
+                if !prominent {
+                    LinearGradient(colors: [ShellPalette.switchRed, ShellPalette.switchBlue], startPoint: .leading, endPoint: .trailing)
+                        .frame(height: 2)
+                        .padding(.horizontal, 12)
+                        .padding(.top, 4)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                }
+            }
         }
     }
 }
 
-/// A small gold dragon silhouette that follows an oval flight path around the port title.
-private struct PortDragon: Shape {
-    func path(in rect: CGRect) -> Path {
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
-        }
-        var body = Path()
-        body.move(to: p(0.04, 0.64))
-        body.addCurve(to: p(0.39, 0.80), control1: p(0.12, 0.92), control2: p(0.27, 0.94))
-        body.addCurve(to: p(0.65, 0.59), control1: p(0.53, 0.80), control2: p(0.64, 0.75))
-        body.addCurve(to: p(0.68, 0.40), control1: p(0.67, 0.52), control2: p(0.72, 0.47))
-        body.addCurve(to: p(0.65, 0.26), control1: p(0.67, 0.33), control2: p(0.66, 0.29))
-        body.addLine(to: p(0.72, 0.11))
-        body.addLine(to: p(0.79, 0.25))
-        body.addCurve(to: p(0.89, 0.19), control1: p(0.83, 0.24), control2: p(0.84, 0.16))
-        body.addLine(to: p(0.98, 0.25))
-        body.addLine(to: p(0.86, 0.32))
-        body.addCurve(to: p(0.76, 0.30), control1: p(0.82, 0.33), control2: p(0.79, 0.32))
-        body.addCurve(to: p(0.77, 0.47), control1: p(0.71, 0.36), control2: p(0.72, 0.42))
-        body.addCurve(to: p(0.87, 0.59), control1: p(0.82, 0.50), control2: p(0.88, 0.52))
-        body.addCurve(to: p(0.64, 0.55), control1: p(0.83, 0.64), control2: p(0.72, 0.62))
-        body.addCurve(to: p(0.42, 0.70), control1: p(0.56, 0.62), control2: p(0.52, 0.77))
-        body.closeSubpath()
-
-        return body
-    }
-}
-
-private struct PortDragonWing: Shape {
-    func path(in rect: CGRect) -> Path {
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
-        }
-        var wing = Path()
-        wing.move(to: p(0.43, 0.63))
-        wing.addCurve(to: p(0.48, 0.19), control1: p(0.42, 0.43), control2: p(0.40, 0.31))
-        wing.addLine(to: p(0.59, 0.42))
-        wing.addLine(to: p(0.70, 0.21))
-        wing.addLine(to: p(0.68, 0.57))
-        wing.closeSubpath()
-        return wing
-    }
-}
-
-/// The Mac's secondary button: white 0.055, a 0.10 hairline, radius 9.
+/// The secondary action button, with the original panel or the selected theme's custom face.
 struct ShellButtonStyle: ButtonStyle {
     /// Take all the width offered, as the buttons inside a settings card do.
     var fills = false
+    var prominent = false
     /// Red type for an action that removes something.
     var destructive = false
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
+        let theme = ShellPalette.theme
+        let form = ShellButtonForm.rounded(9)
         configuration.label.shellType(ShellType.button).lineLimit(1)
             .padding(.horizontal, 14).frame(maxWidth: fills ? .infinity : nil, minHeight: 44)
-            .foregroundStyle(destructive ? DeleteStyle.red : .white.opacity(0.92))
-            .background(.white.opacity(configuration.isPressed ? 0.13 : 0.055), in: RoundedRectangle(cornerRadius: 9))
-            .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(.white.opacity(0.10)))
+            .foregroundStyle(prominent ? (theme == .nx2apple ? .black : .white) : (destructive ? DeleteStyle.red : .white.opacity(0.92)))
+            .background { ShellButtonChrome(form: form, pressed: configuration.isPressed, prominent: prominent, destructive: destructive) }
             .opacity(enabled ? 1 : 0.4)
-            .contentShape(RoundedRectangle(cornerRadius: 9))
+            .contentShape(ShellButtonShape(form: form, theme: theme))
     }
 }
 
-/// The one primary action of a screen: a cream capsule with black type, as the Mac hero's Play.
+/// The one primary action of a screen, rendered with the selected theme's prominent button treatment.
 struct PrimaryPillStyle: ButtonStyle {
     var expands = false
     var allowsMultiline = false
@@ -336,42 +337,36 @@ struct PrimaryPillStyle: ButtonStyle {
             .padding(.vertical, allowsMultiline ? 8 : 0)
             .frame(minHeight: 50)
             .frame(maxWidth: expands ? .infinity : nil)
-            .foregroundStyle(.black)
-            .background(ShellPalette.cream, in: Capsule())
+            .foregroundStyle(ShellPalette.theme == .nx2apple ? .black : .white)
+            .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed, prominent: true) }
             .opacity(configuration.isPressed ? 0.78 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .contentShape(Capsule())
+            .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))
     }
 }
 
-/// A round icon button beside the primary action, such as game settings.
+/// A compact icon button beside the primary action, such as game settings.
 struct RoundIconButtonStyle: ButtonStyle {
     var size: CGFloat = 50
     var active = false
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.system(size: 17, weight: .medium))
+            configuration.label.font(.system(size: 17, weight: .medium))
             .frame(width: size, height: size)
-            .foregroundStyle(active ? .black : .white)
-            .background(active ? ShellPalette.cream : .white.opacity(configuration.isPressed ? 0.2 : 0.10), in: Circle())
-            .overlay(Circle().strokeBorder(.white.opacity(active ? 0 : 0.14)))
-            .contentShape(Circle())
+            .foregroundStyle(active && ShellPalette.theme == .nx2apple ? .black : .white)
+            .background { ShellButtonChrome(form: .icon, pressed: configuration.isPressed, prominent: active) }
+            .contentShape(ShellButtonShape(form: .icon, theme: ShellPalette.theme))
     }
 }
 
-/// A small capsule that sits on top of art, such as the controller count.
+/// A small themed chip button that sits on top of art, such as the controller count.
 struct ChipButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.shellText(13, .semibold, relativeTo: .footnote)
             .padding(.horizontal, 14).frame(minHeight: 44)
             .foregroundStyle(.white)
-            // Its own quiet backdrop: a blur and a dark tint, so it stays legible on any art.
-            .background {
-                Capsule().fill(.ultraThinMaterial)
-                    .overlay(Capsule().fill(.black.opacity(configuration.isPressed ? 0.62 : 0.5)))
-            }
+            .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed) }
             .environment(\.colorScheme, .dark)
-            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
-            .contentShape(Capsule())
+            .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))
     }
 }
 
