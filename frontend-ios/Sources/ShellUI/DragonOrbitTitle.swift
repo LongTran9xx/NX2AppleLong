@@ -64,7 +64,7 @@ private final class DragonOrbitSceneModel: ObservableObject {
         let text = SCNText(string: title, extrusionDepth: compact ? 0.9 : 1.25)
         text.font = NativeFont.systemFont(ofSize: compact ? 6.1 : 8.0, weight: .bold)
         text.flatness = 0.12
-        text.bevelRadius = compact ? 0.12 : 0.17
+        text.chamferRadius = compact ? 0.12 : 0.17
         text.isWrapped = false
 
         let material = SCNMaterial()
@@ -79,7 +79,9 @@ private final class DragonOrbitSceneModel: ObservableObject {
         let titleNode = SCNNode(geometry: text)
         var min = SCNVector3Zero
         var max = SCNVector3Zero
-        _ = titleNode.getBoundingBoxMin(&min, max: &max)
+        let bounds = titleNode.boundingBox
+        min = bounds.min
+        max = bounds.max
         let width = CGFloat(max.x - min.x)
         let height = CGFloat(max.y - min.y)
         titleNode.position = SCNVector3(-(min.x + max.x) / 2, -(min.y + max.y) / 2, 0)
@@ -126,7 +128,9 @@ private final class DragonOrbitSceneModel: ObservableObject {
     private func installDragon(root: SCNNode, animationPlayers: [SCNAnimationPlayer]) {
         var min = SCNVector3Zero
         var max = SCNVector3Zero
-        _ = root.getBoundingBoxMin(&min, max: &max)
+        let bounds = root.boundingBox
+        min = bounds.min
+        max = bounds.max
         let center = SCNVector3((min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2)
 
         let centeringNode = SCNNode()
