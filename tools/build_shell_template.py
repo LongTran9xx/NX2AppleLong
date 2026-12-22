@@ -119,14 +119,14 @@ def build_template(out_app: Path, engine: Path | None = None) -> Path:
         ]
         r_xb = subprocess.run(cmd, cwd=s, env=env, capture_output=True, text=True)
         if r_xb.returncode != 0:
-                output = r_xb.stdout + '\n' + r_xb.stderr
-                lines = output.splitlines()
-                diagnostics = [
-                    line for line in lines
-                    if 'error:' in line.lower() or 'fatal error' in line.lower()
-                ]
-                detail = '\n'.join(diagnostics[-80:] or lines[-120:])
-                raise SystemExit(f'xcodebuild DmShell failed:\n{detail}')
+            output = r_xb.stdout + '\n' + r_xb.stderr
+            lines = output.splitlines()
+            diagnostics = [
+                line for line in lines
+                if 'error:' in line.lower() or 'fatal error' in line.lower()
+            ]
+            detail = '\n'.join(diagnostics[-80:] or lines[-120:])
+            raise SystemExit(f'xcodebuild DmShell failed:\n{detail}')
 
         built = dd / 'Build' / 'Products' / 'Release-iphoneos' / 'DmShell.app'
         exe = built / 'DmShell'
