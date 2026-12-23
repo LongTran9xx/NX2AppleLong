@@ -306,17 +306,19 @@ struct GameDetailCardStyle: ViewModifier {
     var padding: CGFloat = 16
     var accent: Color = GameDetailPalette.accent
 
+    private var stroke: AnyShapeStyle {
+        switch GameDetailPalette.theme {
+        case .nx2apple:
+            AnyShapeStyle(ShellPalette.cardBorder)
+        case .cyberpunk:
+            ShellPalette.groupFrame
+        case .nintendoSwitch:
+            accent == GameDetailPalette.accent ? ShellPalette.groupFrame : AnyShapeStyle(accent)
+        }
+    }
+
     func body(content: Content) -> some View {
         let shape = GameDetailCardShape()
-        let theme = GameDetailPalette.theme
-        let stroke: AnyShapeStyle
-        if theme == .nx2apple {
-            stroke = AnyShapeStyle(ShellPalette.cardBorder)
-        } else if theme == .cyberpunk || (theme == .nintendoSwitch && accent == GameDetailPalette.accent) {
-            stroke = ShellPalette.groupFrame
-        } else {
-            stroke = AnyShapeStyle(accent)
-        }
         content
             .padding(padding)
             .background(shape.fill(GameDetailPalette.surface))
