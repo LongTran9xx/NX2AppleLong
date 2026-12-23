@@ -97,7 +97,13 @@ private struct ThemedGroupBackground: View {
         ZStack {
             ThemedGroupShape(theme: theme, first: first, last: last, closed: true)
                 .fill(GameDetailPalette.surface)
-            edge.stroke(ShellPalette.groupFrame, lineWidth: 1.5)
+            if theme == .cyberpunk {
+                // These paths are split across Form rows. Square caps keep their corners and row joins from looking shaved off.
+                edge.stroke(ShellPalette.groupFrame,
+                            style: StrokeStyle(lineWidth: 1.5, lineCap: .square, lineJoin: .miter, miterLimit: 10))
+            } else {
+                edge.stroke(ShellPalette.groupFrame, lineWidth: 1.5)
+            }
         }
         .shadow(color: theme == .cyberpunk ? ShellPalette.cyberPurple.opacity(0.28) : .clear,
                 radius: theme == .cyberpunk ? 5 : 0)
@@ -141,7 +147,7 @@ private struct ThemedGroupShape: Shape {
             } else if closed {
                 path.addLine(to: CGPoint(x: left, y: bottom))
             }
-            if closed { path.closeSubpath() }
+            if closed || (first && last) { path.closeSubpath() }
             return path
         }
 
