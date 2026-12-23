@@ -980,6 +980,19 @@ def _stage_and_pack_shell_ipa(
         pack_py = repo_p / 'dm' / 'ios' / 'tools' / 'pack_ipa.py'
         maps: list[str] = []
         executables = [f'Payload/{APP_NAME}/{SCHEME}']
+        for fw_dir in sorted((staged_app / 'Frameworks').glob('*.framework')):
+            info_plist = fw_dir / 'Info.plist'
+            if not info_plist.is_file():
+                continue
+            try:
+                fw_info = plistlib.loads(info_plist.read_bytes())
+                fw_exe = str(fw_info.get('CFBundleExecutable') or '').strip()
+            except (OSError, ValueError, TypeError, plistlib.InvalidFileException):
+                continue
+            if fw_exe and Path(fw_exe).name == fw_exe:
+                executables.append(
+                    f'Payload/{APP_NAME}/Frameworks/{fw_dir.name}/{fw_exe}'
+                )
         for fw_path in effective_fw_paths:
             fw_name = fw_path.name
             fw_exe = fw_path.stem
