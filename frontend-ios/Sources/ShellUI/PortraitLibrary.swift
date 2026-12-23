@@ -442,15 +442,7 @@ struct PortraitLibrary: View, Equatable {
                         .shellTarget("lib.recent.\(detail.id)") { select(detail.id) }
                         // Keep this glass independent from the persistent primary action's morphing group.
                         GlassEffectContainer {
-                            Button { primary(detail) } label: {
-                                Image(systemName: "play.fill").frame(minWidth: 24, minHeight: 24)
-                            }
-                            .buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.large)
-                            .tint(ShellPalette.primaryText).foregroundStyle(ShellPalette.primaryText)
-                            .disabled(detail.game.state != .playable)
-                            .accessibilityLabel(ShellStrings.text("Play") + ", " + detail.game.title)
-                            .accessibilityIdentifier("recent.play.\(detail.id)")
-                            .shellTarget("lib.recent.\(detail.id).play") { if detail.game.state == .playable { primary(detail) } }
+                            recentPlayButton(detail)
                         }
                     }
                     .id("lib.recent.\(detail.id)")
@@ -460,6 +452,31 @@ struct PortraitLibrary: View, Equatable {
                     }
                 }
             }.padding(.horizontal, 24)
+        }
+    }
+
+    @ViewBuilder
+    private func recentPlayButton(_ detail: GameDetail) -> some View {
+        let button = Button { primary(detail) } label: {
+            Image(systemName: "play.fill").frame(minWidth: 24, minHeight: 24)
+        }
+            .disabled(detail.game.state != .playable)
+            .accessibilityLabel(ShellStrings.text("Play") + ", " + detail.game.title)
+            .accessibilityIdentifier("recent.play.\(detail.id)")
+            .shellTarget("lib.recent.\(detail.id).play") {
+                if detail.game.state == .playable { primary(detail) }
+            }
+        if ShellPalette.theme == .nx2apple {
+            button
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+                .controlSize(.large)
+                .tint(ShellPalette.primaryText)
+                .foregroundStyle(ShellPalette.primaryText)
+        } else {
+            button
+                .buttonStyle(RoundIconButtonStyle(size: 50, active: true))
+                .frame(width: 50, height: 50)
         }
     }
 

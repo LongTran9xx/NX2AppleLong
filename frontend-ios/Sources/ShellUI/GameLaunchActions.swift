@@ -10,7 +10,6 @@ struct GameLaunchActions: View {
     var alignment: Alignment = .leading
     var transitionDuration: Double = 0.3
     @State private var divisionInsets = EdgeInsets()
-    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     /// Supplied when the parent coordinates actions across its adaptive layouts.
     var glassNamespace: Namespace.ID? = nil
     @Namespace private var localGlassNamespace
@@ -38,7 +37,7 @@ struct GameLaunchActions: View {
     private func buttons(in namespace: Namespace.ID) -> some View {
         let joining = game.state.isJoining
         return HStack(spacing: 12) {
-            if gameDetailThemeScope && GameDetailPalette.theme != .nx2apple {
+            if ShellPalette.theme != .nx2apple {
                 Button(action: primary) {
                     Label(game.state.actionTitle, systemImage: game.state.actionSymbol)
                         .lineLimit(1)
@@ -47,7 +46,7 @@ struct GameLaunchActions: View {
                         .padding(.horizontal, expands ? 0 : 14)
                         .frame(maxWidth: expands ? .infinity : nil, minHeight: 26)
                 }
-                .buttonStyle(GameDetailActionButtonStyle(prominent: true, fills: expands))
+                .buttonStyle(PrimaryPillStyle(expands: expands))
                 .controlSize(.large)
                 .disabled(joining)
                 .glassEffectID("primary", in: namespace)
@@ -76,20 +75,35 @@ struct GameLaunchActions: View {
                 .shellTarget(focusPrefix + "play", enabled: !joining, radius: ShellFocusTarget.capsule, action: primary)
             }
             if let settings {
-                Button(action: settings) {
-                    Label(ShellStrings.text("Game settings"), systemImage: "slider.horizontal.3")
-                        .labelStyle(.iconOnly)
-                        .frame(minWidth: 26, minHeight: 26)
+                if ShellPalette.theme == .nx2apple {
+                    Button(action: settings) {
+                        Label(ShellStrings.text("Game settings"), systemImage: "slider.horizontal.3")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 26, minHeight: 26)
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .glassEffectID("settings", in: namespace)
+                    .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
+                    .accessibilityLabel(ShellStrings.text("Game settings") + ", " + game.title)
+                    .accessibilityIdentifier("settings.open")
+                    .shellTarget(focusPrefix + "settings", radius: ShellFocusTarget.capsule, action: settings)
+                } else {
+                    Button(action: settings) {
+                        Label(ShellStrings.text("Game settings"), systemImage: "slider.horizontal.3")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 26, minHeight: 26)
+                    }
+                    .buttonStyle(RoundIconButtonStyle(size: 50, active: true))
+                    .frame(minWidth: 50, minHeight: 50)
+                    .glassEffectID("settings", in: namespace)
+                    .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
+                    .accessibilityLabel(ShellStrings.text("Game settings") + ", " + game.title)
+                    .accessibilityIdentifier("settings.open")
+                    .shellTarget(focusPrefix + "settings", radius: ShellFocusTarget.capsule, action: settings)
                 }
-                .buttonStyle(.glass)
-                .buttonBorderShape(.circle)
-                .controlSize(.large)
-                .frame(minWidth: 44, minHeight: 44)
-                .glassEffectID("settings", in: namespace)
-                .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
-                .accessibilityLabel(ShellStrings.text("Game settings") + ", " + game.title)
-                .accessibilityIdentifier("settings.open")
-                .shellTarget(focusPrefix + "settings", radius: ShellFocusTarget.capsule, action: settings)
             }
         }
     }

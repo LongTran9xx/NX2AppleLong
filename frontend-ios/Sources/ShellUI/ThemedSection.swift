@@ -99,6 +99,8 @@ private struct ThemedGroupBackground: View {
                 .fill(GameDetailPalette.surface)
             edge.stroke(ShellPalette.groupFrame, lineWidth: 1.5)
         }
+        .shadow(color: theme == .cyberpunk ? ShellPalette.cyberPurple.opacity(0.28) : .clear,
+                radius: theme == .cyberpunk ? 5 : 0)
     }
 }
 
@@ -114,11 +116,40 @@ private struct ThemedGroupShape: Shape {
         let inset: CGFloat = 4
         let left = rect.minX + inset, right = rect.maxX - inset
         let top = rect.minY + (first ? inset : 0), bottom = rect.maxY - (last ? inset : 0)
-        let corner: CGFloat = theme == .cyberpunk ? 14 : 15
+
+        if theme == .cyberpunk {
+            // Match the setting items: only the top-left and bottom-right corners are cut.
+            let cut: CGFloat = 14
+            var path = Path()
+            if first {
+                path.move(to: CGPoint(x: left, y: bottom))
+                path.addLine(to: CGPoint(x: left, y: top + cut))
+                path.addLine(to: CGPoint(x: left + cut, y: top))
+                path.addLine(to: CGPoint(x: right, y: top))
+            } else if closed {
+                path.move(to: CGPoint(x: left, y: top))
+                path.addLine(to: CGPoint(x: right, y: top))
+            } else {
+                path.move(to: CGPoint(x: left, y: bottom))
+                path.addLine(to: CGPoint(x: left, y: top))
+                path.move(to: CGPoint(x: right, y: top))
+            }
+            path.addLine(to: CGPoint(x: right, y: last ? bottom - cut : bottom))
+            if last {
+                path.addLine(to: CGPoint(x: right - cut, y: bottom))
+                path.addLine(to: CGPoint(x: left, y: bottom))
+            } else if closed {
+                path.addLine(to: CGPoint(x: left, y: bottom))
+            }
+            if closed { path.closeSubpath() }
+            return path
+        }
+
+        let corner: CGFloat = 15
         var path = Path()
 
         func turn(_ end: CGPoint, around point: CGPoint) {
-            if theme == .cyberpunk { path.addLine(to: end) } else { path.addQuadCurve(to: end, control: point) }
+            path.addQuadCurve(to: end, control: point)
         }
 
         path.move(to: CGPoint(x: left, y: bottom - (last ? corner : 0)))

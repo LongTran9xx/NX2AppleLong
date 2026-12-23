@@ -114,6 +114,7 @@ public enum ShellPalette {
     public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
     public static var switchRed: Color { Color(red: 1, green: 95.0 / 255, blue: 102.0 / 255) }
     public static var switchBlue: Color { Color(red: 0, green: 195.0 / 255, blue: 227.0 / 255) }
+    public static var cyberPurple: Color { Color(red: 176.0 / 255, green: 38.0 / 255, blue: 255.0 / 255) }
     static var brandComponents: [(CGFloat, CGFloat, CGFloat)] {
         switch theme {
         case .nx2apple:
@@ -141,7 +142,12 @@ public enum ShellPalette {
     static var groupFrame: AnyShapeStyle {
         switch theme {
         case .nx2apple: AnyShapeStyle(cardBorder)
-        case .cyberpunk: AnyShapeStyle(controlTint)
+        case .cyberpunk:
+            AnyShapeStyle(LinearGradient(
+                colors: [cyberPurple, cream, cyberPurple],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ))
         case .nintendoSwitch:
             AnyShapeStyle(LinearGradient(stops: [
                 .init(color: switchBlue, location: 0), .init(color: switchBlue, location: 0.5),
@@ -303,8 +309,14 @@ struct GameDetailCardStyle: ViewModifier {
     func body(content: Content) -> some View {
         let shape = GameDetailCardShape()
         let theme = GameDetailPalette.theme
-        let stroke = theme == .nx2apple ? AnyShapeStyle(ShellPalette.cardBorder)
-            : theme == .nintendoSwitch && accent == GameDetailPalette.accent ? ShellPalette.groupFrame : AnyShapeStyle(accent)
+        let stroke: AnyShapeStyle
+        if theme == .nx2apple {
+            stroke = AnyShapeStyle(ShellPalette.cardBorder)
+        } else if theme == .cyberpunk || (theme == .nintendoSwitch && accent == GameDetailPalette.accent) {
+            stroke = ShellPalette.groupFrame
+        } else {
+            stroke = AnyShapeStyle(accent)
+        }
         content
             .padding(padding)
             .background(shape.fill(GameDetailPalette.surface))
@@ -388,6 +400,9 @@ struct GameDetailActionButtonStyle: ButtonStyle {
         let shape = GameDetailCardShape(theme: theme)
         let fill = prominent ? (destructive ? GameDetailPalette.danger : GameDetailPalette.primaryAction) : GameDetailPalette.surface
         let ink = prominent ? GameDetailPalette.primaryActionText : (destructive ? GameDetailPalette.danger : GameDetailPalette.primaryText)
+        let border = theme == .nx2apple
+            ? AnyShapeStyle(destructive ? GameDetailPalette.danger : GameDetailPalette.accent)
+            : ShellPalette.groupFrame
         configuration.label
             .shellType(prominent ? ShellType.primaryButton : ShellType.button)
             .lineLimit(1)
@@ -396,8 +411,7 @@ struct GameDetailActionButtonStyle: ButtonStyle {
             .frame(maxWidth: fills ? .infinity : nil, minHeight: prominent ? 50 : 44)
             .foregroundStyle(ink)
             .background(shape.fill(fill.opacity(configuration.isPressed ? 0.82 : 1)))
-            .overlay(shape.stroke(destructive ? GameDetailPalette.danger : GameDetailPalette.accent,
-                                  lineWidth: prominent ? 1.8 : 1.4))
+            .overlay(shape.stroke(border, lineWidth: prominent ? 1.8 : 1.4))
             .shadow(color: GameDetailPalette.shadow, radius: theme == .cyberpunk ? 6 : 0)
             .opacity(enabled ? 1 : 0.42)
             .contentShape(shape)
@@ -623,7 +637,8 @@ struct ShellButtonChrome: View {
         case (.nintendoSwitch, .red), (.nintendoSwitch, .pink): ShellPalette.switchRed
         case (.nintendoSwitch, .standard), (.nintendoSwitch, .blue): ShellPalette.switchBlue
         case (.cyberpunk, .red), (.cyberpunk, .pink): ShellPalette.attention
-        case (.cyberpunk, .standard), (.cyberpunk, .blue): ShellPalette.controlTint
+        case (.cyberpunk, .standard): ShellPalette.cyberPurple
+        case (.cyberpunk, .blue): ShellPalette.controlTint
         case (.nx2apple, _): ShellPalette.cream
         }
     }
@@ -635,6 +650,13 @@ struct ShellButtonChrome: View {
                          : (destructive ? DeleteStyle.red.opacity(pressed ? 0.28 : 0.16) : ShellPalette.primaryText.opacity(pressed ? 0.13 : 0.055)))
                 .overlay(shape.stroke(ShellPalette.primaryText.opacity(prominent ? 0.14 : 0.10), lineWidth: 1))
         case .cyberpunk:
+            let border = LinearGradient(
+                colors: destructive
+                    ? [ShellPalette.attention, ShellPalette.cyberPurple]
+                    : [ShellPalette.cyberPurple, ShellPalette.cream, ShellPalette.cyberPurple],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
             Group {
                 if prominent {
                     shape.fill(destructive ? ShellPalette.attention : ShellPalette.cream)
@@ -648,17 +670,17 @@ struct ShellButtonChrome: View {
                 }
             }
                 .overlay(shape.stroke(
-                    LinearGradient(colors: destructive ? [ShellPalette.attention, ShellPalette.controlTint] : [accentColor, accent == .pink || accent == .red ? ShellPalette.controlTint : ShellPalette.attention, accentColor], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    border,
                     lineWidth: prominent ? 1.8 : 1.1
                 ))
                 .overlay(alignment: .topLeading) {
                     Rectangle()
-                        .fill(destructive ? ShellPalette.attention : accentColor)
+                        .fill(destructive ? ShellPalette.attention : ShellPalette.cyberPurple)
                         .frame(width: prominent ? 25 : 15, height: 1.5)
                         .padding(.leading, 9)
                         .padding(.top, 4)
                 }
-                .shadow(color: (destructive ? ShellPalette.attention : accentColor).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
+                .shadow(color: (destructive ? ShellPalette.attention : ShellPalette.cyberPurple).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
         case .nintendoSwitch:
             let side = destructive || accent == .red || accent == .pink ? ShellPalette.switchRed : ShellPalette.switchBlue
             ZStack {

@@ -722,9 +722,10 @@ public struct LibraryView: View {
 
     var donePlacement: ToolbarItemPlacement { .confirmationAction }
 
+    @ViewBuilder
     func toolbarButton(_ label: String, _ symbol: String, _ identifier: String, _ target: String,
-                               _ action: @escaping () -> Void) -> some View {
-        return Button { if !fromSystemEcho { action() } } label: {
+                       _ action: @escaping () -> Void) -> some View {
+        let button = Button { if !fromSystemEcho { action() } } label: {
             Label(label, systemImage: symbol)
         }
             .accessibilityIdentifier(identifier)
@@ -732,6 +733,11 @@ public struct LibraryView: View {
             // Toolbar content is separately hosted: register its actual geometry with an instance owner so an outgoing
             // transition view disappearing never clears a live toolbar target sharing the same key.
             .modifier(ToolbarFocusRegistration(targets: targets, target: target, action: action))
+        if ShellPalette.theme == .nx2apple {
+            button
+        } else {
+            button.buttonStyle(ShellButtonStyle())
+        }
     }
 
     var activeTargets: [FocusTarget] {
