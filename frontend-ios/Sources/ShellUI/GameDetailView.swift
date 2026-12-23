@@ -933,6 +933,7 @@ struct NativeChoiceControl: View {
                 .tint(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("setting.\(row.id)")
+                .gameDetailChoiceChrome(enabled: gameDetailThemeScope)
         }
     }
 

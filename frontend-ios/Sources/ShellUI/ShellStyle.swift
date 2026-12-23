@@ -113,13 +113,6 @@ public enum ShellPalette {
     public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
     public static var switchRed: Color { Color(red: 0.96, green: 0.12, blue: 0.20) }
     public static var switchBlue: Color { Color(red: 0.10, green: 0.56, blue: 0.96) }
-    static let logoRainbowComponents: [(CGFloat, CGFloat, CGFloat)] = [
-        (1.00, 0.15, 0.20), (1.00, 0.46, 0.10), (1.00, 0.82, 0.08), (0.18, 0.78, 0.34),
-        (0.08, 0.65, 0.98), (0.30, 0.28, 0.94), (0.72, 0.22, 0.88), (1.00, 0.15, 0.20)
-    ]
-    static var logoRainbow: [Color] {
-        logoRainbowComponents.map { Color(red: $0.0, green: $0.1, blue: $0.2) }
-    }
     static var brandComponents: [(CGFloat, CGFloat, CGFloat)] {
         switch theme {
         case .nx2apple:
@@ -274,9 +267,34 @@ struct GameDetailCardStyle: ViewModifier {
     }
 }
 
+/// A bordered, button-like face around a game's selected option or segmented choices.
+struct GameDetailChoiceChrome: ViewModifier {
+    var enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            let theme = GameDetailPalette.theme
+            let shape = GameDetailCardShape(theme: theme)
+            let stroke = theme == .nx2apple ? ShellPalette.cardBorder : GameDetailPalette.accent
+            content
+                .padding(.horizontal, 7)
+                .padding(.vertical, 4)
+                .background(shape.fill(GameDetailPalette.surface))
+                .overlay(shape.stroke(stroke, lineWidth: theme == .cyberpunk ? 1.5 : 1.2))
+                .shadow(color: GameDetailPalette.shadow, radius: theme == .cyberpunk ? 5 : 0)
+        } else {
+            content
+        }
+    }
+}
+
 extension View {
     func gameDetailCard(padding: CGFloat = 16, accent: Color = GameDetailPalette.accent) -> some View {
         modifier(GameDetailCardStyle(padding: padding, accent: accent))
+    }
+
+    func gameDetailChoiceChrome(enabled: Bool = true) -> some View {
+        modifier(GameDetailChoiceChrome(enabled: enabled))
     }
 }
 
@@ -452,16 +470,58 @@ struct SectionHeading: View {
     }
 }
 
-/// The Long Trần Port logo shared by the settings sheet and game library.
+/// The original rainbow Long Trần Port text used in the library and settings, without an image behind it.
 struct RainbowPortTitle: View {
     var compact = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let colors: [Color] = [
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+        Color(red: 1.00, green: 0.53, blue: 0.16),
+        Color(red: 1.00, green: 0.82, blue: 0.18),
+        Color(red: 0.24, green: 0.82, blue: 0.39),
+        Color(red: 0.15, green: 0.72, blue: 0.96),
+        Color(red: 0.36, green: 0.38, blue: 0.98),
+        Color(red: 0.75, green: 0.32, blue: 0.91),
+        Color(red: 1.00, green: 0.22, blue: 0.28),
+    ]
 
     var body: some View {
-        let title = ShellStrings.text("Long Trần Port")
-        DragonOrbitTitle(title: title, compact: compact)
-            .id(ShellPalette.theme)
-            .accessibilityLabel(title)
-            .accessibilityAddTraits(.isHeader)
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
+            let phase = CGFloat(reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
+                .truncatingRemainder(dividingBy: 3.0) / 3.0)
+            let title = ShellStrings.text("Long Trần Port")
+            let renderedTitle = compact ? title.uppercased() : title
+            let titleFont = compact
+                ? ShellFonts.font(ShellType.sectionCaps.size, weight: .semibold, relativeTo: .caption)
+                : ShellFonts.font(17, weight: .bold, relativeTo: .headline)
+            let tracking = compact ? ShellType.sectionCaps.tracking : 0
+            Text(renderedTitle)
+                .font(titleFont)
+                .tracking(tracking)
+                .foregroundStyle(LinearGradient(
+                    colors: colors,
+                    startPoint: UnitPoint(x: phase - 0.5, y: 0.5),
+                    endPoint: UnitPoint(x: phase + 1.5, y: 0.5)
+                ))
+                .overlay {
+                    if !reduceMotion {
+                        GeometryReader { geometry in
+                            LinearGradient(
+                                colors: [.clear, .white.opacity(0.9), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .frame(width: max(24, geometry.size.width * 0.35))
+                            .offset(x: phase * geometry.size.width * 1.65 - geometry.size.width * 0.35)
+                            .mask(Text(renderedTitle).font(titleFont).tracking(tracking))
+                        }
+                        .clipped()
+                        .accessibilityHidden(true)
+                    }
+                }
+                .accessibilityLabel(title)
+                .accessibilityAddTraits(.isHeader)
+        }
     }
 }
 

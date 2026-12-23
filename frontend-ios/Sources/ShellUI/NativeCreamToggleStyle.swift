@@ -75,16 +75,27 @@ private struct NativeCreamSwitch: UIViewRepresentable {
     private func configureColors(_ control: UISwitch) {
         let themed = gameDetailThemeScope && GameDetailPalette.theme != .nx2apple
         control.onTintColor = themed ? UIColor(GameDetailPalette.accent) : UIColor(ShellPalette.controlTint)
-        if themed {
-            let offTint = UIColor(GameDetailPalette.controlTrack)
-            control.tintColor = offTint
-            control.backgroundColor = offTint
+        if gameDetailThemeScope {
+            if themed {
+                let offTint = UIColor(GameDetailPalette.controlTrack)
+                control.tintColor = offTint
+                control.backgroundColor = offTint
+            } else {
+                control.tintColor = nil
+                control.backgroundColor = nil
+            }
+            let outline = themed ? GameDetailPalette.accent : ShellPalette.cardBorder
+            control.layer.borderColor = UIColor(outline).cgColor
+            control.layer.borderWidth = GameDetailPalette.theme == .cyberpunk ? 1.5 : 1.2
             control.layer.cornerRadius = control.intrinsicContentSize.height / 2
             control.clipsToBounds = true
         } else {
+            control.layer.borderColor = nil
+            control.layer.borderWidth = 0
+            control.layer.cornerRadius = 0
+            control.clipsToBounds = false
             control.tintColor = nil
             control.backgroundColor = nil
-            control.clipsToBounds = false
         }
     }
 

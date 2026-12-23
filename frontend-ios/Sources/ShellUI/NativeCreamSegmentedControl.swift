@@ -29,13 +29,16 @@ struct NativeCreamSegmentedControl: View {
     private var lightMode: Bool { usesDetailPalette ? GameDetailPalette.colorScheme == .light : ShellPalette.colorScheme == .light }
 
     var body: some View {
-        if inline {
-            controlBody
-                .frame(minWidth: NativeCreamSegmentedSizing.minimumWidth)
-                .fixedSize(horizontal: true, vertical: false)
-        } else {
-            controlBody
+        Group {
+            if inline {
+                controlBody
+                    .frame(minWidth: NativeCreamSegmentedSizing.minimumWidth)
+                    .fixedSize(horizontal: true, vertical: false)
+            } else {
+                controlBody
+            }
         }
+        .gameDetailChoiceChrome(enabled: gameDetailThemeScope)
     }
 
     @ViewBuilder
