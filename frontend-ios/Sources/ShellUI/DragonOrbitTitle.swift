@@ -14,6 +14,11 @@ private typealias NativeColor = NSColor
 private typealias NativeFont = NSFont
 #endif
 
+private struct LoadedDragonScene: @unchecked Sendable {
+    let rootNode: SCNNode
+    let animationPlayers: [SCNAnimationPlayer]
+}
+
 @MainActor struct DragonOrbitTitle: View {
     let title: String
     let compact: Bool
@@ -112,15 +117,29 @@ private final class DragonOrbitSceneModel: ObservableObject {
         addLight(to: scene, color: NativeColor(red: 0.32, green: 0.65, blue: 1, alpha: 1), position: SCNVector3(12, 2, -10), intensity: 1_050)
     }
 
-    private func loadDragon() {
+        private func loadDragon() {
         guard let url = Bundle.module.url(forResource: "sunkeeper-iii", withExtension: "glb") else { return }
-        GLTFAsset.load(with: url, options: [:]) { [weak self] _, status, asset, _, _ in
+        Self.loadDragonAsset(from: url) { [weak self] loaded in
+            self?.installDragon(root: loaded.rootNode, animationPlayers: loaded.animationPlayers)
+        }
+    }
+
+    // GLTFKit2 calls its completion on an asset-loader queue. Keep that callback
+    // nonisolated, then send the parsed SceneKit objects to the main actor.
+    private nonisolated static func loadDragonAsset(
+        from url: URL,
+        completion: @escaping @MainActor @Sendable (LoadedDragonScene) -> Void
+    ) {
+        GLTFAsset.load(with: url, options: [:]) { _, status, asset, _, _ in
             guard status == .complete, let asset else { return }
             let source = GLTFSCNSceneSource(asset: asset)
             guard let importedScene = source.defaultScene else { return }
-            let animationPlayers = source.animations.map(\.animationPlayer)
-            DispatchQueue.main.async { [weak self] in
-                self?.installDragon(root: importedScene.rootNode, animationPlayers: animationPlayers)
+            let loaded = LoadedDragonScene(
+                rootNode: importedScene.rootNode,
+                animationPlayers: source.animations.map(\.animationPlayer)
+            )
+            Task { @MainActor in
+                completion(loaded)
             }
         }
     }
