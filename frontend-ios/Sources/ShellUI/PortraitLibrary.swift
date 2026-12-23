@@ -373,9 +373,16 @@ struct PortraitLibrary: View, Equatable {
             VStack(alignment: .leading, spacing: 0) {
                 CoverView(game: detail.game, showsState: true)
                     .overlay {
-                        RoundedRectangle(cornerRadius: 10)
-                            .strokeBorder(ShellPalette.controlTint, lineWidth: 4)
-                            .opacity(chosen || focused ? 1 : 0)
+                        if ShellPalette.theme == .cyberpunk {
+                            ShellButtonShape(form: .rounded(10), theme: .cyberpunk)
+                                .stroke(ShellPalette.groupFrame, lineWidth: 3)
+                                .shadow(color: ShellPalette.cyberPurple.opacity(0.55), radius: 8)
+                                .opacity(chosen || focused ? 1 : 0)
+                        } else {
+                            RoundedRectangle(cornerRadius: 10)
+                                .strokeBorder(ShellPalette.controlTint, lineWidth: 4)
+                                .opacity(chosen || focused ? 1 : 0)
+                        }
                     }
                     .shellTarget("lib.tile.\(detail.id)", showsRing: false) { primary(detail) }
                 Text(detail.game.title).shellType(ShellType.cardTitle).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)

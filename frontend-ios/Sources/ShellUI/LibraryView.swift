@@ -70,6 +70,7 @@ public struct LibraryView: View {
     @State var activityLogOpen: Bool
     @State var controllersOpen: Bool
     @State var playersOpen: Bool = false
+    @State var playerPickerOpen = false
     /// The game whose How to fix or How to update explanation is open.
     @State var helpGameID: String?
     /// The game whose save-backup restore confirmation is open, and its backup timestamp label.
@@ -401,6 +402,20 @@ public struct LibraryView: View {
         return current.name
     }
 
+    private func playerDisplayName(_ profile: ShellPlayerProfile) -> String {
+        if !profile.name.isEmpty { return profile.name }
+        return profile.slot == 1 ? ShellStrings.text("Player 1") : "Player \(profile.slot)"
+    }
+
+    @ViewBuilder private var playerPickerLabel: some View {
+        if players.count > 1 || activePlayerSlot != 1 {
+            Label(activePlayerDisplayName, systemImage: "person.crop.circle")
+                .labelStyle(.titleAndIcon)
+        } else {
+            Label(ShellStrings.text("Players"), systemImage: "person.crop.circle")
+        }
+    }
+
     var menuPresented: Bool {
         touchLayout != nil || settingsOpen || controllersOpen || shellSettingsOpen || activityLogOpen || playersOpen || cheatsGameID != nil || helpGameID != nil
             || saveImportPrompt != nil || restoreBackupGameID != nil || homeScreenGameID != nil || deleteGameID != nil || choice != nil || padMapping != nil || keyMapping != nil || buttonTestOpen
@@ -450,6 +465,7 @@ public struct LibraryView: View {
     }
 
     func dismissMenus() {
+        playerPickerOpen = false
         closeTouchLayout()
         if buttonTestOpen { closeButtonTest() }
         choice = nil
@@ -650,38 +666,63 @@ public struct LibraryView: View {
 
         if !games.isEmpty || players.count > 1 {
             ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    ForEach(players) { profile in
-                        let name = profile.name.isEmpty ? ShellStrings.text("Player 1") : profile.name
-                        Button {
-                            if !fromSystemEcho { actions.onSelectPlayer(profile.slot) }
-                        } label: {
-                            if profile.slot == activePlayerSlot {
-                                Label(name, systemImage: "checkmark")
-                            } else {
-                                Text(name)
+                if ShellPalette.theme == .nx2apple {
+                    Menu {
+                        ForEach(players) { profile in
+                            let name = playerDisplayName(profile)
+                            Button {
+                                if !fromSystemEcho { actions.onSelectPlayer(profile.slot) }
+                            } label: {
+                                if profile.slot == activePlayerSlot {
+                                    Label(name, systemImage: "checkmark")
+                                } else {
+                                    Text(name)
+                                }
                             }
                         }
-                    }
-                    Divider()
-                    Button {
-                        if !fromSystemEcho { openPlayers() }
+                        Divider()
+                        Button {
+                            if !fromSystemEcho { openPlayers() }
+                        } label: {
+                            Label(ShellStrings.text("Manage players…"), systemImage: "person.2")
+                        }
                     } label: {
-                        Label(ShellStrings.text("Manage players…"), systemImage: "person.2")
+                        playerPickerLabel
                     }
-                } label: {
-                    if players.count > 1 || activePlayerSlot != 1 {
-                        Label(activePlayerDisplayName, systemImage: "person.crop.circle")
-                            .labelStyle(.titleAndIcon)
-                    } else {
-                        Label(ShellStrings.text("Players"), systemImage: "person.crop.circle")
+                    .accessibilityLabel(ShellStrings.text("Players") + ", " + activePlayerDisplayName)
+                    .accessibilityIdentifier("players.picker")
+                    .shellTarget("lib.players", radius: 22) { openPlayers() }
+                    .modifier(ToolbarFocusRegistration(targets: targets, target: "lib.players", action: openPlayers))
+                    .disabled(menuPresented).accessibilityHidden(menuPresented)
+                } else {
+                    Button {
+                        if !fromSystemEcho { playerPickerOpen = true }
+                    } label: {
+                        playerPickerLabel
                     }
+                    .buttonStyle(ShellButtonStyle(accent: .blue))
+                    .popover(isPresented: $playerPickerOpen, arrowEdge: .top) {
+                        PlayerPickerPopover(
+                            players: players,
+                            activeSlot: activePlayerSlot,
+                            select: { slot in
+                                playerPickerOpen = false
+                                if !fromSystemEcho { actions.onSelectPlayer(slot) }
+                            },
+                            manage: {
+                                playerPickerOpen = false
+                                if !fromSystemEcho { openPlayers() }
+                            }
+                        )
+                        .presentationBackground(ShellPalette.background)
+                        .presentationCompactAdaptation(.popover)
+                    }
+                    .accessibilityLabel(ShellStrings.text("Players") + ", " + activePlayerDisplayName)
+                    .accessibilityIdentifier("players.picker")
+                    .shellTarget("lib.players", radius: 22) { openPlayers() }
+                    .modifier(ToolbarFocusRegistration(targets: targets, target: "lib.players", action: openPlayers))
+                    .disabled(menuPresented).accessibilityHidden(menuPresented)
                 }
-                .accessibilityLabel(ShellStrings.text("Players") + ", " + activePlayerDisplayName)
-                .accessibilityIdentifier("players.picker")
-                .shellTarget("lib.players", radius: 22) { openPlayers() }
-                .modifier(ToolbarFocusRegistration(targets: targets, target: "lib.players", action: openPlayers))
-                .disabled(menuPresented).accessibilityHidden(menuPresented)
             }
             ToolbarSpacer(.fixed, placement: .primaryAction)
         }
