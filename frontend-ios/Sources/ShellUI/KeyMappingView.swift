@@ -112,7 +112,7 @@ struct KeyMappingCard: View {
     var body: some View {
         ScrollViewReader { proxy in
             Form {
-                Section {
+                ThemedSection {
                     EmptyView()
                 } footer: {
                     Text(ShellStrings.text(isGame
@@ -121,7 +121,7 @@ struct KeyMappingCard: View {
                 }
 
                 ForEach(KeyMap.groups, id: \.title) { group in
-                    Section {
+                    ThemedSection {
                         ForEach(group.functions, id: \.self) { fn in
                             if let row = rows.first(where: { KeyMappingRows.function(of: $0) == fn }) {
                                 functionRow(row)

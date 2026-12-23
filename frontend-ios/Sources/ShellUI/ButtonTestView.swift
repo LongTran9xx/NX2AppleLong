@@ -82,11 +82,11 @@ struct ButtonTestView: View {
         .frame(maxWidth: nativeBars ? .infinity : 620, maxHeight: nativeBars ? .infinity : nil)
         .background {
             if !nativeBars {
-                RoundedRectangle(cornerRadius: 26).fill(Color(red: 0.075, green: 0.075, blue: 0.082))
+                RoundedRectangle(cornerRadius: 26).fill(ShellPalette.modalCardFill)
             }
         }
         .overlay {
-            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.primaryText.opacity(0.10)) }
+            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.modalCardFrame) }
         }
         .shadow(color: .black.opacity(nativeBars ? 0 : 0.5), radius: nativeBars ? 0 : 40)
     }

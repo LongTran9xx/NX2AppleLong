@@ -83,8 +83,8 @@ struct ChoicePickerView: View {
             content(scrolls: true)
         }
         .frame(maxWidth: 460)
-        .background(Color(red: 0.075, green: 0.075, blue: 0.082), in: RoundedRectangle(cornerRadius: 26))
-        .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.primaryText.opacity(0.10)))
+        .background(ShellPalette.modalCardFill, in: RoundedRectangle(cornerRadius: 26))
+        .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.modalCardFrame))
         .shadow(color: .black.opacity(0.5), radius: 40)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
@@ -165,6 +165,8 @@ struct ChoiceValueRow: View {
     let valueLabel: String
     var hint = ShellStrings.text("Opens the list of choices")
     let open: () -> Void
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
+    private var framedByItem: Bool { gameDetailThemeScope && GameDetailPalette.theme != .nx2apple }
     var body: some View {
         Button(action: open) {
             HStack(alignment: .center, spacing: 12) {
@@ -181,9 +183,10 @@ struct ChoiceValueRow: View {
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(ShellPalette.primaryText.opacity(0.4))
                     .accessibilityHidden(true)
             }
-            .padding(.horizontal, 14).padding(.vertical, 8).frame(minHeight: 48)
-            .background(ShellPalette.primaryText.opacity(0.055), in: RoundedRectangle(cornerRadius: 11))
-            .overlay(RoundedRectangle(cornerRadius: 11).strokeBorder(ShellPalette.primaryText.opacity(0.08)))
+            .padding(.horizontal, framedByItem ? 0 : 14).padding(.vertical, framedByItem ? 0 : 8)
+            .frame(minHeight: framedByItem ? 28 : 48)
+            .background(ShellPalette.primaryText.opacity(framedByItem ? 0 : 0.055), in: RoundedRectangle(cornerRadius: 11))
+            .overlay(RoundedRectangle(cornerRadius: 11).strokeBorder(ShellPalette.primaryText.opacity(framedByItem ? 0 : 0.08)))
             .contentShape(RoundedRectangle(cornerRadius: 11))
         }
         .buttonStyle(.plain)

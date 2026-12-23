@@ -66,8 +66,8 @@ extension LibraryView {
                 CoverFlowBackdrop(game: selected.game)
             }
         }
-        .tint(settingsOpen && secondaryMenuRoute == nil ? GameDetailPalette.accent : ShellPalette.cream)
-        .preferredColorScheme(settingsOpen && secondaryMenuRoute == nil ? GameDetailPalette.colorScheme : .dark)
+        .tint(settingsOpen && secondaryMenuRoute == nil ? GameDetailPalette.accent : ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         #if os(iOS)
         .toolbarBackground(settingsOpen ? .hidden : .automatic, for: .navigationBar)
         #endif

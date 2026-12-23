@@ -163,6 +163,7 @@ public struct GameDetailView: View {
         if openCheats != nil || actions.supportsCheats {
             group(ShellStrings.text("Cheats")) {
                 cheatsEntryRow
+                    .gameDetailItem()
                     .id("set.cheats")
             }
         }
@@ -171,14 +172,17 @@ public struct GameDetailView: View {
                 // The button and keyboard mappings are single rows here and open cards of their own.
                 if section.id == PadMappingRows.sectionID {
                     PadMappingEntryRow(gameID: detail.id, rows: section.rows, targetID: "set.row.padMapping")
+                        .gameDetailItem()
                         .id("set.row.padMapping")
                 } else if section.id == KeyMappingRows.sectionID {
                     KeyMappingEntryRow(gameID: detail.id, rows: section.rows, targetID: "set.row.keyMapping")
+                        .gameDetailItem()
                         .id("set.row.keyMapping")
                 } else {
                     ForEach(section.rows) { row in
                         // Equatable on its row: a change re-renders the changed row only, not every row of the game.
                         SettingControl(gameID: detail.id, row: row) { actions.onChange(detail.id, row.id, $0) }.equatable()
+                            .gameDetailItem()
                         if row.id != section.rows.last?.id { divider }
                     }
                 }
@@ -194,6 +198,7 @@ public struct GameDetailView: View {
                     GameSettingsGlassButton(title: ShellStrings.text("Use app data")) { actions.onUseAppData(detail.id) }.shellTarget("set.appdata") { actions.onUseAppData(detail.id) }
                 }
             }
+            .gameDetailItem()
             .id("set.data")
             divider
             HStack {
@@ -204,6 +209,7 @@ public struct GameDetailView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 32)
             .accessibilityElement(children: .combine)
+            .gameDetailItem()
         }
         if actions.supportsSaves {
             group(ShellStrings.text("Saves")) {
@@ -225,11 +231,13 @@ public struct GameDetailView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .gameDetailItem()
                         .accessibilityIdentifier("set.save.player")
                         .shellTarget("set.save.player", action: openPlayers)
                         divider
                     } else {
                         LabeledContent(ShellStrings.text("Player"), value: player)
+                            .gameDetailItem()
                             .accessibilityIdentifier("set.save.player")
                         divider
                     }
@@ -254,6 +262,7 @@ public struct GameDetailView: View {
                         .shellTarget("set.save.export", enabled: !saveOpBusy) { requestSaveExport() }
                     }
                 }
+                .gameDetailItem()
                 .id("set.save")
                 if saveOpBusy {
                     HStack(spacing: 8) {
@@ -278,6 +287,7 @@ public struct GameDetailView: View {
                         .shellTarget("set.cloud.off") { actions.onDisableCloudSaves(detail.id) }
                 }
             }
+            .gameDetailItem()
             .id("set.cloud")
             if let backup = detail.latestSaveBackup, !backup.isEmpty {
                 divider
@@ -293,7 +303,7 @@ public struct GameDetailView: View {
         }
         if !detail.game.version.isEmpty || !(detail.playSummary ?? "").isEmpty {
             if nativeSections {
-                Section {
+                ThemedSection {
                     if !detail.game.version.isEmpty { versionRow }
                     if let summary = detail.playSummary, !summary.isEmpty { playHistoryRow(summary) }
                 }
@@ -304,18 +314,22 @@ public struct GameDetailView: View {
         }
         if askHomeScreen != nil || actions.supportsHomeScreen {
             if nativeSections {
-                Section { homeScreenButton.id("set.homeScreen") }
+                ThemedSection { homeScreenButton.id("set.homeScreen").themedBareRow() }
             } else {
                 homeScreenButton
             }
         }
         if askChangeCover != nil || actions.supportsCustomCover {
             if nativeSections {
-                Section {
-                    coverButtons
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
-                        .id("set.cover")
+                if GameDetailPalette.theme == .nx2apple {
+                    Section {
+                        coverButtons
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                            .id("set.cover")
+                    }
+                } else {
+                    ThemedSection { coverButtons.id("set.cover").themedBareRow() }
                 }
             } else {
                 coverButtons
@@ -330,6 +344,7 @@ public struct GameDetailView: View {
                 .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
         }
         .id("set.reset")
+        .gameDetailBlock(native: nativeSections)
         if let askDelete {
             // Last and apart from the rest: the one action here that removes something. It only asks, the question names what goes.
             VStack(alignment: .leading, spacing: 10) {
@@ -340,6 +355,7 @@ public struct GameDetailView: View {
                     .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
             }
             .id("set.delete")
+            .gameDetailBlock(native: nativeSections)
         }
     }
 
@@ -497,11 +513,22 @@ public struct GameDetailView: View {
     }
 
     @ViewBuilder private var divider: some View {
-        Rectangle().fill(GameDetailPalette.hairline).frame(height: nativeSections ? 1 : 1.2)
+        if GameDetailPalette.theme == .nx2apple {
+            Rectangle().fill(GameDetailPalette.hairline).frame(height: nativeSections ? 1 : 1.2)
+        }
     }
 
     @ViewBuilder private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        if nativeSections {
+        if nativeSections && GameDetailPalette.theme != .nx2apple {
+            // The same outer frame as the app settings, so both screens line up.
+            ThemedSection {
+                VStack(alignment: .leading, spacing: 10) { content() }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .themedBareRow()
+            } header: {
+                Text(title)
+            }
+        } else if nativeSections {
             Section {
                 VStack(alignment: .leading, spacing: 12) { content() }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -680,6 +707,13 @@ public struct GameDetailView: View {
             }
             return idx > 0 ? orderedRows[idx - 1] : "set.back"
         }
+    }
+}
+
+private extension View {
+    /// A closing block of game settings (reset, delete): framed like every other group in the themed looks.
+    @ViewBuilder func gameDetailBlock(native: Bool) -> some View {
+        if native { themedGroup() } else { self }
     }
 }
 

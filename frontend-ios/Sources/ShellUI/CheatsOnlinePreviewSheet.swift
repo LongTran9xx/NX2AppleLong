@@ -301,7 +301,7 @@ public struct CheatsOnlinePreviewSheet: View {
                         .accessibilityIdentifier("cheats.preview.entryCode.\(entry.id)")
                 }
                 .padding(10)
-                .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 10))
+                .background(ShellPalette.softFill, in: RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(ShellPalette.hairline, lineWidth: 1))
             }
         }
@@ -367,7 +367,7 @@ public struct CheatsOnlinePreviewSheet: View {
                     .accessibilityIdentifier("cheats.preview.rawText")
             }
             .padding(12)
-            .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 12))
+            .background(ShellPalette.softFill, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ShellPalette.hairline, lineWidth: 1))
         }
         .frame(maxWidth: .infinity, alignment: .leading)

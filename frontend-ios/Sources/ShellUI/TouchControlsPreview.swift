@@ -288,14 +288,14 @@ struct TouchControlsSection: View {
 
     var body: some View {
         let _ = revision
-        Section {
+        ThemedSection {
             TouchOrientationOverviewCards(
                 store: store,
                 revision: revision,
                 accessibilityPrefix: cardAccessibilityPrefix,
                 targetPrefix: cardTargetPrefix
             )
-            .listRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 6, trailing: 12))
+            .originalRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 6, trailing: 12))
             TouchArrangeRow(
                 arranged: store.isTouchCustomized(for: .landscape) || store.isTouchCustomized(for: .portrait),
                 accessibilityID: arrangeAccessibilityID,

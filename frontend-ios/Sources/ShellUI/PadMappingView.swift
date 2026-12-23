@@ -251,7 +251,7 @@ struct PadMappingCard: View {
     private var nativeList: some View {
         ScrollViewReader { proxy in
             Form {
-                Section {
+                ThemedSection {
                     if let swapRow { nativeSwap(swapRow) }
                 } footer: {
                     if isGame {
@@ -259,10 +259,10 @@ struct PadMappingCard: View {
                     }
                 }
                 ForEach(PadMap.groups, id: \.title) { group in
-                    Section {
+                    ThemedSection {
                         ForEach(group.buttons, id: \.self) { button in
                             if let row = rows.first(where: { PadMappingRows.button(of: $0) == button }) {
-                                buttonRow(row).listRowInsets(EdgeInsets())
+                                buttonRow(row).originalRowInsets(EdgeInsets())
                             }
                         }
                     } header: { Text(group.title) }
@@ -356,12 +356,12 @@ struct PadMappingCard: View {
         .frame(maxWidth: nativeBars ? .infinity : 480, maxHeight: nativeBars ? .infinity : nil)
         .background {
             if !nativeBars {
-                RoundedRectangle(cornerRadius: 26).fill(Color(red: 0.075, green: 0.075, blue: 0.082))
+                RoundedRectangle(cornerRadius: 26).fill(ShellPalette.modalCardFill)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: nativeBars ? 0 : 26))
         .overlay {
-            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.primaryText.opacity(0.10)) }
+            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.modalCardFrame) }
         }
         .shadow(color: .black.opacity(nativeBars ? 0 : 0.5), radius: nativeBars ? 0 : 40)
         .accessibilityElement(children: .contain)

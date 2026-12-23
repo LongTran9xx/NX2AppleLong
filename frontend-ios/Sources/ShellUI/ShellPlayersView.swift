@@ -50,7 +50,7 @@ struct ShellPlayersView: View {
     var body: some View {
         ScrollViewReader { proxy in
             Form {
-                Section {
+                ThemedSection {
                     ForEach(players) { profile in
                         playerRow(profile)
                     }
@@ -60,7 +60,7 @@ struct ShellPlayersView: View {
                     Text(ShellStrings.text("Each player keeps separate saves and cloud sync. Games with an in-game user picker see all players together."))
                 }
 
-                Section {
+                ThemedSection {
                     Button {
                         draftName = ""
                         errorMessage = nil

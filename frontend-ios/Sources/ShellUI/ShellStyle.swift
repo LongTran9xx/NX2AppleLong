@@ -8,79 +8,80 @@ import UIKit
 public enum ShellPalette {
     static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
 
-    public static var colorScheme: ColorScheme { theme == .nintendoSwitch ? .light : .dark }
+    /// Every theme is a dark one, as the app's Info.plist declares.
+    public static var colorScheme: ColorScheme { .dark }
 
     public static var background: Color {
         switch theme {
         case .nx2apple: Color(red: 0.055, green: 0.055, blue: 0.06)
-        case .cyberpunk: Color(red: 0.025, green: 0.012, blue: 0.045)
-        case .nintendoSwitch: Color(red: 0.94, green: 0.95, blue: 0.97)
+        case .cyberpunk: Color(red: 7.0 / 255, green: 4.0 / 255, blue: 18.0 / 255)
+        case .nintendoSwitch: Color(red: 45.0 / 255, green: 45.0 / 255, blue: 45.0 / 255)
         }
     }
     public static var surface: Color {
         switch theme {
         case .nx2apple: Color(red: 0.10, green: 0.10, blue: 0.11)
-        case .cyberpunk: Color(red: 0.078, green: 0.047, blue: 0.135)
-        case .nintendoSwitch: Color.white
+        case .cyberpunk: Color(red: 24.0 / 255, green: 14.0 / 255, blue: 48.0 / 255)
+        case .nintendoSwitch: Color(red: 56.0 / 255, green: 56.0 / 255, blue: 56.0 / 255)
         }
     }
     public static var raisedSurface: Color {
         switch theme {
         case .nx2apple: Color(red: 0.135, green: 0.135, blue: 0.15)
-        case .cyberpunk: Color(red: 0.105, green: 0.065, blue: 0.18)
-        case .nintendoSwitch: Color(red: 0.985, green: 0.99, blue: 1)
+        case .cyberpunk: Color(red: 34.0 / 255, green: 21.0 / 255, blue: 74.0 / 255)
+        case .nintendoSwitch: Color(red: 69.0 / 255, green: 69.0 / 255, blue: 69.0 / 255)
         }
     }
     public static var primaryText: Color {
         switch theme {
         case .nx2apple: Color(red: 0.96, green: 0.96, blue: 0.98)
-        case .cyberpunk: Color(red: 0.96, green: 0.95, blue: 1)
-        case .nintendoSwitch: Color(red: 0.10, green: 0.11, blue: 0.14)
+        case .cyberpunk: Color(red: 255.0 / 255, green: 255.0 / 255, blue: 255.0 / 255)
+        case .nintendoSwitch: Color(red: 255.0 / 255, green: 255.0 / 255, blue: 255.0 / 255)
         }
     }
     public static var secondaryText: Color {
         switch theme {
         case .nx2apple: Color(red: 0.70, green: 0.71, blue: 0.75)
-        case .cyberpunk: Color(red: 0.72, green: 0.66, blue: 0.82)
-        case .nintendoSwitch: Color(red: 0.35, green: 0.38, blue: 0.43)
+        case .cyberpunk: Color(red: 190.0 / 255, green: 180.0 / 255, blue: 220.0 / 255)
+        case .nintendoSwitch: Color(red: 200.0 / 255, green: 200.0 / 255, blue: 200.0 / 255)
         }
     }
     public static var tertiaryText: Color {
         switch theme {
         case .nx2apple: Color(red: 0.50, green: 0.52, blue: 0.57)
         case .cyberpunk: Color(red: 0.52, green: 0.46, blue: 0.62)
-        case .nintendoSwitch: Color(red: 0.50, green: 0.54, blue: 0.60)
+        case .nintendoSwitch: Color(red: 168.0 / 255, green: 168.0 / 255, blue: 168.0 / 255)
         }
     }
     public static var softFill: Color {
         switch theme {
         case .nx2apple: Color.white.opacity(0.055)
         case .cyberpunk: Color(red: 0.19, green: 0.10, blue: 0.30).opacity(0.7)
-        case .nintendoSwitch: Color(red: 0.12, green: 0.18, blue: 0.25).opacity(0.055)
+        case .nintendoSwitch: Color.white.opacity(0.07)
         }
     }
     public static var cardBorder: Color {
         switch theme {
         case .nx2apple: Color.white.opacity(0.10)
-        case .cyberpunk: Color(red: 0.11, green: 0.88, blue: 0.98).opacity(0.55)
-        case .nintendoSwitch: Color(red: 0.10, green: 0.58, blue: 0.84).opacity(0.52)
+        case .cyberpunk: Color(red: 0.0 / 255, green: 240.0 / 255, blue: 255.0 / 255).opacity(0.9)
+        case .nintendoSwitch: Color(red: 0.0 / 255, green: 195.0 / 255, blue: 227.0 / 255).opacity(0.85)
         }
     }
     public static var cream: Color {
         switch theme {
         case .nx2apple: Color(red: 1, green: 0.94, blue: 0.84)
-        case .cyberpunk: Color(red: 1, green: 0.93, blue: 0.10)
-        case .nintendoSwitch: Color(red: 1, green: 0.20, blue: 0.24)
+        case .cyberpunk: Color(red: 252.0 / 255, green: 238.0 / 255, blue: 10.0 / 255)
+        case .nintendoSwitch: Color(red: 255.0 / 255, green: 95.0 / 255, blue: 102.0 / 255)
         }
     }
     public static var controlTint: Color {
         switch theme {
         case .nx2apple: cream
-        case .cyberpunk: Color(red: 0.10, green: 0.92, blue: 1)
-        case .nintendoSwitch: switchBlue
+        case .cyberpunk: Color(red: 0.0 / 255, green: 240.0 / 255, blue: 255.0 / 255)
+        case .nintendoSwitch: Color(red: 0.0 / 255, green: 195.0 / 255, blue: 227.0 / 255)
         }
     }
-    public static var buttonText: Color { theme == .nintendoSwitch ? .white : .black }
+    public static var buttonText: Color { theme == .nintendoSwitch ? Color(red: 30.0 / 255, green: 30.0 / 255, blue: 30.0 / 255) : .black }
     static var sectionText: Color {
         theme == .nintendoSwitch ? primaryText : cream.opacity(0.82)
     }
@@ -91,28 +92,28 @@ public enum ShellPalette {
         case .nintendoSwitch: surface
         }
     }
-    static var artScrim: Color { theme == .nintendoSwitch ? Color.white : Color.black }
+    static var artScrim: Color { Color.black }
     static var modalOverlay: Color {
-        theme == .nintendoSwitch ? Color.white.opacity(0.84) : Color.black.opacity(0.62)
+        Color.black.opacity(0.62)
     }
     public static var ready: Color { Color(red: 0.25, green: 0.84, blue: 0.47) }
     public static var attention: Color {
         switch theme {
         case .nx2apple: Color(red: 1, green: 0.78, blue: 0.24)
-        case .cyberpunk: Color(red: 1, green: 0.20, blue: 0.70)
-        case .nintendoSwitch: switchRed
+        case .cyberpunk: Color(red: 255.0 / 255, green: 35.0 / 255, blue: 140.0 / 255)
+        case .nintendoSwitch: Color(red: 255.0 / 255, green: 122.0 / 255, blue: 128.0 / 255)
         }
     }
     public static var muted: Color {
         switch theme {
         case .nx2apple: Color(red: 0.57, green: 0.58, blue: 0.61)
         case .cyberpunk: Color(red: 0.62, green: 0.55, blue: 0.74)
-        case .nintendoSwitch: Color(red: 0.43, green: 0.47, blue: 0.53)
+        case .nintendoSwitch: Color(red: 168.0 / 255, green: 168.0 / 255, blue: 168.0 / 255)
         }
     }
     public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
-    public static var switchRed: Color { Color(red: 0.96, green: 0.12, blue: 0.20) }
-    public static var switchBlue: Color { Color(red: 0.10, green: 0.56, blue: 0.96) }
+    public static var switchRed: Color { Color(red: 1, green: 95.0 / 255, blue: 102.0 / 255) }
+    public static var switchBlue: Color { Color(red: 0, green: 195.0 / 255, blue: 227.0 / 255) }
     static var brandComponents: [(CGFloat, CGFloat, CGFloat)] {
         switch theme {
         case .nx2apple:
@@ -121,7 +122,7 @@ public enum ShellPalette {
         case .cyberpunk:
             [(0.16, 0.95, 1), (0.83, 0.27, 1), (1, 0.19, 0.65), (0.16, 0.95, 1)]
         case .nintendoSwitch:
-            [(0.96, 0.12, 0.20), (1, 1, 1), (0.10, 0.56, 0.96), (0.96, 0.12, 0.20)]
+            [(1, 0.37, 0.40), (1, 1, 1), (0, 0.76, 0.89), (1, 0.37, 0.40)]
         }
     }
     public static var brandColors: [Color] {
@@ -132,9 +133,25 @@ public enum ShellPalette {
         switch theme {
         case .nx2apple: Color.white.opacity(0.08)
         case .cyberpunk: Color(red: 0.33, green: 0.18, blue: 0.50).opacity(0.72)
-        case .nintendoSwitch: Color(red: 0.16, green: 0.22, blue: 0.30).opacity(0.18)
+        case .nintendoSwitch: Color.white.opacity(0.16)
         }
     }
+
+    /// The outer frame of a group. Switch splits it like a pair of Joy-Con: blue on the left, red on the right.
+    static var groupFrame: AnyShapeStyle {
+        switch theme {
+        case .nx2apple: AnyShapeStyle(cardBorder)
+        case .cyberpunk: AnyShapeStyle(controlTint)
+        case .nintendoSwitch:
+            AnyShapeStyle(LinearGradient(stops: [
+                .init(color: switchBlue, location: 0), .init(color: switchBlue, location: 0.5),
+                .init(color: switchRed, location: 0.5), .init(color: switchRed, location: 1)
+            ], startPoint: .leading, endPoint: .trailing))
+        }
+    }
+    /// The face and edge of a floating card: a list of choices, the button mapping, the button test.
+    static var modalCardFill: Color { theme == .nx2apple ? Color(red: 0.075, green: 0.075, blue: 0.082) : surface }
+    static var modalCardFrame: AnyShapeStyle { theme == .nx2apple ? AnyShapeStyle(primaryText.opacity(0.10)) : groupFrame }
 
     @MainActor static func configureNativeAppearance() {
         #if os(iOS)
@@ -156,7 +173,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.background
         case .cyberpunk: rgb(0x070412)
-        case .nintendoSwitch: rgb(0xECECEC)
+        case .nintendoSwitch: rgb(0x2D2D2D)
         }
     }
 
@@ -164,7 +181,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.surface
         case .cyberpunk: rgb(0x180E30)
-        case .nintendoSwitch: rgb(0xFFFFFF)
+        case .nintendoSwitch: rgb(0x383838)
         }
     }
 
@@ -172,7 +189,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.primaryText
         case .cyberpunk: rgb(0xFFFFFF)
-        case .nintendoSwitch: rgb(0x28282D)
+        case .nintendoSwitch: rgb(0xFFFFFF)
         }
     }
 
@@ -180,7 +197,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.secondaryText
         case .cyberpunk: rgb(0xBEB4DC)
-        case .nintendoSwitch: rgb(0x5F5F64)
+        case .nintendoSwitch: rgb(0xC8C8C8)
         }
     }
 
@@ -188,7 +205,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.controlTint
         case .cyberpunk: rgb(0x00F0FF)
-        case .nintendoSwitch: rgb(0x00B4DC)
+        case .nintendoSwitch: rgb(0x00C3E3)
         }
     }
 
@@ -196,7 +213,7 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.attention
         case .cyberpunk: rgb(0xFF238C)
-        case .nintendoSwitch: rgb(0xFF4554)
+        case .nintendoSwitch: rgb(0xFF7A80)
         }
     }
 
@@ -204,22 +221,25 @@ enum GameDetailPalette {
         switch theme {
         case .nx2apple: ShellPalette.cream
         case .cyberpunk: rgb(0xFCEE0A)
-        case .nintendoSwitch: rgb(0xFF4554)
+        case .nintendoSwitch: rgb(0xFF5F66)
         }
     }
 
-    static var primaryActionText: Color { theme == .nintendoSwitch ? .white : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
-    static var selectedControlText: Color { theme == .nintendoSwitch ? rgb(0x28282D) : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
+    static var primaryActionText: Color { theme == .nintendoSwitch ? rgb(0x1E1E1E) : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
+    static var selectedControlText: Color { theme == .nintendoSwitch ? rgb(0x1E1E1E) : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
     static var hairline: Color {
         switch theme {
         case .nx2apple: ShellPalette.cardBorder
         case .cyberpunk: rgb(0x00F0FF).opacity(0.75)
-        case .nintendoSwitch: rgb(0x00B4DC).opacity(0.56)
+        case .nintendoSwitch: rgb(0x00C3E3).opacity(0.56)
         }
     }
-    static var colorScheme: ColorScheme { theme == .nintendoSwitch ? .light : .dark }
+    static var colorScheme: ColorScheme { .dark }
     static var shadow: Color { theme == .cyberpunk ? rgb(0x00F0FF).opacity(0.26) : .clear }
-    static var controlTrack: Color { theme == .cyberpunk ? rgb(0xBEB4DC).opacity(0.28) : rgb(0x5F5F64).opacity(0.25) }
+    static var controlTrack: Color { theme == .cyberpunk ? rgb(0xBEB4DC).opacity(0.28) : Color.white.opacity(0.22) }
+
+    static var itemFill: Color { theme == .cyberpunk ? rgb(0x22154A) : rgb(0x454545) }
+    static var itemBorder: Color { theme == .cyberpunk ? rgb(0x00F0FF).opacity(0.5) : rgb(0x727272) }
 
     private static func rgb(_ value: UInt32) -> Color {
         Color(red: Double((value >> 16) & 0xff) / 255,
@@ -252,13 +272,39 @@ struct GameDetailCardShape: Shape {
     }
 }
 
+/// The inner frame of one setting inside a group's outer card.
+struct GameDetailInnerItem: ViewModifier {
+    var enabled = true
+
+    func body(content: Content) -> some View {
+        let theme = GameDetailPalette.theme
+        if theme == .nx2apple || !enabled {
+            content
+        } else {
+            let shape = GameDetailCardShape(theme: theme)
+            content
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                .background(shape.fill(GameDetailPalette.itemFill))
+                .overlay(shape.stroke(GameDetailPalette.itemBorder, lineWidth: 1))
+        }
+    }
+}
+
+extension View {
+    func gameDetailItem() -> some View { modifier(GameDetailInnerItem()) }
+}
+
 struct GameDetailCardStyle: ViewModifier {
     var padding: CGFloat = 16
     var accent: Color = GameDetailPalette.accent
 
     func body(content: Content) -> some View {
         let shape = GameDetailCardShape()
-        let stroke = GameDetailPalette.theme == .nx2apple ? ShellPalette.cardBorder : accent
+        let theme = GameDetailPalette.theme
+        let stroke = theme == .nx2apple ? AnyShapeStyle(ShellPalette.cardBorder)
+            : theme == .nintendoSwitch && accent == GameDetailPalette.accent ? ShellPalette.groupFrame : AnyShapeStyle(accent)
         content
             .padding(padding)
             .background(shape.fill(GameDetailPalette.surface))
@@ -275,13 +321,12 @@ struct GameDetailChoiceChrome: ViewModifier {
         if enabled {
             let theme = GameDetailPalette.theme
             let shape = GameDetailCardShape(theme: theme)
-            let stroke = theme == .nx2apple ? ShellPalette.cardBorder : GameDetailPalette.accent
+            let themed = theme != .nx2apple
             content
                 .padding(.horizontal, 7)
                 .padding(.vertical, 4)
-                .background(shape.fill(GameDetailPalette.surface))
-                .overlay(shape.stroke(stroke, lineWidth: theme == .cyberpunk ? 1.5 : 1.2))
-                .shadow(color: GameDetailPalette.shadow, radius: theme == .cyberpunk ? 5 : 0)
+                .background(shape.fill(themed ? GameDetailPalette.background : GameDetailPalette.surface))
+                .overlay(shape.stroke(themed ? GameDetailPalette.itemBorder : ShellPalette.cardBorder, lineWidth: themed ? 1 : 1.2))
         } else {
             content
         }
@@ -401,8 +446,9 @@ extension View {
     /// A settings group: the surface colour with a 1 pt hairline, as on the Mac.
     func shellCard(padding: CGFloat = 18) -> some View {
         self.padding(padding)
-            .background(ShellPalette.surface, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ShellPalette.cardBorder, lineWidth: ShellPalette.theme == .cyberpunk ? 1.3 : 1))
+            .background(ShellPalette.surface, in: GameDetailCardShape(theme: ShellPalette.theme))
+            .overlay(GameDetailCardShape(theme: ShellPalette.theme).stroke(ShellPalette.groupFrame, lineWidth: ShellPalette.theme == .nx2apple ? 1 : 1.5))
+            .shadow(color: ShellPalette.theme == .cyberpunk ? ShellPalette.controlTint.opacity(0.3) : .clear, radius: 6)
     }
 }
 
@@ -547,12 +593,10 @@ struct ShellButtonShape: Shape {
             let cut = min(min(rect.width, rect.height) * 0.27, 12)
             var path = Path()
             path.move(to: CGPoint(x: rect.minX + cut, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + cut))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
             path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - cut))
             path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.minX + cut, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY - cut))
+            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
             path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + cut))
             path.closeSubpath()
             return path
@@ -616,30 +660,11 @@ struct ShellButtonChrome: View {
                 }
                 .shadow(color: (destructive ? ShellPalette.attention : accentColor).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
         case .nintendoSwitch:
-            let border = LinearGradient(
-                colors: destructive || accent == .red || accent == .pink
-                    ? [ShellPalette.switchRed, ShellPalette.switchRed]
-                    : [ShellPalette.switchBlue, ShellPalette.switchRed],
-                startPoint: .leading,
-                endPoint: .trailing
-            )
+            let side = destructive || accent == .red || accent == .pink ? ShellPalette.switchRed : ShellPalette.switchBlue
             ZStack {
-                if prominent {
-                    shape.fill(ShellPalette.switchRed)
-                } else {
-                    shape.fill(ShellPalette.surface)
-                }
-                shape.stroke(
-                    border,
-                    lineWidth: prominent ? 1.8 : 1.35
-                )
-                if !prominent {
-                    LinearGradient(colors: [ShellPalette.switchRed, ShellPalette.switchBlue], startPoint: .leading, endPoint: .trailing)
-                        .frame(height: 2)
-                        .padding(.horizontal, 12)
-                        .padding(.top, 4)
-                        .frame(maxHeight: .infinity, alignment: .top)
-                }
+                shape.fill(prominent ? ShellPalette.cream : GameDetailPalette.itemFill)
+                shape.fill(Color.white.opacity(pressed ? 0.10 : 0))
+                shape.stroke(prominent ? ShellPalette.cream : side, lineWidth: 1.5)
             }
         }
     }
@@ -776,7 +801,7 @@ struct ArtView: View {
                 PlaceholderArt(title: game.title, seed: game.id, lettering: lettering && !backdrop)
             }
         }
-        .saturation(ShellPalette.theme == .nx2apple && game.state == .playable ? 1 : 0)
+        .saturation(game.state == .playable ? 1 : 0)
         .clipped()
     }
 }
@@ -873,8 +898,10 @@ struct CoverView: View {
     var body: some View {
         ArtView(game: game)
             .aspectRatio(16 / 9, contentMode: .fit)
-            .clipShape(RoundedRectangle(cornerRadius: radius))
-            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(ShellPalette.primaryText.opacity(0.10)))
+            .clipShape(ShellButtonShape(form: .rounded(radius), theme: ShellPalette.theme))
+            .overlay(ShellButtonShape(form: .rounded(radius), theme: ShellPalette.theme)
+                .stroke(ShellPalette.theme == .cyberpunk ? ShellPalette.controlTint : ShellPalette.primaryText.opacity(0.10),
+                        lineWidth: ShellPalette.theme == .cyberpunk ? 1.5 : 1))
             .overlay(alignment: .topLeading) {
                 GeometryReader { geometry in
                     let size = max(8, min(14, geometry.size.width * 0.034))

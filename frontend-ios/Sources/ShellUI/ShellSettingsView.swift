@@ -124,32 +124,11 @@ struct ShellSettingsView: View {
                     }.id("shs.top")
                 }
 
-                Section {
-                    ZStack(alignment: .topTrailing) {
-                        RainbowPortTitle()
-                            .frame(maxWidth: .infinity)
-                            .accessibilityIdentifier("shellSettings.portTitle")
-                        Button {
-                            store.storeDragonVideoMuted(!store.dragonVideoMuted)
-                            revision += 1
-                        } label: {
-                            Image(systemName: store.dragonVideoMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                                .font(.system(size: 15, weight: .semibold))
-                                .frame(width: 42, height: 42)
-                        }
-                        .buttonStyle(RoundIconButtonStyle(size: 44, active: !store.dragonVideoMuted))
-                        .accessibilityLabel(ShellStrings.text("Mute sound"))
-                        .accessibilityValue(ShellStrings.text(store.dragonVideoMuted ? "On" : "Off"))
-                        .accessibilityHint(ShellStrings.text(ShellSettingsStore.dragonVideoAvailable ? "Mute sound" : "No logo video was provided yet."))
-                        .disabled(!ShellSettingsStore.dragonVideoAvailable)
-                        .accessibilityIdentifier("shellSettings.dragonMute")
-                        .shellTarget("shs.dragonMute") {
-                            store.storeDragonVideoMuted(!store.dragonVideoMuted)
-                            revision += 1
-                        }
-                        .padding(.top, 4)
-                        .padding(.trailing, 4)
-                    }
+                ThemedSection {
+                    RainbowPortTitle()
+                        .frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("shellSettings.portTitle")
+                        .themedBareRow()
 
                     Button {
                         _ = openURL(Self.portHomeURL)
@@ -160,6 +139,7 @@ struct ShellSettingsView: View {
                     .buttonStyle(ShellButtonStyle(fills: true, accent: .pink))
                     .accessibilityIdentifier("shellSettings.portHome")
                     .shellTarget("shs.portHome") { _ = openURL(Self.portHomeURL) }
+                    .themedBareRow()
 
                     Button {
                         _ = openURL(Self.telegramURL)
@@ -170,6 +150,7 @@ struct ShellSettingsView: View {
                     .buttonStyle(ShellButtonStyle(fills: true, accent: .blue))
                     .accessibilityIdentifier("shellSettings.portTelegram")
                     .shellTarget("shs.portTelegram") { _ = openURL(Self.telegramURL) }
+                    .themedBareRow()
 
                     Button {
                         _ = openURL(Self.donationURL)
@@ -180,10 +161,11 @@ struct ShellSettingsView: View {
                     .buttonStyle(ShellButtonStyle(fills: true, accent: .pink))
                     .accessibilityIdentifier("shellSettings.donate")
                     .shellTarget("shs.donate") { _ = openURL(Self.donationURL) }
+                    .themedBareRow()
                 }
 
                 if let onOpenPlayers {
-                    Section {
+                    ThemedSection {
                         Button(action: onOpenPlayers) {
                             LabeledContent {
                                 HStack(spacing: 6) {
@@ -207,7 +189,7 @@ struct ShellSettingsView: View {
                 }
 
                 if let onOpenActivityLog {
-                    Section {
+                    ThemedSection {
                         Button(action: onOpenActivityLog) {
                             LabeledContent {
                                 Image(systemName: "chevron.right")
@@ -226,7 +208,7 @@ struct ShellSettingsView: View {
                 }
 
                 if let mismatch = bundleIDMismatch {
-                    Section {
+                    ThemedSection {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .font(.system(size: 16, weight: .semibold))
@@ -252,7 +234,7 @@ struct ShellSettingsView: View {
                     }
                 }
 
-                Section {
+                ThemedSection {
                     Button(action: actions.onPickShellData) {
                         LabeledContent {
                             Text(store.dataFolderName ?? ShellStrings.text("Choose folder…"))
@@ -275,7 +257,7 @@ struct ShellSettingsView: View {
                     Text(ShellStrings.text("Games look for their data here. Keep one romfs.img per game in any folder inside. Each game is found by the image itself, so the folder names do not matter. Each game can also have a folder of its own."))
                 }
 
-                Section {
+                ThemedSection {
                     Button(action: actions.onPickShellCloud) {
                         LabeledContent {
                             Text(store.cloudSavesFolderName ?? ShellStrings.text("Choose folder…"))
@@ -311,7 +293,7 @@ struct ShellSettingsView: View {
                     sideloadCertificateSection
                 }
 
-                Section {
+                ThemedSection {
                     Picker(selection: Binding(get: { store.launcherTheme }, set: { theme in
                         store.storeLauncherTheme(theme)
                         ShellPalette.configureNativeAppearance()
@@ -346,7 +328,7 @@ struct ShellSettingsView: View {
                     Text(ShellStrings.text("Allow other apps to keep playing audio alongside games."))
                 }
 
-                Section {
+                ThemedSection {
                     Toggle(isOn: Binding(get: { store.performanceHUD == true }, set: { store.storePerformanceHUD($0); revision += 1 })) {
                         Label(ShellStrings.text("Performance overlay"), systemImage: "speedometer")
                                 .labelStyle(SettingsRowLabelStyle())
@@ -441,7 +423,7 @@ struct ShellSettingsView: View {
                     Text(ShellStrings.text("Used by games that have no choice of their own."))
                 }
 
-                Section {
+                ThemedSection {
                     Toggle(isOn: Binding(get: { store.astc4x4Fallback }, set: { store.storeASTC4x4Fallback($0); revision += 1 })) {
                         Label(ShellStrings.text("ASTC 4×4 for older devices"), systemImage: "memorychip")
                             .labelStyle(SettingsRowLabelStyle())
@@ -458,7 +440,7 @@ struct ShellSettingsView: View {
                     Text(ShellStrings.text("On GPUs without native BC support, this uses ASTC 4×4 for supported BC textures. Turning it off decompresses all BC textures and can use much more memory. It has no effect on GPUs with native BC support. Applies when a game starts."))
                 }
 
-                Section {
+                ThemedSection {
                     Picker(selection: Binding(get: { store.tvDisplay }, set: { store.storeTVDisplay($0); revision += 1 })) {
                         Text(ShellStrings.text("Phone only")).tag("off")
                         Text(ShellStrings.text("TV · 720p (light)")).tag("720p")
@@ -473,14 +455,11 @@ struct ShellSettingsView: View {
                 } footer: {
                     Text(ShellStrings.text("When a TV or monitor is connected, the game can use its screen while the phone keeps the touch controls. 720p stays in handheld mode; 1080p uses docked mode."))
                 }
-
-
             }
             .formStyle(.grouped)
             .labelStyle(SettingsRowLabelStyle())
             .scrollContentBackground(.hidden)
-            .background(ShellPalette.background)
-            .listRowBackground(ShellPalette.surface)
+            .background(GameDetailPalette.background)
             .listRowSeparatorTint(ShellPalette.hairline)
             .onChange(of: focus.id) { _, id in
                 guard let id, id.hasPrefix("shs.") else { return }
@@ -556,7 +535,7 @@ struct ShellSettingsView: View {
     private var certificatePasswordSheet: some View {
         NavigationStack {
             Form {
-                Section {
+                ThemedSection {
                     HStack(spacing: 8) {
                         Group {
                             if certPasswordVisible {
@@ -664,7 +643,7 @@ struct ShellSettingsView: View {
 
     @ViewBuilder
     private var sideloadCertificateSection: some View {
-        Section {
+        ThemedSection {
             if let cert = sideloadCertificate {
                 LabeledContent {
                     Text(cert.commonName.isEmpty ? cert.fingerprintHex.prefix(16).uppercased() : cert.commonName)

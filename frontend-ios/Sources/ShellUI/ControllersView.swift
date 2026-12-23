@@ -40,7 +40,7 @@ public struct ControllersView: View {
         ScrollViewReader { proxy in
             Form {
                 if !nativeBars {
-                    Section {
+                    ThemedSection {
                         LabeledContent(ShellStrings.text("Controllers")) {
                             Button(action: onBack) { Image(systemName: "xmark") }
                                 .accessibilityLabel(ShellStrings.text("Close controllers"))
@@ -49,7 +49,7 @@ public struct ControllersView: View {
                         }
                     }
                 }
-                Section {
+                ThemedSection {
                     if controllers.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
                             Label(ShellStrings.text("No controllers connected"), systemImage: "gamecontroller")
@@ -67,7 +67,7 @@ public struct ControllersView: View {
                 }
                 .id("ctl.top")
 
-                Section {
+                ThemedSection {
                     Toggle(isOn: Binding(get: { padMerge }, set: { onPadMergeChange($0) })) {
                         Label(ShellStrings.text("All controllers are player 1"), systemImage: "arrow.triangle.merge")
                             .labelStyle(SettingsRowLabelStyle())
@@ -79,7 +79,7 @@ public struct ControllersView: View {
                     Text(ShellStrings.text("Lets every connected controller and touch controls drive player 1 together."))
                 }
 
-                Section {
+                ThemedSection {
                     Button { openMapping?(Self.mappingID) } label: {
                         actionLabel(ShellStrings.text("Button mapping"),
                                     note: ShellStrings.text("What each button sends in games."),
@@ -107,7 +107,7 @@ public struct ControllersView: View {
                     Text(ShellStrings.text("Buttons"))
                 }
 
-                Section {
+                ThemedSection {
                     Picker(selection: Binding(get: { store.stickDeadzoneLeft }, set: { store.storeStickDeadzoneLeft($0); revision += 1 })) {
                         ForEach(ShellSettingsStore.stickDeadzoneOptions, id: \.self) { option in
                             Text(deadzoneLabel(option)).tag(option)
@@ -159,7 +159,7 @@ public struct ControllersView: View {
                     arrangeTargetID: "ctl.touchLayout"
                 )
 
-                Section {
+                ThemedSection {
                     VStack(alignment: .leading, spacing: 14) {
                         hint(Image(systemName: "dpad"), ShellStrings.text("Move between controls"))
                         hint(ButtonGlyph(role: .activate), ShellStrings.text("Select"))
@@ -168,21 +168,19 @@ public struct ControllersView: View {
                         hint(ButtonGlyph(role: .controllers), ShellStrings.text("Controllers"))
                         hint(ButtonGlyph(role: .shellSettings), ShellStrings.text("Settings"))
                     }
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    .originalClearRow()
                 } header: {
                     Text(ShellStrings.text("On a controller"))
                 }
 
-                Section {
+                ThemedSection {
                     VStack(alignment: .leading, spacing: 14) {
                         hint(Image(systemName: "plusminus"),
                              ShellStrings.text("Hold - and + (View + Menu) together for 2 seconds to quit to the launcher"))
                         hint(Image(systemName: "house"),
                              ShellStrings.text("Hold Home for 2 seconds to quit (requires Home button override)"))
                     }
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    .originalClearRow()
                     if canOpenHomeButtonSettings {
                         Button(action: onOpenHomeButtonSettings) {
                             actionLabel(ShellStrings.text("Open Game Controller Settings"),
