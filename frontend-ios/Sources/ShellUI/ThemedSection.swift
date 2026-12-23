@@ -119,13 +119,14 @@ private struct ThemedGroupShape: Shape {
     let closed: Bool
 
     func path(in rect: CGRect) -> Path {
-        let inset: CGFloat = 4
+        // Form masks each row with rounded system corners. Keep the Cyberpunk miter tips clear of that mask.
+        let inset: CGFloat = theme == .cyberpunk ? 7 : 4
         let left = rect.minX + inset, right = rect.maxX - inset
         let top = rect.minY + (first ? inset : 0), bottom = rect.maxY - (last ? inset : 0)
 
         if theme == .cyberpunk {
             // Match the setting items: only the top-left and bottom-right corners are cut.
-            let cut: CGFloat = 14
+            let cut: CGFloat = 11
             var path = Path()
             if first {
                 path.move(to: CGPoint(x: left, y: bottom))

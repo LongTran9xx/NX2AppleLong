@@ -71,6 +71,7 @@ public struct LibraryView: View {
     @State var controllersOpen: Bool
     @State var playersOpen: Bool = false
     @State var playerPickerOpen = false
+    @State var openPlayersAfterPickerDismissal = false
     /// The game whose How to fix or How to update explanation is open.
     @State var helpGameID: String?
     /// The game whose save-backup restore confirmation is open, and its backup timestamp label.
@@ -710,12 +711,20 @@ public struct LibraryView: View {
                                 if !fromSystemEcho { actions.onSelectPlayer(slot) }
                             },
                             manage: {
+                                guard !fromSystemEcho else { return }
+                                openPlayersAfterPickerDismissal = true
                                 playerPickerOpen = false
-                                if !fromSystemEcho { openPlayers() }
                             }
                         )
                         .presentationBackground(ShellPalette.background)
                         .presentationCompactAdaptation(.popover)
+                    }
+                    .onChange(of: playerPickerOpen) { wasPresented, isPresented in
+                        guard wasPresented, !isPresented, openPlayersAfterPickerDismissal else { return }
+                        openPlayersAfterPickerDismissal = false
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            openPlayers()
+                        }
                     }
                     .accessibilityLabel(ShellStrings.text("Players") + ", " + activePlayerDisplayName)
                     .accessibilityIdentifier("players.picker")
