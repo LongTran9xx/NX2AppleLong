@@ -116,7 +116,7 @@ struct ShellFocusTarget: ViewModifier {
         content
             .overlay {
                 if Self.drawsRing(showsRing: showsRing, visible: focus.visible, focused: focus.id, id: id) {
-                    RoundedRectangle(cornerRadius: radius + 5).strokeBorder(ShellPalette.cream, lineWidth: 3)
+                    RoundedRectangle(cornerRadius: radius + 5).strokeBorder(ShellPalette.controlTint, lineWidth: 3)
                         .padding(-5).allowsHitTesting(false).accessibilityHidden(true)
                         // On and off at once: a ring fading in or out stays where it was while a panel slides, apart
                         // from its control. An animated scroll to the focused row (withAnimation around scrollTo) must not

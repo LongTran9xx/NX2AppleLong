@@ -136,6 +136,14 @@ struct PortraitLibrary: View, Equatable {
                         }.padding(.top, 6).padding(.trailing, 16)
                     }
                 }
+                .overlay(alignment: .topLeading) {
+                    if !nativeBars && !expanded {
+                        RainbowPortTitle(compact: true)
+                            .padding(.top, 7)
+                            .padding(.leading, 16)
+                            .accessibilityIdentifier("library.portTitle")
+                    }
+                }
                 .onChange(of: focus.id) { _, id in
                     guard let target = Self.focusScrollTarget(for: id, visible: focus.visible) else { return }
                     switch target {
@@ -295,7 +303,7 @@ struct PortraitLibrary: View, Equatable {
 
     private var gridHeading: some View {
         HStack {
-            RainbowPortTitle(compact: true)
+            RainbowPortTitle()
             Spacer()
             Text("\(games.count)").font(.caption).monospacedDigit().foregroundStyle(.secondary)
 
@@ -306,8 +314,8 @@ struct PortraitLibrary: View, Equatable {
         .matchedGeometryEffect(id: "library.heading", in: poseNamespace, properties: .position)
         .background {
             if !tabletop {
-                LinearGradient(stops: [.init(color: .black, location: 0),
-                                       .init(color: .black, location: 0.55),
+                LinearGradient(stops: [.init(color: ShellPalette.background, location: 0),
+                                       .init(color: ShellPalette.background, location: 0.55),
                                        .init(color: .clear, location: 1)],
                                startPoint: .top, endPoint: .bottom)
                     .padding(.bottom, -12)
@@ -366,12 +374,12 @@ struct PortraitLibrary: View, Equatable {
                 CoverView(game: detail.game, showsState: true)
                     .overlay {
                         RoundedRectangle(cornerRadius: 10)
-                            .strokeBorder(ShellPalette.cream, lineWidth: 4)
+                            .strokeBorder(ShellPalette.controlTint, lineWidth: 4)
                             .opacity(chosen || focused ? 1 : 0)
                     }
                     .shellTarget("lib.tile.\(detail.id)", showsRing: false) { primary(detail) }
                 Text(detail.game.title).shellType(ShellType.cardTitle).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
-                    .foregroundStyle(.white.opacity(chosen ? 1 : 0.86))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(chosen ? 1 : 0.86))
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
             }.contentShape(Rectangle())
         }
@@ -438,7 +446,7 @@ struct PortraitLibrary: View, Equatable {
                                 Image(systemName: "play.fill").frame(minWidth: 24, minHeight: 24)
                             }
                             .buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.large)
-                            .tint(.white).foregroundStyle(.white)
+                            .tint(ShellPalette.primaryText).foregroundStyle(ShellPalette.primaryText)
                             .disabled(detail.game.state != .playable)
                             .accessibilityLabel(ShellStrings.text("Play") + ", " + detail.game.title)
                             .accessibilityIdentifier("recent.play.\(detail.id)")
@@ -546,13 +554,13 @@ struct HeroText: View {
     @ViewBuilder private var content: some View {
         metadataSubtitle
             .shellText(13, .medium, relativeTo: .footnote)
-            .foregroundStyle(.white.opacity(0.9))
+            .foregroundStyle(ShellPalette.primaryText.opacity(0.9))
             .fixedSize(horizontal: false, vertical: true)
         Text(title).shellType(ShellType.heroTitle(titleSize))
             .lineLimit(2).truncationMode(.tail)
             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("hero.title")
         if !explanation.isEmpty {
-            Text(explanation).shellType(ShellType.body).foregroundStyle(.white.opacity(0.78)).lineLimit(hintLines).padding(.top, 2)
+            Text(explanation).shellType(ShellType.body).foregroundStyle(ShellPalette.primaryText.opacity(0.78)).lineLimit(hintLines).padding(.top, 2)
         }
     }
     @ViewBuilder private var metadataSubtitle: some View {
@@ -598,11 +606,11 @@ private struct PortraitHeroBackdrop: View {
         }
             .animation(.easeInOut(duration: reduceMotion ? 0.12 : 0.35), value: game.id)
             .overlay {
-                LinearGradient(stops: [.init(color: .black.opacity(0.3), location: 0),
-                                       .init(color: .black.opacity(0.15), location: 0.3),
-                                       .init(color: .black.opacity(0.8), location: 0.58),
-                                       .init(color: .black, location: 0.95),
-                                       .init(color: .black, location: 1)],
+                LinearGradient(stops: [.init(color: ShellPalette.artScrim.opacity(0.3), location: 0),
+                                       .init(color: ShellPalette.artScrim.opacity(0.15), location: 0.3),
+                                       .init(color: ShellPalette.artScrim.opacity(0.8), location: 0.58),
+                                       .init(color: ShellPalette.artScrim, location: 0.95),
+                                       .init(color: ShellPalette.artScrim, location: 1)],
                                startPoint: .top, endPoint: .bottom)
             }
             .clipped()

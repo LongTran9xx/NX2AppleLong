@@ -44,7 +44,7 @@ struct PaneBanner: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(.white.opacity(0.10), lineWidth: 1)
+                        .strokeBorder(ShellPalette.primaryText.opacity(0.10), lineWidth: 1)
                 )
                 .accessibilityHidden(true)
 
@@ -70,7 +70,7 @@ struct PaneBanner: View {
             if game.isSwitch2 {
                 ConsoleBadge().accessibilityIdentifier("detail.switch2")
                 Text(ShellStrings.text("A Switch 2 game. It needs a lot of memory and may not start on every device."))
-                    .shellText(12.5).foregroundStyle(.white.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                    .shellText(12.5).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -93,7 +93,7 @@ struct CoverThumbnail: View {
         }
         .saturation(game.state == .playable ? 1 : 0)
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-        .overlay(RoundedRectangle(cornerRadius: cornerRadius).strokeBorder(.white.opacity(0.14)))
+        .overlay(RoundedRectangle(cornerRadius: cornerRadius).strokeBorder(ShellPalette.primaryText.opacity(0.14)))
         .shadow(color: showsShadow ? .black.opacity(0.4) : .clear, radius: 16, y: 6)
         .accessibilityHidden(true)
     }

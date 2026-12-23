@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 #endif
 
-/// Native segmented choice control with explicit cream selection tint and fixed foreground contrast so SwiftUI state
+/// Native segmented choice control with an explicit theme tint and fixed foreground contrast so SwiftUI state
 /// updates never recreate segments, drop in-flight Liquid Glass animations, or invert title text colors.
 struct NativeCreamSegmentedControl: View {
     let options: [SettingOption]
@@ -50,7 +50,7 @@ struct NativeCreamSegmentedControl: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .tint(ShellPalette.cream)
+        .tint(ShellPalette.controlTint)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityIdentifier(accessibilityIdentifier)
         #endif
@@ -86,14 +86,14 @@ enum NativeCreamSegmentedAppearance {
     }
 
     static func configureColors(_ control: UISegmentedControl) {
-        control.overrideUserInterfaceStyle = .dark
-        control.selectedSegmentTintColor = UIColor(ShellPalette.cream)
-        control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .normal)
-        control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .highlighted)
-        control.setTitleTextAttributes([.foregroundColor: UIColor.black], for: .selected)
-        control.setTitleTextAttributes([.foregroundColor: UIColor.black], for: [.selected, .highlighted])
-        control.setTitleTextAttributes([.foregroundColor: UIColor.white.withAlphaComponent(0.45)], for: .disabled)
-        control.setTitleTextAttributes([.foregroundColor: UIColor.black.withAlphaComponent(0.65)], for: [.selected, .disabled])
+        control.overrideUserInterfaceStyle = ShellPalette.colorScheme == .light ? .light : .dark
+        control.selectedSegmentTintColor = UIColor(ShellPalette.controlTint)
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.secondaryText)], for: .normal)
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.primaryText)], for: .highlighted)
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText)], for: .selected)
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText)], for: [.selected, .highlighted])
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.tertiaryText)], for: .disabled)
+        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText.opacity(0.65))], for: [.selected, .disabled])
     }
 
     /// Applies option titles only when they change, and updates `selectedSegmentIndex` only when it differs from

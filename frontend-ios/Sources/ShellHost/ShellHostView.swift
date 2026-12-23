@@ -157,7 +157,7 @@ struct LogView: View {
             #endif
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(hostText("Done")) { dismiss() }.accessibilityIdentifier("log.close") } }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .accessibilityIdentifier("log.sheet")
     }
 }

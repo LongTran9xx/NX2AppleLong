@@ -95,7 +95,7 @@ public struct AddToHomeScreenView: View {
                         .accessibilityIdentifier("homeScreen.title")
                     Text(game.title)
                         .shellText(14, .medium)
-                        .foregroundStyle(.white.opacity(0.65))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.65))
                         .lineLimit(2)
                 }
             }
@@ -107,29 +107,29 @@ public struct AddToHomeScreenView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.08)))
+            .background(ShellPalette.primaryText.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ShellPalette.primaryText.opacity(0.08)))
 
             if supportsFloatingGuide {
                 VStack(alignment: .leading, spacing: 6) {
                     Toggle(isOn: $floatingGuideEnabled) {
                         Text(ShellStrings.text("Floating Step Guide (PiP)"))
                             .shellText(14.5, .semibold)
-                            .foregroundStyle(.white.opacity(0.92))
+                            .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
                     }
                     .toggleStyle(NativeCreamToggleStyle())
                     .accessibilityIdentifier("homeScreen.pipToggle")
 
                     Text(ShellStrings.text("Keep the steps floating over Shortcuts. Use back or forward in the floating window to switch steps."))
                         .shellText(12.5)
-                        .foregroundStyle(.white.opacity(0.60))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.60))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.08)))
+                .background(ShellPalette.primaryText.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ShellPalette.primaryText.opacity(0.08)))
             }
 
             if saveFailed {
@@ -173,7 +173,7 @@ public struct AddToHomeScreenView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .foregroundStyle(.white)
+        .foregroundStyle(ShellPalette.primaryText)
         .onAppear {
             if supportsFloatingGuide && floatingGuideEnabled {
                 prepareFloatingGuide?()
@@ -200,13 +200,13 @@ public struct AddToHomeScreenView: View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(number)")
                 .shellText(12, .bold)
-                .foregroundStyle(.black.opacity(0.88))
+                .foregroundStyle(ShellPalette.buttonText.opacity(0.88))
                 .monospacedDigit()
                 .frame(width: 20, height: 20)
                 .background(ShellPalette.cream, in: Circle())
             Text(text)
                 .shellText(14)
-                .foregroundStyle(.white.opacity(0.88))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
@@ -271,7 +271,7 @@ private struct HomeScreenIconPreview: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.white.opacity(0.16), lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(ShellPalette.primaryText.opacity(0.16), lineWidth: 1))
     }
 }
 
@@ -286,7 +286,7 @@ private struct SecondaryPillStyle: ButtonStyle {
             .padding(.horizontal, 18)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 46)
-            .foregroundStyle(.white.opacity(0.92))
+            .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
             .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed) }
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))

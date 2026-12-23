@@ -44,10 +44,10 @@ struct GameLaunchActions: View {
                     .contentTransition(.opacity)
                     .padding(.horizontal, expands ? 0 : 14)
                     .frame(maxWidth: expands ? .infinity : nil, minHeight: 26)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(ShellPalette.buttonText)
             }
             .buttonStyle(.glassProminent)
-            .tint(ShellPalette.cream)
+            .tint(ShellPalette.controlTint)
             .controlSize(.large)
             .disabled(joining)
             .glassEffectID("primary", in: namespace)

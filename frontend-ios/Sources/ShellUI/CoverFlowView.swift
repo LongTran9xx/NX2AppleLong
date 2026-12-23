@@ -197,7 +197,7 @@ struct CoverFlowView: View, Equatable {
         HStack(alignment: .center, spacing: 10) {
             RainbowPortTitle(compact: true)
             Text(ShellStrings.text("\(position) of \(games.count)")).shellText(12, .medium, relativeTo: .caption)
-                .monospacedDigit().foregroundStyle(.white.opacity(0.62)).padding(.leading, 4)
+                .monospacedDigit().foregroundStyle(ShellPalette.primaryText.opacity(0.62)).padding(.leading, 4)
             Spacer(minLength: 12)
             if short {
                 // On a phone on its side the hints share the top bar, so the cards keep the height.
@@ -410,7 +410,7 @@ struct CoverFlowView: View, Equatable {
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("hero.title")
                     if game.state != .playable, !game.state.explanation.isEmpty {
                         Text(game.state.explanation).shellType(ShellType.body)
-                            .foregroundStyle(.white.opacity(0.78)).lineLimit(2)
+                            .foregroundStyle(ShellPalette.primaryText.opacity(0.78)).lineLimit(2)
                             .multilineTextAlignment(divided ? .leading : .center)
                     }
                 }
@@ -461,14 +461,14 @@ struct CoverFlowBackdrop: View {
             ArtView(game: game, backdrop: true)
                 .scaleEffect(1.3)
                 .blur(radius: 60, opaque: true)
-                .saturation(1.25)
+                .saturation(ShellPalette.theme == .nx2apple ? 1.25 : 0)
                 .opacity(0.75)
                 .id(game.id)
                 .transition(.opacity)
             // Darker toward the edges and the bottom, so the type and the covers keep their contrast.
             RadialGradient(colors: [.clear, ShellPalette.background.opacity(0.75)], center: .init(x: 0.5, y: 0.4),
                            startRadius: 80, endRadius: 900)
-            LinearGradient(colors: [.black.opacity(0.25), .clear, ShellPalette.background.opacity(0.85)],
+            LinearGradient(colors: [ShellPalette.artScrim.opacity(0.25), .clear, ShellPalette.background.opacity(0.85)],
                            startPoint: .top, endPoint: .bottom)
         }
         .animation(reduceMotion ? .linear(duration: 0.12) : .easeInOut(duration: 0.22).delay(0.04), value: game.id)

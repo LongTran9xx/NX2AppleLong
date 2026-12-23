@@ -247,7 +247,7 @@ struct DemoScreen: View {
 #Preview("Library") { DemoScreen() }
 #Preview("Cover Flow", traits: .landscapeLeft) { DemoScreen() }
 #Preview("Game settings") {
-    ScrollView { GameDetailView(detail: SampleData.games[0]).padding(24) }.background(ShellPalette.background).preferredColorScheme(.dark)
+    ScrollView { GameDetailView(detail: SampleData.games[0]).padding(24) }.background(ShellPalette.background).preferredColorScheme(ShellPalette.colorScheme)
 }
 #Preview("Ready to play") { GameStateView(game: SampleData.games[0].game).padding().background(ShellPalette.background) }
 #Preview("Needs game data") { GameStateView(game: SampleData.games[2].game).padding().background(ShellPalette.background) }

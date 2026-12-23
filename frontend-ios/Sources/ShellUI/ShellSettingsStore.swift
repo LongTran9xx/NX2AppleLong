@@ -10,6 +10,8 @@ public enum ShellTheme: String, CaseIterable, Hashable, Sendable {
 /// the default performance HUD and the touch controls. A game's own settings and bookmarks win over these, and
 /// these win over the built-in defaults (ShellSettingsStore priority: game > shell > built-in).
 public final class ShellSettingsStore: @unchecked Sendable {
+    /// The supplied package contains a still WebP, not a logo video or audio track.
+    public static let dragonVideoAvailable = false
     public static let padMapKey = "padMap"
     public static let keyMapKey = "keyMap"
     public static let padMergeKey = "padMerge"
@@ -49,6 +51,7 @@ public final class ShellSettingsStore: @unchecked Sendable {
     public static let touchLayoutKey = "touchLayout"             // the player's arrangement: DM_TOUCH_LAYOUT for every game
     public static let landscapeLibraryModeKey = "landscapeLibraryMode"
     public static let launcherThemeKey = "launcherTheme"
+    public static let dragonVideoMutedKey = "dragonVideoMuted"
     public static let tvDisplayKey = "tvDisplay"                       // off, 720p or 1080p external-display mode
     public static let tvDisplays = ["off", "720p", "1080p"]
     public static let tvDisplayDidChange = Notification.Name("DMShellTVDisplayDidChange")
@@ -151,12 +154,19 @@ public final class ShellSettingsStore: @unchecked Sendable {
         return theme
     }
 
+    /// The logo is a silent still until the owner supplies the animation video; this choice is ready for that video.
+    public var dragonVideoMuted: Bool { defaults.object(forKey: Self.dragonVideoMutedKey) as? Bool ?? true }
+
     public func storeLauncherTheme(_ theme: ShellTheme) {
         if theme == .nx2apple {
             defaults.removeObject(forKey: Self.launcherThemeKey)
         } else {
             defaults.set(theme.rawValue, forKey: Self.launcherThemeKey)
         }
+    }
+
+    public func storeDragonVideoMuted(_ muted: Bool) {
+        defaults.set(muted, forKey: Self.dragonVideoMutedKey)
     }
 
 

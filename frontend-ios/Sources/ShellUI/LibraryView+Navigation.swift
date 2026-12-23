@@ -263,8 +263,8 @@ extension LibraryView {
             .environment(\.shellFocusRefresh, focusRefresh)
             .environment(\.shellIgnoresPress, { [gate] in gate.isSystemEcho })
             .onPreferenceChange(FocusTargets.self) { targets.values = visibleTargets($0) }
-            .tint(ShellPalette.cream)
-            .preferredColorScheme(.dark)
+            .tint(ShellPalette.controlTint)
+            .preferredColorScheme(ShellPalette.colorScheme)
             .interactiveDismissDisabled()
             .modifier(ShellKeyboardNavigation(active: true) { handle($0, from: .keyboard) })
     }

@@ -12,11 +12,9 @@ let package = Package(
         .library(name: "ShellHost", targets: ["ShellHost"]),
         .executable(name: "ShellDemo", targets: ["ShellDemo"])
     ],
-    dependencies: [
-        .package(url: "https://github.com/warrenm/GLTFKit2.git", exact: "0.5.15")
-    ],
+    dependencies: [],
     targets: [
-        .target(name: "ShellUI", dependencies: [.product(name: "GLTFKit2", package: "gltfkit2")], resources: [.process("Resources")]),
+        .target(name: "ShellUI", resources: [.process("Resources")]),
         .target(name: "ShellControllers", dependencies: ["ShellUI"]),
         .target(name: "ShellHost", dependencies: ["ShellUI", "ShellControllers"], resources: [.process("Resources")]),
         .executableTarget(name: "ShellDemo", dependencies: ["ShellUI", "ShellControllers", "ShellHost"], resources: [.process("Resources")]),

@@ -97,8 +97,8 @@ struct ShellPlayersView: View {
                 }
             }
         }
-        .tint(ShellPalette.cream)
-        .preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .onChange(of: showingAdd || renamingProfile != nil || removingProfile != nil) { _, presented in
             onModalPresentedChange?(presented)
         }
@@ -165,7 +165,7 @@ struct ShellPlayersView: View {
                 HStack(spacing: 12) {
                     Image(systemName: isActive ? "checkmark.circle.fill" : "person.crop.circle")
                         .font(.title3)
-                        .foregroundStyle(isActive ? ShellPalette.cream : .secondary)
+                        .foregroundStyle(isActive ? ShellPalette.controlTint : ShellPalette.secondaryText)
                         .frame(width: 28)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -174,7 +174,7 @@ struct ShellPlayersView: View {
                             .lineLimit(1)
                         Text(isActive ? ShellStrings.text("Playing now") : ShellStrings.text("Player \(profile.slot)"))
                             .font(.footnote)
-                            .foregroundStyle(isActive ? ShellPalette.cream : .secondary)
+                            .foregroundStyle(isActive ? ShellPalette.controlTint : ShellPalette.secondaryText)
                     }
                     Spacer(minLength: 8)
                 }
@@ -193,7 +193,7 @@ struct ShellPlayersView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .frame(width: 34, height: 34)
-                    .background(.white.opacity(0.07), in: Circle())
+                    .background(ShellPalette.primaryText.opacity(0.07), in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(ShellStrings.text("Rename player"))
@@ -212,7 +212,7 @@ struct ShellPlayersView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.red)
                         .frame(width: 34, height: 34)
-                        .background(.white.opacity(0.07), in: Circle())
+                        .background(ShellPalette.primaryText.opacity(0.07), in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(ShellStrings.text("Remove player"))

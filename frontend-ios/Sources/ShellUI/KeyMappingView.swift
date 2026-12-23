@@ -186,14 +186,14 @@ struct KeyMappingCard: View {
                     .foregroundStyle(.primary)
                 Spacer(minLength: 8)
                 if changed {
-                    Circle().fill(ShellPalette.cream).frame(width: 7, height: 7).accessibilityHidden(true)
+                    Circle().fill(ShellPalette.controlTint).frame(width: 7, height: 7).accessibilityHidden(true)
                 }
                 Text(KeyMap.keyLabel(current))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(changed ? .black : .secondary)
+                    .foregroundStyle(changed ? ShellPalette.buttonText : ShellPalette.secondaryText)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(changed ? ShellPalette.cream : Color.white.opacity(0.08), in: Capsule())
+                    .background(changed ? ShellPalette.controlTint : ShellPalette.softFill, in: Capsule())
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
@@ -259,13 +259,13 @@ struct KeyMappingCard: View {
                                                 .minimumScaleFactor(0.75)
                                                 .frame(maxWidth: .infinity, minHeight: 46)
                                                 .padding(.horizontal, 6)
-                                                .foregroundStyle(chosen ? .black : .white.opacity(0.9))
-                                                .background(chosen ? ShellPalette.cream : .white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
-                                                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(chosen ? 0 : 0.09)))
+                                                .foregroundStyle(chosen ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.9))
+                                                .background(chosen ? ShellPalette.controlTint : ShellPalette.softFill, in: RoundedRectangle(cornerRadius: 12))
+                                                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ShellPalette.primaryText.opacity(chosen ? 0 : 0.09)))
                                                 .overlay(alignment: .topTrailing) {
                                                     if isDefault {
                                                         Circle()
-                                                            .fill(chosen ? .black.opacity(0.5) : .white.opacity(0.35))
+                                                            .fill(chosen ? ShellPalette.buttonText.opacity(0.5) : ShellPalette.primaryText.opacity(0.35))
                                                             .frame(width: 5, height: 5)
                                                             .padding(6)
                                                     }
@@ -309,8 +309,8 @@ struct KeyMappingCard: View {
             .onPreferenceChange(FocusTargets.self) { onChoiceTargets?($0) }
         }
         .modifier(ShellKeyboardNavigation(active: true) { onChoiceInput?($0) })
-        .tint(ShellPalette.cream)
-        .preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .presentationSizing(.form)
         .presentationDragIndicator(.visible)
     }
@@ -323,16 +323,16 @@ struct KeyMappingCard: View {
                 Spacer(minLength: 8)
                 Text(badge)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(chosen ? .black.opacity(0.75) : .secondary)
+                    .foregroundStyle(chosen ? ShellPalette.buttonText.opacity(0.75) : ShellPalette.secondaryText)
                 if chosen {
                     Image(systemName: "checkmark").font(.footnote.weight(.bold)).accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, 16)
             .frame(minHeight: 50)
-            .foregroundStyle(chosen ? .black : .white.opacity(0.9))
-            .background(chosen ? ShellPalette.cream : .white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(chosen ? 0 : 0.09)))
+            .foregroundStyle(chosen ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.9))
+            .background(chosen ? ShellPalette.controlTint : ShellPalette.softFill, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ShellPalette.primaryText.opacity(chosen ? 0 : 0.09)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)

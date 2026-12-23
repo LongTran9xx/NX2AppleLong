@@ -17,7 +17,7 @@ public struct GameStateView: View {
             if showsExplanation {
                 StatusLabel(state: game.state, prominent: true)
                 if !game.state.explanation.isEmpty {
-                    Text(game.state.explanation).shellText(14.5).foregroundStyle(.white.opacity(0.72))
+                    Text(game.state.explanation).shellText(14.5).foregroundStyle(ShellPalette.primaryText.opacity(0.72))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -61,13 +61,13 @@ public struct StateHelpView: View {
             StatusLabel(state: game.state, prominent: true)
             Text(game.state.actionTitle).shellType(ShellType.pageTitle)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("help.title")
-            Text(message).shellText(15).foregroundStyle(.white.opacity(0.78)).fixedSize(horizontal: false, vertical: true)
+            Text(message).shellText(15).foregroundStyle(ShellPalette.primaryText.opacity(0.78)).fixedSize(horizontal: false, vertical: true)
             if case .broken(_, _, let technical) = game.state, !technical.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(ShellStrings.text("Details")).shellText(11.5, .semibold).foregroundStyle(.white.opacity(0.62))
-                    Text(verbatim: ShellStrings.text("Title ID \(game.id)")).font(.system(size: 12, design: .monospaced)).foregroundStyle(.white.opacity(0.62))
+                    Text(ShellStrings.text("Details")).shellText(11.5, .semibold).foregroundStyle(ShellPalette.primaryText.opacity(0.62))
+                    Text(verbatim: ShellStrings.text("Title ID \(game.id)")).font(.system(size: 12, design: .monospaced)).foregroundStyle(ShellPalette.primaryText.opacity(0.62))
                         .textSelection(.enabled).accessibilityIdentifier("help.titleid")
-                    Text(verbatim: technical).font(.system(size: 12, design: .monospaced)).foregroundStyle(.white.opacity(0.62))
+                    Text(verbatim: technical).font(.system(size: 12, design: .monospaced)).foregroundStyle(ShellPalette.primaryText.opacity(0.62))
                         .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("help.details")
                 }
@@ -98,7 +98,7 @@ public struct StateHelpView: View {
         }
         .padding(28)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .foregroundStyle(.white)
+        .foregroundStyle(ShellPalette.primaryText)
     }
     private var message: String {
         switch game.state {
@@ -137,17 +137,17 @@ public struct EmptyLibraryView: View {
                     HStack(spacing: compactVertical ? 10 : 14) {
                         ForEach(0..<3, id: \.self) { index in
                             RoundedRectangle(cornerRadius: compactVertical ? 9 : 12)
-                                .strokeBorder(.white.opacity(0.16 - Double(index) * 0.045), style: StrokeStyle(lineWidth: 1.2, dash: [5, 5]))
+                                .strokeBorder(ShellPalette.primaryText.opacity(0.16 - Double(index) * 0.045), style: StrokeStyle(lineWidth: 1.2, dash: [5, 5]))
                                 .frame(width: tileSize, height: tileSize)
                         }
                     }.padding(.bottom, compactVertical ? 4 : 14).accessibilityHidden(true)
-                    RainbowPortTitle(compact: true)
+                    RainbowPortTitle()
                     Text(ShellStrings.text("A little room for adventure")).shellType(ShellType.heroTitle(compactVertical ? 24 : 30))
                         .fixedSize(horizontal: false, vertical: true)
                     Text(ShellStrings.text("Your games will appear here when they are included in this app."))
-                        .shellText(compactVertical ? 14 : 15).foregroundStyle(.white.opacity(0.72)).fixedSize(horizontal: false, vertical: true)
+                        .shellText(compactVertical ? 14 : 15).foregroundStyle(ShellPalette.primaryText.opacity(0.72)).fixedSize(horizontal: false, vertical: true)
                     Text(ShellStrings.text("Transfer games from NX2Apple on your Mac or PC, or choose a game data folder in Settings."))
-                        .shellText(compactVertical ? 13 : 14).foregroundStyle(.white.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                        .shellText(compactVertical ? 13 : 14).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("empty.guide")
                     if let onOpenSettings {
                         Button(action: onOpenSettings) {

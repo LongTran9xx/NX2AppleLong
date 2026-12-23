@@ -99,17 +99,57 @@ struct ShellSettingsView: View {
             Form {
                 if !nativeBars {
                     Section {
-                        LabeledContent(ShellStrings.text("Settings")) {
-                            Button(ShellStrings.text("Close"), action: onClose)
-                                .accessibilityIdentifier("shellSettings.close")
-                                .shellTarget("shs.close", action: onClose)
+                        HStack(spacing: 0) {
+                            Button(action: onClose) {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .frame(width: 46, height: 46)
+                            }
+                            .buttonStyle(RoundIconButtonStyle(size: 46))
+                            .accessibilityLabel(ShellStrings.text("Close"))
+                            .accessibilityIdentifier("shellSettings.close")
+                            .shellTarget("shs.close", action: onClose)
+                            Spacer(minLength: 12)
+                            Text(ShellStrings.text("Settings"))
+                                .shellType(ShellType.pageTitle)
+                                .foregroundStyle(ShellPalette.primaryText)
+                                .lineLimit(1)
+                            Spacer(minLength: 12)
+                            Color.clear.frame(width: 46, height: 46)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }.id("shs.top")
                 }
 
                 Section {
-                    RainbowPortTitle()
-                        .accessibilityIdentifier("shellSettings.portTitle")
+                    ZStack(alignment: .topTrailing) {
+                        RainbowPortTitle()
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("shellSettings.portTitle")
+                        Button {
+                            store.storeDragonVideoMuted(!store.dragonVideoMuted)
+                            revision += 1
+                        } label: {
+                            Image(systemName: store.dragonVideoMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                                .font(.system(size: 15, weight: .semibold))
+                                .frame(width: 42, height: 42)
+                        }
+                        .buttonStyle(RoundIconButtonStyle(size: 44, active: !store.dragonVideoMuted))
+                        .accessibilityLabel(ShellStrings.text("Mute sound"))
+                        .accessibilityValue(ShellStrings.text(store.dragonVideoMuted ? "On" : "Off"))
+                        .accessibilityHint(ShellStrings.text(ShellSettingsStore.dragonVideoAvailable ? "Mute sound" : "No logo video was provided yet."))
+                        .disabled(!ShellSettingsStore.dragonVideoAvailable)
+                        .accessibilityIdentifier("shellSettings.dragonMute")
+                        .shellTarget("shs.dragonMute") {
+                            store.storeDragonVideoMuted(!store.dragonVideoMuted)
+                            revision += 1
+                        }
+                        .padding(.top, 4)
+                        .padding(.trailing, 4)
+                    }
 
                     Button {
                         _ = openURL(Self.portHomeURL)
@@ -117,7 +157,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Home page"), systemImage: "house.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(ShellButtonStyle(fills: true))
+                    .buttonStyle(ShellButtonStyle(fills: true, accent: .pink))
                     .accessibilityIdentifier("shellSettings.portHome")
                     .shellTarget("shs.portHome") { _ = openURL(Self.portHomeURL) }
 
@@ -127,7 +167,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Telegram group"), systemImage: "paperplane.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(ShellButtonStyle(fills: true))
+                    .buttonStyle(ShellButtonStyle(fills: true, accent: .blue))
                     .accessibilityIdentifier("shellSettings.portTelegram")
                     .shellTarget("shs.portTelegram") { _ = openURL(Self.telegramURL) }
 
@@ -137,7 +177,7 @@ struct ShellSettingsView: View {
                         Label(ShellStrings.text("Donate"), systemImage: "heart.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(ShellButtonStyle(fills: true))
+                    .buttonStyle(ShellButtonStyle(fills: true, accent: .pink))
                     .accessibilityIdentifier("shellSettings.donate")
                     .shellTarget("shs.donate") { _ = openURL(Self.donationURL) }
                 }
@@ -440,6 +480,8 @@ struct ShellSettingsView: View {
             .labelStyle(SettingsRowLabelStyle())
             .scrollContentBackground(.hidden)
             .background(ShellPalette.background)
+            .listRowBackground(ShellPalette.surface)
+            .listRowSeparatorTint(ShellPalette.hairline)
             .onChange(of: focus.id) { _, id in
                 guard let id, id.hasPrefix("shs.") else { return }
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
@@ -447,8 +489,8 @@ struct ShellSettingsView: View {
                 }
             }
         }
-        .tint(ShellPalette.cream)
-        .preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in revision += 1 }
         .onChange(of: certPromptPresented || certImportError != nil || confirmingClearData || confirmingClearCloud || confirmingRemoveCert) { _, presented in
             onModalPresentedChange?(presented)
@@ -547,7 +589,7 @@ struct ShellSettingsView: View {
                             }
                         } label: {
                             Image(systemName: certPasswordVisible ? "eye.slash" : "eye")
-                                .foregroundStyle(.white.opacity(0.75))
+                                .foregroundStyle(ShellPalette.primaryText.opacity(0.75))
                                 .frame(minWidth: 44, minHeight: 44)
                                 .contentShape(Rectangle())
                         }
@@ -590,7 +632,7 @@ struct ShellSettingsView: View {
                     } label: {
                         if certBusy {
                             ProgressView()
-                                .tint(ShellPalette.cream)
+                                .tint(ShellPalette.controlTint)
                         } else {
                             Text(ShellStrings.text("Import"))
                         }
@@ -600,8 +642,8 @@ struct ShellSettingsView: View {
                 }
             }
         }
-        .tint(ShellPalette.cream)
-        .preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationBackground(ShellPalette.background)
@@ -787,9 +829,9 @@ struct SettingsRowLabelStyle: LabelStyle {
         HStack(spacing: 12) {
             configuration.icon
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.black)
+                .foregroundStyle(ShellPalette.buttonText)
                 .frame(width: iconSize, height: iconSize)
-                .background(ShellPalette.cream, in: RoundedRectangle(cornerRadius: iconSize * 0.23))
+                .background(ShellPalette.controlTint, in: RoundedRectangle(cornerRadius: iconSize * 0.23))
                 .accessibilityHidden(true)
             configuration.title
                 .foregroundStyle(.primary)

@@ -207,7 +207,7 @@ public struct LibraryView: View {
         .environment(\.shellFocus, focus)
         .environment(\.shellFocusRefresh, focusRefresh)
         .coordinateSpace(name: "shell")
-        .tint(ShellPalette.cream).preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint).preferredColorScheme(ShellPalette.colorScheme)
     }
 
     var content: some View {
@@ -354,8 +354,8 @@ public struct LibraryView: View {
         .environment(\.shellFocus, focus)
         .environment(\.shellFocusRefresh, focusRefresh)
         .environment(\.shellInputDevice, device)
-        .foregroundStyle(.white)
-        .font(ShellFonts.font(15)).tint(ShellPalette.cream).preferredColorScheme(.dark)
+        .foregroundStyle(ShellPalette.primaryText)
+        .font(ShellFonts.font(15)).tint(ShellPalette.controlTint).preferredColorScheme(ShellPalette.colorScheme)
         .onChange(of: input) { _, log in
             // Every event since the last update, in order: several can come between two updates.
             for event in log.since(inputSeen) {

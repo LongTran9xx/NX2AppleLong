@@ -8,41 +8,118 @@ import UIKit
 public enum ShellPalette {
     static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
 
+    public static var colorScheme: ColorScheme { theme == .nintendoSwitch ? .light : .dark }
+
     public static var background: Color {
         switch theme {
         case .nx2apple: Color(red: 0.055, green: 0.055, blue: 0.06)
-        case .cyberpunk: Color(red: 0.025, green: 0.015, blue: 0.055)
-        case .nintendoSwitch: Color(red: 0.025, green: 0.045, blue: 0.095)
+        case .cyberpunk: Color(red: 0.025, green: 0.012, blue: 0.045)
+        case .nintendoSwitch: Color(red: 0.94, green: 0.95, blue: 0.97)
         }
     }
     public static var surface: Color {
         switch theme {
         case .nx2apple: Color(red: 0.10, green: 0.10, blue: 0.11)
-        case .cyberpunk: Color(red: 0.075, green: 0.045, blue: 0.13)
-        case .nintendoSwitch: Color(red: 0.055, green: 0.09, blue: 0.16)
+        case .cyberpunk: Color(red: 0.078, green: 0.047, blue: 0.135)
+        case .nintendoSwitch: Color.white
+        }
+    }
+    public static var raisedSurface: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.135, green: 0.135, blue: 0.15)
+        case .cyberpunk: Color(red: 0.105, green: 0.065, blue: 0.18)
+        case .nintendoSwitch: Color(red: 0.985, green: 0.99, blue: 1)
+        }
+    }
+    public static var primaryText: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.96, green: 0.96, blue: 0.98)
+        case .cyberpunk: Color(red: 0.96, green: 0.95, blue: 1)
+        case .nintendoSwitch: Color(red: 0.10, green: 0.11, blue: 0.14)
+        }
+    }
+    public static var secondaryText: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.70, green: 0.71, blue: 0.75)
+        case .cyberpunk: Color(red: 0.72, green: 0.66, blue: 0.82)
+        case .nintendoSwitch: Color(red: 0.35, green: 0.38, blue: 0.43)
+        }
+    }
+    public static var tertiaryText: Color {
+        switch theme {
+        case .nx2apple: Color(red: 0.50, green: 0.52, blue: 0.57)
+        case .cyberpunk: Color(red: 0.52, green: 0.46, blue: 0.62)
+        case .nintendoSwitch: Color(red: 0.50, green: 0.54, blue: 0.60)
+        }
+    }
+    public static var softFill: Color {
+        switch theme {
+        case .nx2apple: Color.white.opacity(0.055)
+        case .cyberpunk: Color(red: 0.19, green: 0.10, blue: 0.30).opacity(0.7)
+        case .nintendoSwitch: Color(red: 0.12, green: 0.18, blue: 0.25).opacity(0.055)
+        }
+    }
+    public static var cardBorder: Color {
+        switch theme {
+        case .nx2apple: Color.white.opacity(0.10)
+        case .cyberpunk: Color(red: 0.11, green: 0.88, blue: 0.98).opacity(0.55)
+        case .nintendoSwitch: Color(red: 0.10, green: 0.58, blue: 0.84).opacity(0.52)
         }
     }
     public static var cream: Color {
         switch theme {
         case .nx2apple: Color(red: 1, green: 0.94, blue: 0.84)
-        case .cyberpunk: Color(red: 0.24, green: 0.96, blue: 1)
+        case .cyberpunk: Color(red: 1, green: 0.93, blue: 0.10)
         case .nintendoSwitch: Color(red: 1, green: 0.20, blue: 0.24)
         }
     }
+    public static var controlTint: Color {
+        switch theme {
+        case .nx2apple: cream
+        case .cyberpunk: Color(red: 0.10, green: 0.92, blue: 1)
+        case .nintendoSwitch: switchBlue
+        }
+    }
+    public static var buttonText: Color { theme == .nintendoSwitch ? .white : .black }
+    static var sectionText: Color {
+        theme == .nintendoSwitch ? primaryText : cream.opacity(0.82)
+    }
+    static var badgeBackground: Color {
+        switch theme {
+        case .nx2apple: Color.black
+        case .cyberpunk: Color(red: 0.08, green: 0.035, blue: 0.13)
+        case .nintendoSwitch: surface
+        }
+    }
+    static var artScrim: Color { theme == .nintendoSwitch ? Color.white : Color.black }
+    static var modalOverlay: Color {
+        theme == .nintendoSwitch ? Color.white.opacity(0.84) : Color.black.opacity(0.62)
+    }
     public static var ready: Color { Color(red: 0.25, green: 0.84, blue: 0.47) }
     public static var attention: Color {
-        theme == .cyberpunk
-            ? Color(red: 1, green: 0.30, blue: 0.78)
-            : Color(red: 1, green: 0.78, blue: 0.24)
+        switch theme {
+        case .nx2apple: Color(red: 1, green: 0.78, blue: 0.24)
+        case .cyberpunk: Color(red: 1, green: 0.20, blue: 0.70)
+        case .nintendoSwitch: switchRed
+        }
     }
     public static var muted: Color {
-        theme == .cyberpunk
-            ? Color(red: 0.62, green: 0.55, blue: 0.74)
-            : Color(red: 0.57, green: 0.58, blue: 0.61)
+        switch theme {
+        case .nx2apple: Color(red: 0.57, green: 0.58, blue: 0.61)
+        case .cyberpunk: Color(red: 0.62, green: 0.55, blue: 0.74)
+        case .nintendoSwitch: Color(red: 0.43, green: 0.47, blue: 0.53)
+        }
     }
     public static var dragon: Color { Color(red: 1, green: 0.72, blue: 0.12) }
     public static var switchRed: Color { Color(red: 0.96, green: 0.12, blue: 0.20) }
     public static var switchBlue: Color { Color(red: 0.10, green: 0.56, blue: 0.96) }
+    static let logoRainbowComponents: [(CGFloat, CGFloat, CGFloat)] = [
+        (1.00, 0.15, 0.20), (1.00, 0.46, 0.10), (1.00, 0.82, 0.08), (0.18, 0.78, 0.34),
+        (0.08, 0.65, 0.98), (0.30, 0.28, 0.94), (0.72, 0.22, 0.88), (1.00, 0.15, 0.20)
+    ]
+    static var logoRainbow: [Color] {
+        logoRainbowComponents.map { Color(red: $0.0, green: $0.1, blue: $0.2) }
+    }
     static var brandComponents: [(CGFloat, CGFloat, CGFloat)] {
         switch theme {
         case .nx2apple:
@@ -62,15 +139,17 @@ public enum ShellPalette {
         switch theme {
         case .nx2apple: Color.white.opacity(0.08)
         case .cyberpunk: Color(red: 0.33, green: 0.18, blue: 0.50).opacity(0.72)
-        case .nintendoSwitch: Color(red: 0.15, green: 0.43, blue: 0.74).opacity(0.46)
+        case .nintendoSwitch: Color(red: 0.16, green: 0.22, blue: 0.30).opacity(0.18)
         }
     }
 
     @MainActor static func configureNativeAppearance() {
         #if os(iOS)
         let segments = UISegmentedControl.appearance()
-        segments.selectedSegmentTintColor = UIColor(cream)
-        let selectedText = theme == .nintendoSwitch ? UIColor.white : UIColor.black
+        segments.selectedSegmentTintColor = UIColor(controlTint)
+        let selectedText = UIColor(buttonText)
+        let normalText = UIColor(secondaryText)
+        segments.setTitleTextAttributes([.foregroundColor: normalText], for: .normal)
         segments.setTitleTextAttributes([.foregroundColor: selectedText], for: .selected)
         #endif
     }
@@ -119,7 +198,7 @@ extension View {
     func shellCard(padding: CGFloat = 18) -> some View {
         self.padding(padding)
             .background(ShellPalette.surface, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ShellPalette.hairline, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ShellPalette.cardBorder, lineWidth: ShellPalette.theme == .cyberpunk ? 1.3 : 1))
     }
 }
 
@@ -178,23 +257,22 @@ struct SectionHeading: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title.uppercased()).shellType(ShellType.sectionCaps)
-                .foregroundStyle(ShellPalette.cream.opacity(0.72)).accessibilityAddTraits(.isHeader)
+                .foregroundStyle(ShellPalette.sectionText).accessibilityAddTraits(.isHeader)
             if let trailing {
                 Spacer(minLength: 8)
-                Text(trailing).shellText(12, .medium, relativeTo: .caption).monospacedDigit().foregroundStyle(.white.opacity(0.60))
+                Text(trailing).shellText(12, .medium, relativeTo: .caption).monospacedDigit().foregroundStyle(ShellPalette.primaryText.opacity(0.60))
             }
         }
     }
 }
 
-/// The 3D Long Trần Port logo shared by the settings sheet and game library.
+/// The Long Trần Port logo shared by the settings sheet and game library.
 struct RainbowPortTitle: View {
     var compact = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let title = ShellStrings.text("Long Trần Port")
-        DragonOrbitTitle(title: title, compact: compact, theme: ShellPalette.theme, reduceMotion: reduceMotion)
+        DragonOrbitTitle(title: title, compact: compact)
             .id(ShellPalette.theme)
             .accessibilityLabel(title)
             .accessibilityAddTraits(.isHeader)
@@ -205,6 +283,13 @@ enum ShellButtonForm {
     case rounded(CGFloat)
     case pill
     case icon
+}
+
+enum ShellButtonAccent: Equatable {
+    case standard
+    case red
+    case blue
+    case pink
 }
 
 struct ShellButtonShape: Shape {
@@ -229,10 +314,7 @@ struct ShellButtonShape: Shape {
         return switch form {
         case .rounded(let radius): RoundedRectangle(cornerRadius: radius, style: .continuous).path(in: rect)
         case .pill: Capsule().path(in: rect)
-        case .icon:
-            theme == .nintendoSwitch
-                ? RoundedRectangle(cornerRadius: min(rect.width, rect.height) * 0.28, style: .continuous).path(in: rect)
-                : Circle().path(in: rect)
+        case .icon: Circle().path(in: rect)
         }
     }
 }
@@ -243,51 +325,63 @@ struct ShellButtonChrome: View {
     var pressed = false
     var prominent = false
     var destructive = false
+    var accent = ShellButtonAccent.standard
     private var theme: ShellTheme { ShellPalette.theme }
     private var shape: ShellButtonShape { ShellButtonShape(form: form, theme: theme) }
+    private var accentColor: Color {
+        switch (theme, accent) {
+        case (.nintendoSwitch, .red), (.nintendoSwitch, .pink): ShellPalette.switchRed
+        case (.nintendoSwitch, .standard), (.nintendoSwitch, .blue): ShellPalette.switchBlue
+        case (.cyberpunk, .red), (.cyberpunk, .pink): ShellPalette.attention
+        case (.cyberpunk, .standard), (.cyberpunk, .blue): ShellPalette.controlTint
+        case (.nx2apple, _): ShellPalette.cream
+        }
+    }
 
     @ViewBuilder var body: some View {
         switch theme {
         case .nx2apple:
             shape.fill(prominent ? (destructive ? Color(red: 0.86, green: 0.25, blue: 0.24) : ShellPalette.cream)
-                         : (destructive ? DeleteStyle.red.opacity(pressed ? 0.28 : 0.16) : .white.opacity(pressed ? 0.13 : 0.055)))
-                .overlay(shape.stroke(.white.opacity(prominent ? 0.14 : 0.10), lineWidth: 1))
+                         : (destructive ? DeleteStyle.red.opacity(pressed ? 0.28 : 0.16) : ShellPalette.primaryText.opacity(pressed ? 0.13 : 0.055)))
+                .overlay(shape.stroke(ShellPalette.primaryText.opacity(prominent ? 0.14 : 0.10), lineWidth: 1))
         case .cyberpunk:
-            shape.fill(LinearGradient(
-                colors: destructive ? [Color(red: 0.20, green: 0.035, blue: 0.14), Color(red: 0.10, green: 0.025, blue: 0.12)]
-                    : [Color(red: 0.045, green: 0.055, blue: 0.15), Color(red: 0.10, green: 0.025, blue: 0.16)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ))
+            Group {
+                if prominent {
+                    shape.fill(destructive ? ShellPalette.attention : ShellPalette.cream)
+                } else {
+                    shape.fill(LinearGradient(
+                        colors: destructive ? [Color(red: 0.20, green: 0.035, blue: 0.14), Color(red: 0.10, green: 0.025, blue: 0.12)]
+                            : [Color(red: 0.045, green: 0.055, blue: 0.15), Color(red: 0.10, green: 0.025, blue: 0.16)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ))
+                }
+            }
                 .overlay(shape.stroke(
-                    LinearGradient(colors: destructive ? [ShellPalette.attention, ShellPalette.cream] : [ShellPalette.cream, ShellPalette.attention, ShellPalette.cream], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    LinearGradient(colors: destructive ? [ShellPalette.attention, ShellPalette.controlTint] : [accentColor, accent == .pink || accent == .red ? ShellPalette.controlTint : ShellPalette.attention, accentColor], startPoint: .topLeading, endPoint: .bottomTrailing),
                     lineWidth: prominent ? 1.8 : 1.1
                 ))
                 .overlay(alignment: .topLeading) {
                     Rectangle()
-                        .fill(destructive ? ShellPalette.attention : ShellPalette.cream)
+                        .fill(destructive ? ShellPalette.attention : accentColor)
                         .frame(width: prominent ? 25 : 15, height: 1.5)
                         .padding(.leading, 9)
                         .padding(.top, 4)
                 }
-                .shadow(color: (destructive ? ShellPalette.attention : ShellPalette.cream).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
+                .shadow(color: (destructive ? ShellPalette.attention : accentColor).opacity(pressed ? 0.2 : 0.4), radius: prominent ? 6 : 3)
         case .nintendoSwitch:
-            let splitFill = LinearGradient(stops: [
-                    .init(color: ShellPalette.switchRed, location: 0),
-                    .init(color: ShellPalette.switchRed, location: 0.48),
-                    .init(color: ShellPalette.switchBlue, location: 0.52),
-                    .init(color: ShellPalette.switchBlue, location: 1)
-                ], startPoint: .leading, endPoint: .trailing)
             let border = LinearGradient(
-                colors: destructive ? [ShellPalette.switchRed, ShellPalette.switchRed] : [ShellPalette.switchRed, ShellPalette.switchBlue],
+                colors: destructive || accent == .red || accent == .pink
+                    ? [ShellPalette.switchRed, ShellPalette.switchRed]
+                    : [ShellPalette.switchBlue, ShellPalette.switchRed],
                 startPoint: .leading,
                 endPoint: .trailing
             )
             ZStack {
                 if prominent {
-                    if destructive {    shape.fill(ShellPalette.switchRed)} else {    shape.fill(splitFill)}
+                    shape.fill(ShellPalette.switchRed)
                 } else {
-                    shape.fill(Color(red: 0.055, green: 0.09, blue: 0.16))
+                    shape.fill(ShellPalette.surface)
                 }
                 shape.stroke(
                     border,
@@ -312,14 +406,15 @@ struct ShellButtonStyle: ButtonStyle {
     var prominent = false
     /// Red type for an action that removes something.
     var destructive = false
+    var accent = ShellButtonAccent.standard
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         let theme = ShellPalette.theme
         let form = ShellButtonForm.rounded(9)
         configuration.label.shellType(ShellType.button).lineLimit(1)
             .padding(.horizontal, 14).frame(maxWidth: fills ? .infinity : nil, minHeight: 44)
-            .foregroundStyle(prominent ? (theme == .nx2apple ? .black : .white) : (destructive ? DeleteStyle.red : .white.opacity(0.92)))
-            .background { ShellButtonChrome(form: form, pressed: configuration.isPressed, prominent: prominent, destructive: destructive) }
+            .foregroundStyle(prominent ? ShellPalette.buttonText : (destructive ? DeleteStyle.red : ShellPalette.primaryText.opacity(0.92)))
+            .background { ShellButtonChrome(form: form, pressed: configuration.isPressed, prominent: prominent, destructive: destructive, accent: accent) }
             .opacity(enabled ? 1 : 0.4)
             .contentShape(ShellButtonShape(form: form, theme: theme))
     }
@@ -338,7 +433,7 @@ struct PrimaryPillStyle: ButtonStyle {
             .padding(.vertical, allowsMultiline ? 8 : 0)
             .frame(minHeight: 50)
             .frame(maxWidth: expands ? .infinity : nil)
-            .foregroundStyle(ShellPalette.theme == .nx2apple ? .black : .white)
+            .foregroundStyle(ShellPalette.buttonText)
             .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed, prominent: true) }
             .opacity(configuration.isPressed ? 0.78 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
@@ -353,7 +448,7 @@ struct RoundIconButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
             configuration.label.font(.system(size: 17, weight: .medium))
             .frame(width: size, height: size)
-            .foregroundStyle(active && ShellPalette.theme == .nx2apple ? .black : .white)
+            .foregroundStyle(active ? ShellPalette.buttonText : ShellPalette.primaryText)
             .background { ShellButtonChrome(form: .icon, pressed: configuration.isPressed, prominent: active) }
             .contentShape(ShellButtonShape(form: .icon, theme: ShellPalette.theme))
     }
@@ -364,9 +459,9 @@ struct ChipButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.shellText(13, .semibold, relativeTo: .footnote)
             .padding(.horizontal, 14).frame(minHeight: 44)
-            .foregroundStyle(.white)
+            .foregroundStyle(ShellPalette.primaryText)
             .background { ShellButtonChrome(form: .pill, pressed: configuration.isPressed) }
-            .environment(\.colorScheme, .dark)
+            .environment(\.colorScheme, ShellPalette.colorScheme)
             .contentShape(ShellButtonShape(form: .pill, theme: ShellPalette.theme))
     }
 }
@@ -399,8 +494,8 @@ private struct CreamSwitch: View {
             HStack(spacing: 16) {
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
                 ZStack(alignment: on ? .trailing : .leading) {
-                    Capsule().fill(on ? ShellPalette.cream : .white.opacity(0.14))
-                    Circle().fill(on ? ShellPalette.background : .white.opacity(0.85)).padding(3)
+                    Capsule().fill(on ? ShellPalette.controlTint : ShellPalette.primaryText.opacity(0.14))
+                    Circle().fill(on ? ShellPalette.surface : ShellPalette.primaryText.opacity(0.85)).padding(3)
                 }.frame(width: 46, height: 28)
                 // A value from elsewhere (a controller's A) moves the knob as a tap does. A tap has moved it already.
                 .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: on)
@@ -435,7 +530,7 @@ struct ArtView: View {
                 PlaceholderArt(title: game.title, seed: game.id, lettering: lettering && !backdrop)
             }
         }
-        .saturation(game.state == .playable ? 1 : 0)
+        .saturation(ShellPalette.theme == .nx2apple && game.state == .playable ? 1 : 0)
         .clipped()
     }
 }
@@ -451,7 +546,7 @@ private struct IconCard: View {
                     .frame(width: geometry.size.width, height: geometry.size.height)
                     .blur(radius: max(8, geometry.size.height * 0.14), opaque: true)
                     .saturation(1.15)
-                    .overlay(Color.black.opacity(0.3))
+                    .overlay(ShellPalette.artScrim.opacity(0.30))
                 Image(decorative: icon.image, scale: 1).resizable().interpolation(.high).scaledToFit()
                     .frame(width: side, height: side)
                     .clipShape(RoundedRectangle(cornerRadius: side * 0.1))
@@ -507,7 +602,7 @@ struct PlaceholderArt: View {
                 .accessibilityHidden(true)
                 if lettering {
                     Text(title).font(ShellFonts.fixed(max(9, side * 0.16), weight: .heavy)).tracking(-side * 0.004)
-                        .foregroundStyle(ShellPalette.cream.opacity(0.92))
+                        .foregroundStyle(ShellPalette.controlTint.opacity(0.92))
                         .lineLimit(2).minimumScaleFactor(0.5).multilineTextAlignment(.leading)
                         .padding(side * 0.11)
                 }
@@ -533,7 +628,7 @@ struct CoverView: View {
         ArtView(game: game)
             .aspectRatio(16 / 9, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: radius))
-            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(.white.opacity(0.10)))
+            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(ShellPalette.primaryText.opacity(0.10)))
             .overlay(alignment: .topLeading) {
                 GeometryReader { geometry in
                     let size = max(8, min(14, geometry.size.width * 0.034))
@@ -566,7 +661,7 @@ struct AlertStateChip: View {
                     .foregroundStyle(state.color).lineLimit(1)
             }
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .background(.black, in: Capsule())
+            .background(ShellPalette.badgeBackground, in: Capsule())
             .overlay(Capsule().strokeBorder(state.color, lineWidth: 1))
             .accessibilityElement(children: .combine)
         }
@@ -577,10 +672,10 @@ struct AlertStateChip: View {
 struct ConsoleBadge: View {
     var body: some View {
         Text(ShellStrings.text("Switch 2")).shellText(11, .semibold, relativeTo: .caption)
-            .foregroundStyle(.white.opacity(0.72)).lineLimit(1)
+            .foregroundStyle(ShellPalette.primaryText.opacity(0.72)).lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .background(.black, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.32), lineWidth: 1))
+            .background(ShellPalette.badgeBackground, in: Capsule())
+            .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.32), lineWidth: 1))
     }
 }
 
@@ -592,7 +687,7 @@ struct GameMetadataSubtitle: View {
         if state == .playable {
             if !recentlyPlayed.isEmpty {
                 Text(recentlyPlayed).shellType(ShellType.meta)
-                    .foregroundStyle(.white.opacity(0.62)).lineLimit(1)
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.62)).lineLimit(1)
             }
         } else {
             AlertStateChip(state: state)
@@ -607,8 +702,8 @@ struct StateDot: View {
     var body: some View {
         Circle().fill(state.color).frame(width: size, height: size)
             .padding(size * 0.32)
-            .background(Circle().fill(.black.opacity(0.55)))
-            .overlay(Circle().strokeBorder(.white.opacity(0.18), lineWidth: 0.5))
+            .background(Circle().fill(ShellPalette.badgeBackground.opacity(0.72)))
+            .overlay(Circle().strokeBorder(ShellPalette.primaryText.opacity(0.18), lineWidth: 0.5))
             .accessibilityHidden(true)
     }
 }
@@ -711,18 +806,18 @@ struct ButtonGlyph: View {
             if role == .shellSettings, case .controller(let family) = device {
                 // Options has no letter: Xbox's View, PlayStation's Create, Nintendo's Minus
                 Image(systemName: Self.optionsSymbol(family)).font(.system(size: 9, weight: .heavy)).frame(width: 20, height: 20)
-                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.white.opacity(0.45), lineWidth: 1.2))
+                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(ShellPalette.primaryText.opacity(0.45), lineWidth: 1.2))
             } else {
             switch device {
             case .controller(.playStation):
                 Image(systemName: playStationSymbol).font(.system(size: 9, weight: .heavy)).frame(width: 20, height: 20)
-                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.white.opacity(0.45), lineWidth: 1.2))
+                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(ShellPalette.primaryText.opacity(0.45), lineWidth: 1.2))
             case .keyboard:
                 Text(keyCap).font(ShellFonts.fixed(10, weight: .bold)).padding(.horizontal, 5).frame(minWidth: 20, minHeight: 20)
-                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.white.opacity(0.45), lineWidth: 1.2))
+                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(ShellPalette.primaryText.opacity(0.45), lineWidth: 1.2))
             case .controller:
                 Text(letter).font(ShellFonts.fixed(11, weight: .bold)).frame(width: 20, height: 20)
-                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.white.opacity(0.45), lineWidth: 1.2))
+                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(ShellPalette.primaryText.opacity(0.45), lineWidth: 1.2))
             }
             }
         }.accessibilityHidden(true)
@@ -753,7 +848,7 @@ struct GlyphHint: View {
         HStack(spacing: 8) {
             ButtonGlyph(role: role)
             Text(label).shellText(13, .medium, relativeTo: .footnote)
-        }.foregroundStyle(.white.opacity(0.6))
+        }.foregroundStyle(ShellPalette.primaryText.opacity(0.6))
     }
 }
 

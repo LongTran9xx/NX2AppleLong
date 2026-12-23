@@ -21,7 +21,7 @@ struct NativeCreamToggleStyle: ToggleStyle {
         }
         #else
         Toggle(isOn: configuration.$isOn) { configuration.label }
-            .toggleStyle(.switch).tint(ShellPalette.cream)
+            .toggleStyle(.switch).tint(ShellPalette.controlTint)
         #endif
     }
 }
@@ -34,9 +34,9 @@ private struct NativeCreamSwitch: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UISwitch {
         let control = UISwitch()
-        control.onTintColor = UIColor(ShellPalette.cream)
+        control.onTintColor = UIColor(ShellPalette.controlTint)
         control.isOn = isOn
-        control.thumbTintColor = isOn ? .black : nil
+        control.thumbTintColor = isOn ? UIColor(ShellPalette.buttonText) : nil
         control.isEnabled = isEnabled
         control.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
         return control
@@ -48,7 +48,7 @@ private struct NativeCreamSwitch: UIViewRepresentable {
         if control.isOn != isOn {
             control.setOn(isOn, animated: control.window != nil && !UIAccessibility.isReduceMotionEnabled)
         }
-        let expectedThumb: UIColor? = isOn ? .black : nil
+        let expectedThumb: UIColor? = isOn ? UIColor(ShellPalette.buttonText) : nil
         if control.thumbTintColor != expectedThumb {
             control.thumbTintColor = expectedThumb
         }
@@ -68,7 +68,7 @@ private struct NativeCreamSwitch: UIViewRepresentable {
         }
         @objc func changed(_ control: UISwitch) {
             guard !ignoresPress() else { control.setOn(isOn.wrappedValue, animated: false); return }
-            control.thumbTintColor = control.isOn ? .black : nil
+            control.thumbTintColor = control.isOn ? UIColor(ShellPalette.buttonText) : nil
             isOn.wrappedValue = control.isOn
         }
     }

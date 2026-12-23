@@ -53,7 +53,7 @@ public struct SaveImportConfirmView: View {
             } else {
                 Text(ShellStrings.text("This game has no local save on this device yet. The files will be imported directly."))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.75))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("saveImport.freshNote")
             }
@@ -62,7 +62,7 @@ public struct SaveImportConfirmView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .foregroundStyle(.white)
+        .foregroundStyle(ShellPalette.primaryText)
         .onChange(of: prompt.token) { _, _ in
             selectedMode = prompt.defaultMode
         }
@@ -73,28 +73,28 @@ public struct SaveImportConfirmView: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: sourceSymbol)
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(ShellPalette.cream)
+                    .foregroundStyle(ShellPalette.controlTint)
                     .frame(width: 28, height: 28)
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(prompt.sourceName)
                         .shellType(ShellType.settingLabel)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("saveImport.sourceName")
 
                     HStack(spacing: 8) {
                         Text(sourceKindLabel)
                             .shellText(11.5, .semibold, relativeTo: .caption)
-                            .foregroundStyle(ShellPalette.cream)
+                            .foregroundStyle(ShellPalette.controlTint)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(.white.opacity(0.08), in: Capsule())
+                            .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
 
                         Text(contentsLabel)
                             .shellType(ShellType.note)
-                            .foregroundStyle(.white.opacity(0.76))
+                            .foregroundStyle(ShellPalette.primaryText.opacity(0.76))
                             .accessibilityIdentifier("saveImport.contents")
                     }
                 }
@@ -167,11 +167,11 @@ public struct SaveImportConfirmView: View {
                     Circle()
                         .fill(selected ? ShellPalette.cream : .clear)
                     Circle()
-                        .strokeBorder(selected ? ShellPalette.cream : .white.opacity(0.45), lineWidth: 1.5)
+                        .strokeBorder(selected ? ShellPalette.controlTint : ShellPalette.primaryText.opacity(0.45), lineWidth: 1.5)
                     if selected {
                         Image(systemName: "checkmark")
                             .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.black)
+                            .foregroundStyle(ShellPalette.buttonText)
                     }
                 }
                 .frame(width: 22, height: 22)
@@ -180,20 +180,20 @@ public struct SaveImportConfirmView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .shellText(15, .semibold)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                     Text(detail)
                         .shellType(ShellType.note)
-                        .foregroundStyle(.white.opacity(0.72))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.72))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(selected ? ShellPalette.cream.opacity(0.14) : ShellPalette.surface, in: RoundedRectangle(cornerRadius: 14))
+            .background(selected ? ShellPalette.controlTint.opacity(0.14) : ShellPalette.surface, in: RoundedRectangle(cornerRadius: 14))
             .overlay(
                 RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(selected ? ShellPalette.cream.opacity(0.85) : ShellPalette.hairline, lineWidth: selected ? 1.5 : 1)
+                    .strokeBorder(selected ? ShellPalette.controlTint.opacity(0.85) : ShellPalette.hairline, lineWidth: selected ? 1.5 : 1)
             )
             .contentShape(RoundedRectangle(cornerRadius: 14))
         }
@@ -214,7 +214,7 @@ public struct SaveImportConfirmView: View {
             } label: {
                 HStack(spacing: 8) {
                     if committing {
-                        ProgressView().controlSize(.small).tint(.black)
+                        ProgressView().controlSize(.small).tint(ShellPalette.buttonText)
                     }
                     Text(confirmTitle)
                 }

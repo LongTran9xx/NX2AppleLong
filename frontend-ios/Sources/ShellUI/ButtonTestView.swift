@@ -57,14 +57,14 @@ struct ButtonTestView: View {
                             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("buttonTest.title")
                     }
                     Text(controllerName)
-                        .shellType(ShellType.note).foregroundStyle(.white.opacity(0.62))
+                        .shellType(ShellType.note).foregroundStyle(ShellPalette.primaryText.opacity(0.62))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
                 if !nativeBars {
                     Button { if !ignoresPress() { close() } } label: {
                         Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).frame(width: 44, height: 44)
-                            .background(.white.opacity(0.08), in: Circle()).contentShape(Circle())
+                            .background(ShellPalette.primaryText.opacity(0.08), in: Circle()).contentShape(Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(ShellStrings.text("Close"))
@@ -86,7 +86,7 @@ struct ButtonTestView: View {
             }
         }
         .overlay {
-            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(.white.opacity(0.10)) }
+            if !nativeBars { RoundedRectangle(cornerRadius: 26).strokeBorder(ShellPalette.primaryText.opacity(0.10)) }
         }
         .shadow(color: .black.opacity(nativeBars ? 0 : 0.5), radius: nativeBars ? 0 : 40)
     }
@@ -101,18 +101,18 @@ struct ButtonTestView: View {
                 .accessibilityLabel(ShellStrings.text("Controller"))
                 .accessibilityValue(pressedText)
                 .accessibilityIdentifier("buttonTest.diagram")
-            Text(pressedText).shellText(14.5, .semibold).foregroundStyle(ShellPalette.cream)
+            Text(pressedText).shellText(14.5, .semibold).foregroundStyle(ShellPalette.controlTint)
                 .lineLimit(2).frame(maxWidth: .infinity, minHeight: 40).multilineTextAlignment(.center)
                 .padding(.horizontal, 20)
                 .accessibilityIdentifier("buttonTest.pressed")
             HStack(spacing: 10) {
                 ZStack {
-                    Circle().stroke(.white.opacity(0.15), lineWidth: 3)
-                    Circle().trim(from: 0, to: holding ? 1 : 0).stroke(ShellPalette.cream, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    Circle().stroke(ShellPalette.primaryText.opacity(0.15), lineWidth: 3)
+                    Circle().trim(from: 0, to: holding ? 1 : 0).stroke(ShellPalette.controlTint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text(verbatim: "B").font(ShellFonts.fixed(10, weight: .bold))
                 }.frame(width: 22, height: 22).accessibilityHidden(true)
-                Text(ShellStrings.text("Hold B to close")).shellText(13, .medium, relativeTo: .footnote).foregroundStyle(.white.opacity(0.6))
+                Text(ShellStrings.text("Hold B to close")).shellText(13, .medium, relativeTo: .footnote).foregroundStyle(ShellPalette.primaryText.opacity(0.6))
             }
             .frame(maxWidth: .infinity).padding(.bottom, 18).padding(.top, 4)
         }
@@ -350,12 +350,12 @@ struct XboxControllerDiagram: View {
         switch e {
         case .leftBumper, .rightBumper, .leftTrigger, .rightTrigger:
             // The shoulder's own outline, 3.5 points out, as far as the other rings sit from their buttons.
-            DesignShape(path: Self.shoulder(e, grow: 3.5) ?? Path()).stroke(ShellPalette.cream, lineWidth: line)
+            DesignShape(path: Self.shoulder(e, grow: 3.5) ?? Path()).stroke(ShellPalette.controlTint, lineWidth: line)
                 .frame(width: Self.design.width * s, height: Self.design.height * s)
         case .up, .down, .left, .right:
-            place(RoundedRectangle(cornerRadius: 6 * s).stroke(ShellPalette.cream, lineWidth: line), center: f.center, size: size, s: s)
+            place(RoundedRectangle(cornerRadius: 6 * s).stroke(ShellPalette.controlTint, lineWidth: line), center: f.center, size: size, s: s)
         default:
-            place(Circle().stroke(ShellPalette.cream, lineWidth: line), center: f.center, size: size, s: s)
+            place(Circle().stroke(ShellPalette.controlTint, lineWidth: line), center: f.center, size: size, s: s)
         }
     }
 
@@ -365,7 +365,7 @@ struct XboxControllerDiagram: View {
                 trigger(.rightTrigger, value: snapshot.rightTrigger, s: s)
                 ControllerBody()
                     .fill(Color(red: 0.11, green: 0.11, blue: 0.12))
-                    .overlay(ControllerBody().stroke(Color.white.opacity(0.35), lineWidth: max(1, 1.6 * s)))
+                    .overlay(ControllerBody().stroke(ShellPalette.primaryText.opacity(0.35), lineWidth: max(1, 1.6 * s)))
                     .frame(width: Self.design.width * s, height: Self.design.height * s)
                 bumper(.leftBumper, s: s)
                 bumper(.rightBumper, s: s)
@@ -410,9 +410,9 @@ struct XboxControllerDiagram: View {
             rest.fill(Self.shoulderIdle)
             pulled.fill(ShellPalette.cream)
             // The name in white over the rest and in black over the pulled part, split by the same tilted cut.
-            name(.white.opacity(0.75)).mask { rest.fill() }
+            name(ShellPalette.primaryText.opacity(0.75)).mask { rest.fill() }
             name(.black).mask { pulled.fill() }
-            outline.stroke(Color.white.opacity(on ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))
+            outline.stroke(ShellPalette.primaryText.opacity(on ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))
         }
         .frame(width: Self.design.width * s, height: Self.design.height * s)
     }
@@ -424,8 +424,8 @@ struct XboxControllerDiagram: View {
         let name = Self.shoulderLabel(e)
         return ZStack(alignment: .topLeading) {
             outline.fill(on ? ShellPalette.cream : Self.shoulderIdle)
-            outline.stroke(Color.white.opacity(on ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))
-            Text(label(e)).font(ShellFonts.fixed(9.5 * s, weight: .heavy)).foregroundStyle(on ? .black : .white.opacity(0.75))
+            outline.stroke(ShellPalette.primaryText.opacity(on ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))
+            Text(label(e)).font(ShellFonts.fixed(9.5 * s, weight: .heavy)).foregroundStyle(on ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.75))
                 .rotationEffect(.degrees(name.angle))
                 .position(x: name.point.x * s, y: name.point.y * s)
         }
@@ -436,10 +436,10 @@ struct XboxControllerDiagram: View {
         let on = held(e)
         let moved = hypot(offset.x, offset.y) > 0.15
         return ZStack {
-            place(Circle().fill(Color.black.opacity(0.35)).overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: max(1, s))),
+            place(Circle().fill(Color.black.opacity(0.35)).overlay(Circle().stroke(ShellPalette.primaryText.opacity(0.25), lineWidth: max(1, s))),
                   center: c, size: CGSize(width: 46, height: 46), s: s)
             place(Circle().fill(on ? ShellPalette.cream : Color(white: moved ? 0.42 : 0.26))
-                    .overlay(Circle().stroke(Color.white.opacity(on || moved ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))),
+                    .overlay(Circle().stroke(ShellPalette.primaryText.opacity(on || moved ? 0.9 : 0.4), lineWidth: max(1, 1.4 * s))),
                   center: CGPoint(x: c.x + offset.x * 10, y: c.y - offset.y * 10), size: CGSize(width: 30, height: 30), s: s)
         }
     }
@@ -447,10 +447,10 @@ struct XboxControllerDiagram: View {
     private func dpad(center c: CGPoint, s: CGFloat) -> some View {
         let arms: [(PadElement, CGFloat, CGFloat)] = [(.up, 0, -12), (.down, 0, 12), (.left, -12, 0), (.right, 12, 0)]
         return ZStack {
-            place(RoundedRectangle(cornerRadius: 3 * s).fill(Color.white.opacity(0.10)), center: c, size: CGSize(width: 12, height: 12), s: s)
+            place(RoundedRectangle(cornerRadius: 3 * s).fill(ShellPalette.primaryText.opacity(0.10)), center: c, size: CGSize(width: 12, height: 12), s: s)
             ForEach(arms, id: \.0) { e, dx, dy in
-                place(RoundedRectangle(cornerRadius: 3 * s).fill(held(e) ? ShellPalette.cream : Color.white.opacity(0.10))
-                        .overlay(RoundedRectangle(cornerRadius: 3 * s).stroke(Color.white.opacity(held(e) ? 0.9 : 0.35), lineWidth: max(1, s))),
+                place(RoundedRectangle(cornerRadius: 3 * s).fill(held(e) ? ShellPalette.cream : ShellPalette.primaryText.opacity(0.10))
+                        .overlay(RoundedRectangle(cornerRadius: 3 * s).stroke(ShellPalette.primaryText.opacity(held(e) ? 0.9 : 0.35), lineWidth: max(1, s))),
                       center: CGPoint(x: c.x + dx, y: c.y + dy), size: CGSize(width: 12, height: 12), s: s)
             }
         }
@@ -461,8 +461,8 @@ struct XboxControllerDiagram: View {
         return place(
             ZStack {
                 Circle().fill(on ? ShellPalette.cream : Color.black.opacity(0.35))
-                Circle().stroke(on ? Color.white.opacity(0.9) : Self.neutral.opacity(0.8), lineWidth: max(1, 1.5 * s))
-                Text(label(e)).font(ShellFonts.fixed(11 * s, weight: .heavy)).foregroundStyle(on ? .black : Self.neutral)
+                Circle().stroke(on ? ShellPalette.primaryText.opacity(0.9) : Self.neutral.opacity(0.8), lineWidth: max(1, 1.5 * s))
+                Text(label(e)).font(ShellFonts.fixed(11 * s, weight: .heavy)).foregroundStyle(on ? ShellPalette.buttonText : Self.neutral)
             }
             .shadow(color: on ? ShellPalette.cream.opacity(0.6) : .clear, radius: 8 * s),
             center: c, size: CGSize(width: 20, height: 20), s: s)
@@ -473,8 +473,8 @@ struct XboxControllerDiagram: View {
         return place(
             ZStack {
                 Circle().fill(on ? ShellPalette.cream : Color.black.opacity(0.35))
-                Circle().stroke(Color.white.opacity(on ? 0.9 : 0.35), lineWidth: max(1, s))
-                Image(systemName: symbol).font(.system(size: 6 * s, weight: .bold)).foregroundStyle(on ? .black : .white.opacity(0.7))
+                Circle().stroke(ShellPalette.primaryText.opacity(on ? 0.9 : 0.35), lineWidth: max(1, s))
+                Image(systemName: symbol).font(.system(size: 6 * s, weight: .bold)).foregroundStyle(on ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.7))
             },
             center: c, size: CGSize(width: 14, height: 14), s: s)
     }
@@ -484,8 +484,8 @@ struct XboxControllerDiagram: View {
         return place(
             ZStack {
                 Circle().fill(on ? ShellPalette.cream : Color.black.opacity(0.35))
-                Circle().stroke(Color.white.opacity(on ? 0.9 : 0.45), lineWidth: max(1, 1.4 * s))
-                Image(systemName: "xmark").font(.system(size: 8 * s, weight: .heavy)).foregroundStyle(on ? .black : .white.opacity(0.75))
+                Circle().stroke(ShellPalette.primaryText.opacity(on ? 0.9 : 0.45), lineWidth: max(1, 1.4 * s))
+                Image(systemName: "xmark").font(.system(size: 8 * s, weight: .heavy)).foregroundStyle(on ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.75))
             },
             center: c, size: CGSize(width: 22, height: 22), s: s)
     }

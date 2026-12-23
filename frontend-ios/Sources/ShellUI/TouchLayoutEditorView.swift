@@ -98,7 +98,7 @@ struct TouchLayoutEditorView: View {
         .task { try? Tips.configure([.displayFrequency(.immediate)]) }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("touchLayout.editor")
-        .foregroundStyle(.white).preferredColorScheme(.dark)
+        .foregroundStyle(ShellPalette.primaryText).preferredColorScheme(ShellPalette.colorScheme)
         .onChange(of: model.stepCount) { _, _ in if drag == nil { idleActivity &+= 1 } }
         .onChange(of: model.selected) { _, _ in idleActivity &+= 1 }
         .onChange(of: model.rejectCount) { _, _ in
@@ -193,8 +193,8 @@ struct TouchLayoutEditorView: View {
         .buttonStyle(.glassProminent)
         .labelStyle(.iconOnly)
         .buttonBorderShape(.circle)
-        .tint(ShellPalette.cream)
-        .foregroundStyle(.black)
+        .tint(ShellPalette.controlTint)
+        .foregroundStyle(ShellPalette.buttonText)
         .disabled(model.invalidPlacement || !exactGeometryReady)
         .accessibilityLabel(ShellStrings.text("Save"))
         .accessibilityIdentifier("touchLayout.done")
@@ -297,7 +297,7 @@ struct TouchLayoutEditorView: View {
                             .accessibilityHidden(true)
                         Text(ShellStrings.text("No room there. It went back to where it was."))
                             .shellText(13, .medium, relativeTo: .footnote)
-                            .foregroundStyle(.white.opacity(0.92))
+                            .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
                             .lineLimit(2)
                             .multilineTextAlignment(.center)
                     }
@@ -305,7 +305,7 @@ struct TouchLayoutEditorView: View {
                     .padding(.vertical, 10)
                     .background {
                         Capsule().fill(.ultraThinMaterial)
-                            .overlay(Capsule().fill(.black.opacity(0.68)))
+                            .overlay(Capsule().fill(ShellPalette.badgeBackground.opacity(0.92)))
                     }
                     .overlay(Capsule().strokeBorder(ShellPalette.attention.opacity(0.5), lineWidth: 1))
                     .frame(maxWidth: min(360, proxy.size.width - 32))
@@ -320,7 +320,7 @@ struct TouchLayoutEditorView: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
         .aspectRatio(screen.size.width / screen.size.height, contentMode: .fit)
         .background(PadDrawing.backdrop, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .contain)
@@ -398,12 +398,12 @@ struct TouchLayoutEditorView: View {
             if selected == .face || selected.isFaceKey {
                 Toggle(isOn: Binding(get: { model.together }, set: { if !ignoresPress() { model.setTogether($0) } })) {
                     Image(systemName: "square.on.square.squareshape.controlhandles")
-                        .foregroundStyle(model.together ? Color.black : Color.white)
+                        .foregroundStyle(model.together ? ShellPalette.buttonText : ShellPalette.primaryText)
                 }
                 .toggleStyle(.button)
                 .buttonStyle(.glass)
                 .frame(width: 44, height: 44)
-                .tint(ShellPalette.cream)
+                .tint(ShellPalette.controlTint)
                 .accessibilityLabel(ShellStrings.text("Move A B X Y together"))
                 .accessibilityIdentifier("touchLayout.together")
                 .shellTarget("lay.row.\(Self.togetherRow)") { model.setTogether(!model.together) }

@@ -38,12 +38,12 @@ struct NativeGameSettingControl: View {
                         label
                         Spacer(minLength: 8)
                         Text((Double(row.value) ?? lower).formatted(.number.precision(.fractionLength(0...2))) + unit)
-                            .font(.body.bold()).monospacedDigit().foregroundStyle(ShellPalette.cream)
+                            .font(.body.bold()).monospacedDigit().foregroundStyle(ShellPalette.controlTint)
                     }
                     if lower < upper && step > 0 {
                         Slider(value: Binding(get: { Double(row.value) ?? lower }, set: { change(String($0)) }),
                                in: lower...upper, step: step)
-                            .tint(ShellPalette.cream)
+                            .tint(ShellPalette.controlTint)
                             .accessibilityLabel(row.label)
                             .shellTarget(targetPrefix + row.id, enabled: row.enabled) {
                                 let current = Double(row.value) ?? lower

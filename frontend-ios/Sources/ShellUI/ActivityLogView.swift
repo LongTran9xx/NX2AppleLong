@@ -24,8 +24,8 @@ public struct ActivityLogView: View {
     static let wideWidth: CGFloat = 640
     private static let chartHeight: CGFloat = 96
     private static let coverSize = CGSize(width: 64, height: 36)
-    private static let secondary = Color.white.opacity(0.62)
-    private static let tertiary = Color.white.opacity(0.4)
+    private static var secondary: Color { ShellPalette.secondaryText }
+    private static var tertiary: Color { ShellPalette.tertiaryText }
 
     public init(
         snapshot: ActivityLogSnapshot,
@@ -86,8 +86,8 @@ public struct ActivityLogView: View {
             }
         }
         .background(ShellPalette.background)
-        .foregroundStyle(.white)
-        .preferredColorScheme(.dark)
+        .foregroundStyle(ShellPalette.primaryText)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .accessibilityIdentifier("activityLog.view")
     }
 
@@ -174,7 +174,7 @@ public struct ActivityLogView: View {
                         ForEach(snapshot.recentDays) { bar in
                             let played = bar.seconds > 0
                             RoundedRectangle(cornerRadius: 3)
-                                .fill(played ? ShellPalette.cream : ShellPalette.hairline)
+                                .fill(played ? ShellPalette.controlTint : ShellPalette.hairline)
                                 .frame(height: played ? max(4, CGFloat(bar.seconds / peak) * bars.size.height) : 2)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                                 .accessibilityElement()
@@ -190,7 +190,7 @@ public struct ActivityLogView: View {
                         Text(bar.label)
                             .shellText(11, bar.id == today ? .semibold : .regular, relativeTo: .caption2)
                             .monospacedDigit()
-                            .foregroundStyle(bar.id == today ? .white : Self.tertiary)
+                            .foregroundStyle(bar.id == today ? ShellPalette.primaryText : Self.tertiary)
                             .lineLimit(1).minimumScaleFactor(0.7)
                             .frame(maxWidth: .infinity)
                     }
@@ -255,9 +255,9 @@ public struct ActivityLogView: View {
                         Text(day.formatted())
                             .shellText(13, active ? .bold : .regular, relativeTo: .footnote)
                             .monospacedDigit()
-                            .foregroundStyle(active ? .black : (today ? .white : Self.secondary))
+                            .foregroundStyle(active ? ShellPalette.buttonText : (today ? ShellPalette.primaryText : Self.secondary))
                             .frame(maxWidth: .infinity, minHeight: 30)
-                            .background(active ? ShellPalette.cream : .clear, in: RoundedRectangle(cornerRadius: 8))
+                            .background(active ? ShellPalette.controlTint : .clear, in: RoundedRectangle(cornerRadius: 8))
                             .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(today && !active ? Self.secondary : .clear, lineWidth: 1))
                             .accessibilityLabel(cellDate.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: activeLocale)))
                             .accessibilityValue(active ? ShellStrings.text("Days played") : "")
@@ -279,7 +279,7 @@ public struct ActivityLogView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(enabled ? .white : Self.tertiary)
+        .foregroundStyle(enabled ? ShellPalette.primaryText : Self.tertiary)
         .disabled(!enabled)
         .accessibilityLabel(label)
         .shellTarget(target, enabled: enabled, action: action)
@@ -318,11 +318,11 @@ public struct ActivityLogView: View {
                 Button { sort = order } label: {
                     Text(sortLabel(order))
                         .shellText(13, on ? .bold : .medium, relativeTo: .footnote)
-                        .foregroundStyle(on ? .black : .white.opacity(0.85))
+                        .foregroundStyle(on ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.85))
                         .lineLimit(1).minimumScaleFactor(0.8)
                         .padding(.horizontal, 12).padding(.vertical, 7)
                         .frame(maxWidth: fills ? .infinity : nil)
-                        .background(on ? ShellPalette.cream : .clear, in: Capsule())
+                        .background(on ? ShellPalette.controlTint : .clear, in: Capsule())
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -331,7 +331,7 @@ public struct ActivityLogView: View {
             }
         }
         .padding(3)
-        .background(Color.white.opacity(0.07), in: Capsule())
+        .background(ShellPalette.primaryText.opacity(0.07), in: Capsule())
         .overlay(Capsule().strokeBorder(ShellPalette.hairline, lineWidth: 1))
         .fixedSize(horizontal: !fills, vertical: true)
     }
@@ -387,7 +387,7 @@ public struct ActivityLogView: View {
                             CoverView(game: tile, radius: 6)
                         } else {
                             RoundedRectangle(cornerRadius: 6)
-                                .fill(Color.white.opacity(0.06))
+                                .fill(ShellPalette.primaryText.opacity(0.06))
                                 .overlay(Image(systemName: "gamecontroller").foregroundStyle(Self.tertiary))
                         }
                     }
@@ -457,9 +457,9 @@ public struct ActivityLogView: View {
 private struct RemovedBadge: View {
     var body: some View {
         Text(ShellStrings.text("Removed")).shellText(11, .semibold, relativeTo: .caption)
-            .foregroundStyle(.white.opacity(0.72)).lineLimit(1).fixedSize()
+            .foregroundStyle(ShellPalette.primaryText.opacity(0.72)).lineLimit(1).fixedSize()
             .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(.black, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.32), lineWidth: 1))
+            .background(ShellPalette.badgeBackground, in: Capsule())
+            .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.32), lineWidth: 1))
     }
 }

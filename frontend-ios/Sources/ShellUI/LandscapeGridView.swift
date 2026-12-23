@@ -147,7 +147,7 @@ struct LandscapeGridView: View, Equatable {
                     }
 
                     Rectangle()
-                        .fill(.white.opacity(0.10))
+                        .fill(ShellPalette.primaryText.opacity(0.10))
                         .frame(height: 1)
                         .accessibilityHidden(true)
 
@@ -215,7 +215,7 @@ struct LandscapeGridView: View, Equatable {
             Text(ShellStrings.text("\(position) of \(games.count)"))
                 .shellText(12, .medium, relativeTo: .caption)
                 .monospacedDigit()
-                .foregroundStyle(.white.opacity(0.62))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.62))
                 .padding(.leading, 4)
             Spacer(minLength: 12)
             if let toggleLayoutMode {
@@ -272,7 +272,7 @@ struct LandscapeGridView: View, Equatable {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(game.title)
                         .font(ShellFonts.font(15, weight: .bold, relativeTo: .headline))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                         .lineLimit(1)
                         .truncationMode(.tail)
                         .accessibilityAddTraits(.isHeader)
@@ -281,7 +281,7 @@ struct LandscapeGridView: View, Equatable {
                     if showSubtitle {
                         Text(subtitle)
                             .shellType(ShellType.meta)
-                            .foregroundStyle(.white.opacity(0.62))
+                            .foregroundStyle(ShellPalette.primaryText.opacity(0.62))
                             .lineLimit(1)
                             .truncationMode(.tail)
                     }
@@ -302,10 +302,10 @@ struct LandscapeGridView: View, Equatable {
         .frame(minHeight: 52)
         .background {
             Capsule().fill(.ultraThinMaterial)
-                .overlay(Capsule().fill(.black.opacity(0.45)))
+                .overlay(Capsule().fill(ShellPalette.badgeBackground.opacity(0.78)))
         }
-        .environment(\.colorScheme, .dark)
-        .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 1))
+        .environment(\.colorScheme, ShellPalette.colorScheme)
+        .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
         .shadow(color: .black.opacity(0.45), radius: 14, y: 6)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("library.focusDock")
@@ -330,7 +330,7 @@ struct LandscapeGridView: View, Equatable {
                     .font(ShellFonts.font(14, weight: .bold, relativeTo: .subheadline))
                     .lineLimit(1)
                     .minimumScaleFactor(0.82)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(ShellPalette.buttonText)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 36)
                     .background(ShellPalette.cream, in: Capsule())
@@ -348,10 +348,10 @@ struct LandscapeGridView: View, Equatable {
                 Button(action: openSettings) {
                     Image(systemName: "slider.horizontal.3")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                         .frame(width: 36, height: 36)
-                        .background(.white.opacity(0.12), in: Circle())
-                        .overlay(Circle().strokeBorder(.white.opacity(0.14), lineWidth: 1))
+                        .background(ShellPalette.primaryText.opacity(0.12), in: Circle())
+                        .overlay(Circle().strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
                         .frame(minWidth: minHit, minHeight: minHit)
                         .contentShape(Circle())
                 }
@@ -409,7 +409,7 @@ private struct LandscapeGridTile: View {
             squareArt(for: game)
                 .aspectRatio(1, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: radius))
-                .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(.white.opacity(0.10), lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(ShellPalette.primaryText.opacity(0.10), lineWidth: 1))
                 .overlay(alignment: .topLeading) {
                     GeometryReader { geometry in
                         let dotSize = max(7, min(11, geometry.size.width * 0.085))
@@ -427,10 +427,10 @@ private struct LandscapeGridTile: View {
                 .overlay {
                     if chosen && !focused {
                         RoundedRectangle(cornerRadius: radius)
-                            .strokeBorder(ShellPalette.cream, lineWidth: 2.5)
+                            .strokeBorder(ShellPalette.controlTint, lineWidth: 2.5)
                     }
                 }
-                .shadow(color: (chosen && !focused) ? ShellPalette.cream.opacity(0.28) : .black.opacity(0.35),
+                .shadow(color: (chosen && !focused) ? ShellPalette.controlTint.opacity(0.28) : .black.opacity(0.35),
                         radius: (chosen && !focused) ? 8 : 5, y: 2)
                 .scaleEffect((chosen && !focused && !reduceMotion) ? 1.03 : 1)
                 .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: chosen)

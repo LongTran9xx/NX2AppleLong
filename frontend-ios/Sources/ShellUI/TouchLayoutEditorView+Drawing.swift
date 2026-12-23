@@ -26,23 +26,23 @@ extension TouchLayoutEditorView {
             let slot = g.region.gameClip
             let picture = g.region.game
             if !slot.isEmpty {
-                context.fill(Path(roundedRect: slot, cornerRadius: 10), with: .color(.white.opacity(0.045)))
+                context.fill(Path(roundedRect: slot, cornerRadius: 10), with: .color(ShellPalette.primaryText.opacity(0.045)))
                 context.stroke(Path(roundedRect: slot, cornerRadius: 10),
-                               with: .color(ShellPalette.cream.opacity(0.22)),
+                               with: .color(ShellPalette.controlTint.opacity(0.22)),
                                style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
             }
             if !picture.isEmpty {
-                context.fill(Path(roundedRect: picture, cornerRadius: 8), with: .color(.white.opacity(0.08)))
+                context.fill(Path(roundedRect: picture, cornerRadius: 8), with: .color(ShellPalette.primaryText.opacity(0.08)))
             }
             context.fill(Path(g.region.controls), with: .color(.black.opacity(0.20)))
             let y = g.region.controls.minY
             var divider = Path()
             divider.move(to: CGPoint(x: 0, y: y))
             divider.addLine(to: CGPoint(x: screen.size.width, y: y))
-            context.stroke(divider, with: .color(.white.opacity(0.16)), lineWidth: 1)
+            context.stroke(divider, with: .color(ShellPalette.primaryText.opacity(0.16)), lineWidth: 1)
         } else {
             let picture = g.region.game.intersection(CGRect(origin: .zero, size: screen.size))
-            context.fill(Path(roundedRect: picture, cornerRadius: 10), with: .color(.white.opacity(0.03)))
+            context.fill(Path(roundedRect: picture, cornerRadius: 10), with: .color(ShellPalette.primaryText.opacity(0.03)))
         }
     }
 
@@ -51,8 +51,8 @@ extension TouchLayoutEditorView {
         // The area it may use: a calm cream tint with a dashed edge.
         if let area = model.editing.allowedArea(active) {
             let path = Path(roundedRect: area.insetBy(dx: 1, dy: 1), cornerRadius: 14)
-            context.fill(path, with: .color(ShellPalette.cream.opacity(0.06)))
-            context.stroke(path, with: .color(ShellPalette.cream.opacity(0.55)), style: StrokeStyle(lineWidth: 1.5 / k, dash: [8 / k, 6 / k]))
+            context.fill(path, with: .color(ShellPalette.controlTint.opacity(0.06)))
+            context.stroke(path, with: .color(ShellPalette.controlTint.opacity(0.55)), style: StrokeStyle(lineWidth: 1.5 / k, dash: [8 / k, 6 / k]))
         }
         // Its built-in place, dashed, once it has moved.
         if model.editing.isMoved(m) {
@@ -61,7 +61,7 @@ extension TouchLayoutEditorView {
             let home = built.geo
             for c in home.drawnControls where model.editing.mover(c) == m {
                 for shape in Self.shapes(c, home) {
-                    context.stroke(PadDrawing.outline(shape), with: .color(ShellPalette.cream.opacity(0.5)), style: StrokeStyle(lineWidth: 1.5 / k, dash: [5 / k, 5 / k]))
+                    context.stroke(PadDrawing.outline(shape), with: .color(ShellPalette.controlTint.opacity(0.5)), style: StrokeStyle(lineWidth: 1.5 / k, dash: [5 / k, 5 / k]))
                 }
             }
         }
@@ -70,17 +70,17 @@ extension TouchLayoutEditorView {
     /// The keys in the editor: brighter than in the settings' small preview, with lines of the same width at every preview size. The
     /// chosen control is filled cream with dark type and a soft halo, a refused spot red, so it reads at a glance.
     func draw(_ c: TouchLayout.Control, _ g: PadGeo, k: CGFloat, highlight: Highlight = .none, in context: inout GraphicsContext) {
-        var style = PadDrawing.Style(fill: .white.opacity(0.17), line: .white.opacity(0.62), text: .white.opacity(0.9), ring: .white.opacity(0.07),
+        var style = PadDrawing.Style(fill: ShellPalette.primaryText.opacity(0.17), line: ShellPalette.primaryText.opacity(0.62), text: ShellPalette.primaryText.opacity(0.9), ring: ShellPalette.primaryText.opacity(0.07),
                                      lineWidth: 1.5 / k)
         var halo: Color?
         switch highlight {
         case .none: break
         case .chosen:
-            style.fill = ShellPalette.cream.opacity(model.held ? 1 : 0.9); style.line = ShellPalette.cream; style.text = .black.opacity(0.85)
-            style.ring = ShellPalette.cream.opacity(0.22); style.lineWidth = 2.5 / k
-            halo = ShellPalette.cream.opacity(model.held ? 0.5 : 0.32)
+            style.fill = ShellPalette.controlTint.opacity(model.held ? 1 : 0.9); style.line = ShellPalette.controlTint; style.text = ShellPalette.buttonText.opacity(0.85)
+            style.ring = ShellPalette.controlTint.opacity(0.22); style.lineWidth = 2.5 / k
+            halo = ShellPalette.controlTint.opacity(model.held ? 0.5 : 0.32)
         case .refused:
-            style.fill = DeleteStyle.red.opacity(0.9); style.line = DeleteStyle.red; style.text = .white
+            style.fill = DeleteStyle.red.opacity(0.9); style.line = DeleteStyle.red; style.text = ShellPalette.primaryText
             style.ring = DeleteStyle.red.opacity(0.25); style.lineWidth = 2.5 / k
             halo = DeleteStyle.red.opacity(0.4)
         }

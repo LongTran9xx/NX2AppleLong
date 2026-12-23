@@ -72,10 +72,10 @@ extension TouchLayoutEditorView {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .foregroundStyle(selected ? .black : .white.opacity(0.86))
+            .foregroundStyle(selected ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.86))
             .background {
                 if selected {
-                    Capsule().fill(ShellPalette.cream)
+                    Capsule().fill(ShellPalette.controlTint)
                 }
             }
             .contentShape(Capsule())
@@ -100,12 +100,12 @@ extension TouchLayoutEditorView {
             HStack(spacing: 10) {
                 Image(systemName: model.activeOrientation == .landscape ? "iphone.landscape" : "iphone")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(ShellPalette.cream)
+                    .foregroundStyle(ShellPalette.controlTint)
                 Text(ShellStrings.text(model.activeOrientation == .landscape
                     ? "Previewing landscape (screen locked)"
                     : "Previewing portrait (screen locked)"))
                     .shellText(12, .medium, relativeTo: .caption)
-                    .foregroundStyle(.white.opacity(0.88))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.88))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 #if os(iOS)
@@ -117,7 +117,7 @@ extension TouchLayoutEditorView {
                     } label: {
                         Text(ShellStrings.text("Rotate to expand"))
                             .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(.black)
+                            .foregroundStyle(ShellPalette.buttonText)
                             .padding(.horizontal, 9)
                             .padding(.vertical, 4)
                             .background(ShellPalette.cream, in: Capsule())
@@ -133,7 +133,7 @@ extension TouchLayoutEditorView {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .background(.ultraThinMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 1))
+            .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.16), lineWidth: 1))
             .padding(.horizontal, 14)
             .padding(.bottom, 4)
             .accessibilityElement(children: .contain)
@@ -182,12 +182,12 @@ extension TouchLayoutEditorView {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ShellStrings.text(model.activeOrientation == .landscape ? "Editing: Landscape" : "Editing: Portrait"))
                         .shellText(13, .semibold, relativeTo: .subheadline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                     Text(ShellStrings.text("Saved separately"))
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(ShellPalette.cream.opacity(0.76))
+                        .foregroundStyle(ShellPalette.controlTint.opacity(0.76))
                         .lineLimit(1)
                 }
                 Spacer(minLength: 4)
@@ -208,7 +208,7 @@ extension TouchLayoutEditorView {
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .background(ShellPalette.surface.opacity(0.88), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
         .accessibilityElement(children: .contain)
@@ -232,7 +232,7 @@ extension TouchLayoutEditorView {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(ShellPalette.surface.opacity(0.84), in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 1))
+            .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
             .padding(.horizontal, 14)
             .padding(.bottom, 6)
         }
@@ -242,7 +242,7 @@ extension TouchLayoutEditorView {
 
     private var dividerHairline: some View {
         Rectangle()
-            .fill(.white.opacity(0.16))
+            .fill(ShellPalette.primaryText.opacity(0.16))
             .frame(width: 1, height: 18)
     }
 
@@ -250,7 +250,7 @@ extension TouchLayoutEditorView {
         HStack(spacing: 8) {
             Text(label)
                 .shellText(12, .medium, relativeTo: .caption)
-                .foregroundStyle(.white.opacity(0.72))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.72))
                 .frame(minWidth: 68, alignment: .leading)
                 .lineLimit(1)
             Spacer(minLength: 4)
@@ -274,7 +274,7 @@ extension TouchLayoutEditorView {
             }
         }
         .padding(3)
-        .background(.white.opacity(0.08), in: Capsule())
+        .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
     }
 
     private var sizeSegmentedPills: some View {
@@ -297,7 +297,7 @@ extension TouchLayoutEditorView {
             }
         }
         .padding(3)
-        .background(.white.opacity(0.08), in: Capsule())
+        .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
     }
 
     private var stickSegmentedPills: some View {
@@ -320,7 +320,7 @@ extension TouchLayoutEditorView {
             }
         }
         .padding(3)
-        .background(.white.opacity(0.08), in: Capsule())
+        .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
     }
 
     private func dockPillButton(title: String, selected: Bool, id: String, target: String, action: @escaping () -> Void) -> some View {
@@ -332,12 +332,12 @@ extension TouchLayoutEditorView {
         } label: {
             Text(title)
                 .font(.system(size: 12, weight: selected ? .semibold : .medium))
-                .foregroundStyle(selected ? .black : .white.opacity(0.82))
+                .foregroundStyle(selected ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.82))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
                 .background {
                     if selected {
-                        Capsule().fill(ShellPalette.cream)
+                        Capsule().fill(ShellPalette.controlTint)
                     }
                 }
                 .contentShape(Capsule())
@@ -362,8 +362,8 @@ extension TouchLayoutEditorView {
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .foregroundStyle(enabled ? DeleteStyle.red : .white.opacity(0.32))
-            .background((enabled ? DeleteStyle.red.opacity(0.16) : .white.opacity(0.06)), in: Capsule())
+            .foregroundStyle(enabled ? DeleteStyle.red : ShellPalette.primaryText.opacity(0.32))
+            .background((enabled ? DeleteStyle.red.opacity(0.16) : ShellPalette.primaryText.opacity(0.06)), in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(!enabled)

@@ -185,10 +185,10 @@ public struct CheatsSheetView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(ShellStrings.text("Crash guard disabled cheats"))
                         .shellType(ShellType.cardTitle)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                     Text(detailText)
                         .shellType(ShellType.note)
-                        .foregroundStyle(.white.opacity(0.78))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.78))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -215,10 +215,10 @@ public struct CheatsSheetView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(ShellStrings.text("Build ID"))
                         .shellType(ShellType.sectionCaps)
-                        .foregroundStyle(ShellPalette.cream.opacity(0.72))
+                        .foregroundStyle(ShellPalette.controlTint.opacity(0.72))
                     Text(snapshot.buildID ?? ShellStrings.text("Unknown"))
                         .font(.system(size: 15, weight: .semibold, design: snapshot.buildID == nil ? .default : .monospaced))
-                        .foregroundStyle(snapshot.buildID == nil ? Color.white.opacity(0.55) : Color.white)
+                        .foregroundStyle(snapshot.buildID == nil ? ShellPalette.primaryText.opacity(0.55) : ShellPalette.primaryText)
                         .accessibilityIdentifier("cheats.buildID")
                 }
                 Spacer(minLength: 8)
@@ -229,11 +229,11 @@ public struct CheatsSheetView: View {
                         .accessibilityHidden(true)
                     Text(ShellStrings.text("30s crash guard"))
                         .shellText(12, .semibold, relativeTo: .caption)
-                        .foregroundStyle(.white.opacity(0.82))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.82))
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .background(.white.opacity(0.08), in: Capsule())
+                .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
             }
 
             Rectangle().fill(ShellPalette.hairline).frame(height: 1)
@@ -351,7 +351,7 @@ public struct CheatsSheetView: View {
                 .accessibilityHidden(true)
             Text(text)
                 .shellType(ShellType.note)
-                .foregroundStyle(.white.opacity(0.9))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
@@ -379,7 +379,7 @@ public struct CheatsSheetView: View {
                     .accessibilityHidden(true)
                 Text((needsBake > 0 || unsafeCount > 0) ? ShellStrings.text("iOS compatibility summary") : ShellStrings.text("All cheats ready on iPhone"))
                     .shellType(ShellType.cardTitle)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ShellPalette.primaryText)
             }
 
             CheatsTagFlowLayout(spacing: 8) {
@@ -423,7 +423,7 @@ public struct CheatsSheetView: View {
             if needsBake > 0 {
                 Text(ShellStrings.text("\(readyCount) cheats are ready right now on iPhone. \(needsBake) code cheats need one fast bake on the desktop builder before they can be switched on here."))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.84))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.84))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("cheats.triageNeedsBakeText")
 
@@ -441,13 +441,13 @@ public struct CheatsSheetView: View {
             } else if unsafeCount > 0 {
                 Text(ShellStrings.text("\(unsafeCount) cheats were blocked by static safety checks and stay disabled on iPhone."))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.84))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.84))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("cheats.triageUnsafeText")
             } else {
                 Text(ShellStrings.text("Every cheat in this file can be toggled directly on iPhone and applies the next time you launch the game."))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.84))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.84))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("cheats.triageReadyText")
             }
@@ -467,7 +467,7 @@ public struct CheatsSheetView: View {
                 .accessibilityHidden(true)
             Text(label)
                 .shellText(12, .semibold, relativeTo: .caption)
-                .foregroundStyle(.white.opacity(0.92))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
@@ -479,7 +479,7 @@ public struct CheatsSheetView: View {
         VStack(alignment: .center, spacing: 12) {
             Image(systemName: "doc.text.magnifyingglass")
                 .font(.system(size: 30, weight: .light))
-                .foregroundStyle(ShellPalette.cream.opacity(0.72))
+                .foregroundStyle(ShellPalette.controlTint.opacity(0.72))
                 .accessibilityHidden(true)
             Text(ShellStrings.text("No cheats imported yet"))
                 .shellType(ShellType.cardTitle)
@@ -516,7 +516,7 @@ public struct CheatsSheetView: View {
                 if startsSection {
                     Text(entry.section.uppercased())
                         .shellType(ShellType.sectionCaps)
-                        .foregroundStyle(ShellPalette.cream.opacity(0.72))
+                        .foregroundStyle(ShellPalette.controlTint.opacity(0.72))
                         .padding(.top, index == 0 ? 0 : 14)
                         .padding(.bottom, 6)
                         .accessibilityIdentifier("cheats.section.\(entry.section)")
@@ -549,7 +549,7 @@ public struct CheatsSheetView: View {
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
-                        .background(.white.opacity(0.08), in: Capsule())
+                        .background(ShellPalette.primaryText.opacity(0.08), in: Capsule())
                 }
             }
             .padding(.vertical, 4)
@@ -637,7 +637,7 @@ public struct CheatsSheetView: View {
         return VStack(alignment: .leading, spacing: 5) {
             Text(entry.name)
                 .shellType(ShellType.settingLabel)
-                .foregroundStyle(.white)
+                .foregroundStyle(ShellPalette.primaryText)
                 .fixedSize(horizontal: false, vertical: true)
 
             if showCapability || entry.isUnsafeCode || showFixedAddress || triggerCombo != nil {
@@ -681,11 +681,11 @@ public struct CheatsSheetView: View {
                         HStack(spacing: 4) {
                             Image(systemName: "gamecontroller.fill")
                                 .font(.system(size: 10, weight: .semibold))
-                                .foregroundStyle(ShellPalette.cream)
+                                .foregroundStyle(ShellPalette.controlTint)
                                 .accessibilityHidden(true)
                             Text(ShellStrings.text("Hold \(combo)"))
                                 .shellText(11.5, .semibold, relativeTo: .caption)
-                                .foregroundStyle(ShellPalette.cream)
+                                .foregroundStyle(ShellPalette.controlTint)
                         }
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)

@@ -15,13 +15,13 @@ struct CheatsFetchStatusCard: View {
                     .accessibilityHidden(true)
                 Text(style.title)
                     .shellType(ShellType.cardTitle)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ShellPalette.primaryText)
                     .accessibilityIdentifier("cheats.fetchTitle")
                 Spacer(minLength: 8)
                 if receipt.entryCount > 0 && (receipt.isFoundStatus || receipt.status == "preserved_user") {
                     Text(ShellStrings.text("\(receipt.entryCount) entries"))
                         .shellText(11.5, .semibold, relativeTo: .caption)
-                        .foregroundStyle(.white.opacity(0.9))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.9))
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
                         .background(ShellPalette.surface, in: Capsule())
@@ -32,14 +32,14 @@ struct CheatsFetchStatusCard: View {
             if !receipt.sources.isEmpty {
                 Text(ShellStrings.text("Source: \(receipt.sources.joined(separator: ", "))"))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             if let hint = style.hint {
                 Text(hint)
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.75))
                     .fixedSize(horizontal: false, vertical: true)
             }
 

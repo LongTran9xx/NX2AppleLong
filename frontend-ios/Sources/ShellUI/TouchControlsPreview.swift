@@ -58,7 +58,7 @@ struct TouchPadPreviewGeometry: Equatable {
 /// The line under the preview: what the touch controls rows apply to.
 struct TouchControlsNote: View {
     var body: some View {
-        Text(ShellSettingsRows.touchNote).shellType(ShellType.note).foregroundStyle(.white.opacity(0.62))
+        Text(ShellSettingsRows.touchNote).shellType(ShellType.note).foregroundStyle(ShellPalette.primaryText.opacity(0.62))
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -80,14 +80,14 @@ struct TouchControlsPreview: View {
             if geometry.stick != home {
                 let r = geometry.geo.stickR
                 context.stroke(Path(ellipseIn: CGRect(x: home.x - r, y: home.y - r, width: 2 * r, height: 2 * r)),
-                               with: .color(ShellPalette.cream.opacity(0.45)), style: StrokeStyle(lineWidth: 2, dash: [7, 6]))
+                               with: .color(ShellPalette.controlTint.opacity(0.45)), style: StrokeStyle(lineWidth: 2, dash: [7, 6]))
             }
             for shape in geometry.shapes { PadDrawing.draw(shape, in: &context) }
         }
         .aspectRatio(TouchPadPreviewGeometry.screen.width / TouchPadPreviewGeometry.screen.height, contentMode: .fit)
         .background(PadDrawing.backdrop)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 3))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 3))
         .animation(.smooth(duration: 0.2), value: size + stick + layout.encoded)
         .accessibilityElement()
         .accessibilityLabel(ShellStrings.text("Preview of the touch controls"))
@@ -98,7 +98,7 @@ struct TouchControlsPreview: View {
 /// How the gamepad's controls look, for the previews: white keys of low opacity, a thin line, the labels.
 enum PadDrawing {
     struct Style {
-        var fill = Color.white.opacity(0.14), line = Color.white.opacity(0.38), text = Color.white.opacity(0.6), ring = Color.white.opacity(0.06)
+        var fill = ShellPalette.primaryText.opacity(0.14), line = ShellPalette.primaryText.opacity(0.38), text = ShellPalette.primaryText.opacity(0.6), ring = ShellPalette.primaryText.opacity(0.06)
         var lineWidth: CGFloat = 1.5
     }
     static let backdrop = LinearGradient(colors: [Color(red: 0.20, green: 0.24, blue: 0.30), Color(red: 0.11, green: 0.13, blue: 0.12)],
@@ -209,7 +209,7 @@ struct TouchOrientationOverviewCards: View {
                 HStack(spacing: 6) {
                     Text(verbatim: title)
                         .shellText(13, .semibold, relativeTo: .subheadline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                     if customized {
                         Circle()
                             .fill(ShellPalette.ready)
@@ -229,10 +229,10 @@ struct TouchOrientationOverviewCards: View {
                     .frame(maxWidth: .infinity)
                     .background(PadDrawing.backdrop)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(ShellPalette.primaryText.opacity(0.14), lineWidth: 1))
                 Text(verbatim: summaryText(for: cfg))
                     .shellText(11, .regular, relativeTo: .caption)
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.68))
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
             }
@@ -257,13 +257,13 @@ struct TouchOrientationOverviewCards: View {
             context.translateBy(x: dx, y: dy)
             context.scaleBy(x: k, y: k)
             let frameRect = CGRect(origin: .zero, size: screen.size)
-            context.stroke(Path(roundedRect: frameRect, cornerRadius: 16), with: .color(.white.opacity(0.16)), lineWidth: 1.5 / max(k, 0.01))
+            context.stroke(Path(roundedRect: frameRect, cornerRadius: 16), with: .color(ShellPalette.primaryText.opacity(0.16)), lineWidth: 1.5 / max(k, 0.01))
             if portrait {
                 let slot = preview.geo.region.gameClip
-                context.fill(Path(roundedRect: slot, cornerRadius: 8), with: .color(.white.opacity(0.08)))
-                context.stroke(Path(roundedRect: slot, cornerRadius: 8), with: .color(ShellPalette.cream.opacity(0.32)), lineWidth: 1 / max(k, 0.01))
+                context.fill(Path(roundedRect: slot, cornerRadius: 8), with: .color(ShellPalette.primaryText.opacity(0.08)))
+                context.stroke(Path(roundedRect: slot, cornerRadius: 8), with: .color(ShellPalette.controlTint.opacity(0.32)), lineWidth: 1 / max(k, 0.01))
             }
-            let style = PadDrawing.Style(fill: .white.opacity(0.22), line: .white.opacity(0.55), text: .white.opacity(0.75), ring: .white.opacity(0.1), lineWidth: 1.2 / max(k, 0.01))
+            let style = PadDrawing.Style(fill: ShellPalette.primaryText.opacity(0.22), line: ShellPalette.primaryText.opacity(0.55), text: ShellPalette.primaryText.opacity(0.75), ring: ShellPalette.primaryText.opacity(0.1), lineWidth: 1.2 / max(k, 0.01))
             for shape in preview.shapes { PadDrawing.draw(shape, in: &context, style: style) }
         }
     }

@@ -92,8 +92,8 @@ public struct CheatsOnlinePreviewSheet: View {
         .onPreferenceChange(FocusTargets.self) { values in
             targets.values = values.filter { $0.frame.width > 1 }
         }
-        .tint(ShellPalette.cream)
-        .preferredColorScheme(.dark)
+        .tint(ShellPalette.controlTint)
+        .preferredColorScheme(ShellPalette.colorScheme)
         .interactiveDismissDisabled(applying)
         .modifier(ShellKeyboardNavigation(active: !applying) { action in
             handleKeyOrPad(action)
@@ -107,16 +107,16 @@ public struct CheatsOnlinePreviewSheet: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "arrow.triangle.branch")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(ShellPalette.cream)
+                    .foregroundStyle(ShellPalette.controlTint)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(ShellStrings.text("Local \(preview.localCount) vs Online \(preview.onlineCount)"))
                         .shellType(ShellType.cardTitle)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ShellPalette.primaryText)
                         .accessibilityIdentifier("cheats.preview.summary")
                     Text(ShellStrings.text("Your \(preview.fileName) has local edits or was imported manually. Choose how to apply the online version."))
                         .shellType(ShellType.note)
-                        .foregroundStyle(.white.opacity(0.76))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.76))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -124,7 +124,7 @@ public struct CheatsOnlinePreviewSheet: View {
             if !preview.sources.isEmpty {
                 Text(ShellStrings.text("Source: \(preview.sources.joined(separator: ", "))"))
                     .shellType(ShellType.note)
-                    .foregroundStyle(.white.opacity(0.72))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.72))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -161,7 +161,7 @@ public struct CheatsOnlinePreviewSheet: View {
                 .accessibilityHidden(true)
             Text(label)
                 .shellText(12, .semibold, relativeTo: .caption)
-                .foregroundStyle(.white.opacity(0.92))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
@@ -178,7 +178,7 @@ public struct CheatsOnlinePreviewSheet: View {
                 .accessibilityHidden(true)
             Text(text)
                 .shellType(ShellType.note)
-                .foregroundStyle(.white.opacity(0.92))
+                .foregroundStyle(ShellPalette.primaryText.opacity(0.92))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(12)
@@ -224,7 +224,7 @@ public struct CheatsOnlinePreviewSheet: View {
         Button(action: action) {
             Text(title)
                 .shellText(13.5, .semibold, relativeTo: .subheadline)
-                .foregroundStyle(selected ? .black : .white.opacity(0.84))
+                .foregroundStyle(selected ? ShellPalette.buttonText : ShellPalette.primaryText.opacity(0.84))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .background(selected ? ShellPalette.cream : .clear, in: RoundedRectangle(cornerRadius: 9))
@@ -258,7 +258,7 @@ public struct CheatsOnlinePreviewSheet: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(entry.name)
                             .shellType(ShellType.settingLabel)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ShellPalette.primaryText)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
 
@@ -267,7 +267,7 @@ public struct CheatsOnlinePreviewSheet: View {
                             if entry.isMaster {
                                 Text(ShellStrings.text("Master"))
                                     .shellText(11, .semibold, relativeTo: .caption)
-                                    .foregroundStyle(ShellPalette.cream)
+                                    .foregroundStyle(ShellPalette.controlTint)
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 3)
                                     .background(ShellPalette.cream.opacity(0.14), in: Capsule())
@@ -295,7 +295,7 @@ public struct CheatsOnlinePreviewSheet: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     Text(verbatim: codeText)
                         .font(.system(size: 12, weight: .regular, design: .monospaced))
-                        .foregroundStyle(.white.opacity(0.86))
+                        .foregroundStyle(ShellPalette.primaryText.opacity(0.86))
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityIdentifier("cheats.preview.entryCode.\(entry.id)")
@@ -313,7 +313,7 @@ public struct CheatsOnlinePreviewSheet: View {
         let label = isAdded ? ShellStrings.text("New") : ShellStrings.text("Same name")
         return Text(label)
             .shellText(11, .semibold, relativeTo: .caption)
-            .foregroundStyle(isAdded ? ShellPalette.ready : .white.opacity(0.75))
+            .foregroundStyle(isAdded ? ShellPalette.ready : ShellPalette.primaryText.opacity(0.75))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(color.opacity(0.16), in: Capsule())
@@ -361,7 +361,7 @@ public struct CheatsOnlinePreviewSheet: View {
             ScrollView(.horizontal, showsIndicators: true) {
                 Text(verbatim: preview.onlineText)
                     .font(.system(size: 12.5, weight: .regular, design: .monospaced))
-                    .foregroundStyle(.white.opacity(0.9))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.9))
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("cheats.preview.rawText")
@@ -425,7 +425,7 @@ public struct CheatsOnlinePreviewSheet: View {
         } label: {
             HStack(spacing: 6) {
                 if applying {
-                    ProgressView().controlSize(.small).tint(.black)
+                    ProgressView().controlSize(.small).tint(ShellPalette.buttonText)
                 }
                 Text(ShellStrings.text("Merge new (+\(preview.addedCount))"))
                     .lineLimit(1)

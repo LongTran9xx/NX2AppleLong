@@ -76,8 +76,8 @@ public struct CoverCropView: View {
                 bottomBar
             }
         }
-        .foregroundStyle(.white)
-        .preferredColorScheme(.dark)
+        .foregroundStyle(ShellPalette.primaryText)
+        .preferredColorScheme(ShellPalette.colorScheme)
         #if canImport(PhotosUI)
         .photosPicker(isPresented: $repickPresented, selection: $repickItem, matching: .images, photoLibrary: .shared())
         .onChange(of: repickItem) { _, item in
@@ -108,7 +108,7 @@ public struct CoverCropView: View {
             if !gameTitle.isEmpty {
                 Text(gameTitle)
                     .shellText(13, .medium, relativeTo: .footnote)
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(ShellPalette.primaryText.opacity(0.68))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -116,7 +116,7 @@ public struct CoverCropView: View {
                  ? ShellStrings.text("This image could not be opened. Choose a different photo.")
                  : ShellStrings.text("Drag and pinch to fit 16:9. Double-tap to reset."))
                 .shellText(compactHeight ? 12 : 12.5, .regular, relativeTo: .footnote)
-                .foregroundStyle(loadError ? ShellPalette.attention : .white.opacity(0.65))
+                .foregroundStyle(loadError ? ShellPalette.attention : ShellPalette.primaryText.opacity(0.65))
                 .lineLimit(compactHeight ? 1 : 2)
                 .minimumScaleFactor(0.8)
                 .multilineTextAlignment(.center)
@@ -234,8 +234,8 @@ public struct CoverCropView: View {
                     .minimumScaleFactor(0.8)
                     .padding(.horizontal, compactHeight ? 14 : 16)
                     .frame(minHeight: 44)
-                    .background(.white.opacity(0.10), in: Capsule())
-                    .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+                    .background(ShellPalette.primaryText.opacity(0.10), in: Capsule())
+                    .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.14)))
             }
             .buttonStyle(.plain)
             .disabled(exporting)
@@ -255,8 +255,8 @@ public struct CoverCropView: View {
                         .minimumScaleFactor(0.8)
                         .padding(.horizontal, compactHeight ? 14 : 16)
                         .frame(minHeight: 44)
-                        .background(.white.opacity(0.10), in: Capsule())
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+                        .background(ShellPalette.primaryText.opacity(0.10), in: Capsule())
+                        .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.14)))
                 }
                 .buttonStyle(.plain)
                 .disabled(exporting)
@@ -273,7 +273,7 @@ public struct CoverCropView: View {
                 HStack(spacing: 8) {
                     if exporting {
                         ProgressView()
-                            .tint(.black)
+                            .tint(ShellPalette.buttonText)
                             .scaleEffect(0.85)
                     }
                     Text(ShellStrings.text("Done"))
@@ -281,7 +281,7 @@ public struct CoverCropView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
-                .foregroundStyle(.black)
+                .foregroundStyle(ShellPalette.buttonText)
                 .padding(.horizontal, compactHeight ? 18 : 22)
                 .frame(minHeight: 44)
                 .background(ShellPalette.cream, in: Capsule())
@@ -296,7 +296,7 @@ public struct CoverCropView: View {
         .padding(.vertical, compactHeight ? 8 : 16)
         .background(
             LinearGradient(
-                colors: [.black.opacity(0), .black.opacity(0.85)],
+                colors: [ShellPalette.artScrim.opacity(0), ShellPalette.artScrim.opacity(0.85)],
                 startPoint: .top,
                 endPoint: .bottom
             )
@@ -415,13 +415,13 @@ private struct CropMaskOverlay: View {
                         path.addLine(to: CGPoint(x: frame.width, y: y))
                     }
                 }
-                .stroke(Color.white.opacity(0.28), lineWidth: 0.75)
+                .stroke(ShellPalette.primaryText.opacity(0.28), lineWidth: 0.75)
                 .frame(width: frame.width, height: frame.height)
                 .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
                 .position(x: frame.midX, y: frame.midY)
 
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.88), lineWidth: 1.5)
+                    .strokeBorder(ShellPalette.primaryText.opacity(0.88), lineWidth: 1.5)
                     .frame(width: frame.width, height: frame.height)
                     .position(x: frame.midX, y: frame.midY)
             }
