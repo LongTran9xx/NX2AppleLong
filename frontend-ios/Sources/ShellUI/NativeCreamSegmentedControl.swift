@@ -15,6 +15,18 @@ struct NativeCreamSegmentedControl: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.shellIgnoresPress) private var ignoresPress
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
+
+    private var usesDetailPalette: Bool { gameDetailThemeScope && GameDetailPalette.theme != .nx2apple }
+    private var accentColor: Color { usesDetailPalette ? GameDetailPalette.accent : ShellPalette.controlTint }
+    private var selectedTextColor: Color { usesDetailPalette ? GameDetailPalette.selectedControlText : ShellPalette.buttonText }
+    private var normalTextColor: Color { usesDetailPalette ? GameDetailPalette.secondaryText : ShellPalette.secondaryText }
+    private var highlightedTextColor: Color { usesDetailPalette ? GameDetailPalette.primaryText : ShellPalette.primaryText }
+    private var disabledTextColor: Color { usesDetailPalette ? GameDetailPalette.secondaryText.opacity(0.45) : ShellPalette.tertiaryText }
+    private var selectedDisabledTextColor: Color {
+        usesDetailPalette ? GameDetailPalette.selectedControlText.opacity(0.65) : ShellPalette.buttonText.opacity(0.65)
+    }
+    private var lightMode: Bool { usesDetailPalette ? GameDetailPalette.colorScheme == .light : ShellPalette.colorScheme == .light }
 
     var body: some View {
         if inline {
@@ -36,6 +48,13 @@ struct NativeCreamSegmentedControl: View {
             accessibilityLabel: accessibilityLabel,
             accessibilityIdentifier: accessibilityIdentifier,
             isEnabled: isEnabled,
+            accentColor: accentColor,
+            selectedTextColor: selectedTextColor,
+            normalTextColor: normalTextColor,
+            highlightedTextColor: highlightedTextColor,
+            disabledTextColor: disabledTextColor,
+            selectedDisabledTextColor: selectedDisabledTextColor,
+            lightMode: lightMode,
             ignoresPress: ignoresPress,
             change: change
         )
@@ -50,7 +69,7 @@ struct NativeCreamSegmentedControl: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .tint(ShellPalette.controlTint)
+        .tint(accentColor)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityIdentifier(accessibilityIdentifier)
         #endif
@@ -85,15 +104,24 @@ enum NativeCreamSegmentedAppearance {
         options.firstIndex(where: { $0.id == value }) ?? UISegmentedControl.noSegment
     }
 
-    static func configureColors(_ control: UISegmentedControl) {
-        control.overrideUserInterfaceStyle = ShellPalette.colorScheme == .light ? .light : .dark
-        control.selectedSegmentTintColor = UIColor(ShellPalette.controlTint)
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.secondaryText)], for: .normal)
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.primaryText)], for: .highlighted)
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText)], for: .selected)
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText)], for: [.selected, .highlighted])
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.tertiaryText)], for: .disabled)
-        control.setTitleTextAttributes([.foregroundColor: UIColor(ShellPalette.buttonText.opacity(0.65))], for: [.selected, .disabled])
+    static func configureColors(
+        _ control: UISegmentedControl,
+        accent: UIColor,
+        selectedText: UIColor,
+        normalText: UIColor,
+        highlightedText: UIColor,
+        disabledText: UIColor,
+        selectedDisabledText: UIColor,
+        lightMode: Bool
+    ) {
+        control.overrideUserInterfaceStyle = lightMode ? .light : .dark
+        control.selectedSegmentTintColor = accent
+        control.setTitleTextAttributes([.foregroundColor: normalText], for: .normal)
+        control.setTitleTextAttributes([.foregroundColor: highlightedText], for: .highlighted)
+        control.setTitleTextAttributes([.foregroundColor: selectedText], for: .selected)
+        control.setTitleTextAttributes([.foregroundColor: selectedText], for: [.selected, .highlighted])
+        control.setTitleTextAttributes([.foregroundColor: disabledText], for: .disabled)
+        control.setTitleTextAttributes([.foregroundColor: selectedDisabledText], for: [.selected, .disabled])
     }
 
     /// Applies option titles only when they change, and updates `selectedSegmentIndex` only when it differs from
@@ -176,6 +204,13 @@ private struct NativeCreamSegmentedRepresentable: UIViewRepresentable {
     let accessibilityLabel: String
     let accessibilityIdentifier: String
     let isEnabled: Bool
+    let accentColor: Color
+    let selectedTextColor: Color
+    let normalTextColor: Color
+    let highlightedTextColor: Color
+    let disabledTextColor: Color
+    let selectedDisabledTextColor: Color
+    let lightMode: Bool
     let ignoresPress: () -> Bool
     let change: (String) -> Void
 
@@ -187,7 +222,7 @@ private struct NativeCreamSegmentedRepresentable: UIViewRepresentable {
         let control = UISegmentedControl()
         control.setContentHuggingPriority(.required, for: .horizontal)
         control.setContentCompressionResistancePriority(.required, for: .horizontal)
-        NativeCreamSegmentedAppearance.configureColors(control)
+        configureColors(control)
         NativeCreamSegmentedAppearance.synchronize(
             control,
             options: options,
@@ -207,6 +242,7 @@ private struct NativeCreamSegmentedRepresentable: UIViewRepresentable {
         context.coordinator.value = value
         context.coordinator.ignoresPress = ignoresPress
         context.coordinator.change = change
+        configureColors(control)
         NativeCreamSegmentedAppearance.synchronize(
             control,
             options: options,
@@ -226,6 +262,19 @@ private struct NativeCreamSegmentedRepresentable: UIViewRepresentable {
             proposal: proposal,
             intrinsicSize: effective,
             inline: inline
+        )
+    }
+
+    private func configureColors(_ control: UISegmentedControl) {
+        NativeCreamSegmentedAppearance.configureColors(
+            control,
+            accent: UIColor(accentColor),
+            selectedText: UIColor(selectedTextColor),
+            normalText: UIColor(normalTextColor),
+            highlightedText: UIColor(highlightedTextColor),
+            disabledText: UIColor(disabledTextColor),
+            selectedDisabledText: UIColor(selectedDisabledTextColor),
+            lightMode: lightMode
         )
     }
 

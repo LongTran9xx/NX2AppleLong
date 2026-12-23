@@ -530,6 +530,11 @@ public struct LibraryView: View {
                 .formStyle(.grouped)
                 .contentMargins(.top, 0, for: .scrollContent)
                 .scrollContentBackground(.hidden)
+                .environment(\.gameDetailThemeScope, true)
+                .environment(\.colorScheme, GameDetailPalette.colorScheme)
+                .tint(GameDetailPalette.accent)
+                .background(GameDetailPalette.background)
+                .preferredColorScheme(GameDetailPalette.colorScheme)
                 .onScrollGeometryChange(for: Bool.self) {
                     settingsHeroHeight == 0 || $0.contentOffset.y + $0.contentInsets.top < settingsHeroHeight
                 } action: { _, visible in settingsHeroVisible = visible }
@@ -574,10 +579,17 @@ public struct LibraryView: View {
         }
         if settingsOpen, !controllersOpen, !shellSettingsOpen, !activityLogOpen, !playersOpen, let selected {
             ToolbarItem(placement: .primaryAction) {
-                toolbarButton(selected.game.state.actionTitle, selected.game.state.actionSymbol, "state.action", "set.play") { primary(selected, fromSettings: true) }
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(ShellButtonStyle(prominent: true))
-                    .disabled(selected.game.state.isJoining)
+                if GameDetailPalette.theme == .nx2apple {
+                    toolbarButton(selected.game.state.actionTitle, selected.game.state.actionSymbol, "state.action", "set.play") { primary(selected, fromSettings: true) }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(ShellButtonStyle(prominent: true))
+                        .disabled(selected.game.state.isJoining)
+                } else {
+                    toolbarButton(selected.game.state.actionTitle, selected.game.state.actionSymbol, "state.action", "set.play") { primary(selected, fromSettings: true) }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(GameDetailActionButtonStyle(prominent: true, fills: false))
+                        .disabled(selected.game.state.isJoining)
+                }
             }
         }
     }

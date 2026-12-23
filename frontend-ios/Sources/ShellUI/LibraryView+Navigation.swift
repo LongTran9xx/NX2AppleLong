@@ -60,8 +60,14 @@ extension LibraryView {
                 }
         }
         .background {
-            if settingsOpen, let selected { CoverFlowBackdrop(game: selected.game) }
+            if settingsOpen && secondaryMenuRoute == nil {
+                GameDetailPalette.background.ignoresSafeArea()
+            } else if settingsOpen, let selected {
+                CoverFlowBackdrop(game: selected.game)
+            }
         }
+        .tint(settingsOpen && secondaryMenuRoute == nil ? GameDetailPalette.accent : ShellPalette.cream)
+        .preferredColorScheme(settingsOpen && secondaryMenuRoute == nil ? GameDetailPalette.colorScheme : .dark)
         #if os(iOS)
         .toolbarBackground(settingsOpen ? .hidden : .automatic, for: .navigationBar)
         #endif

@@ -10,6 +10,7 @@ struct GameLaunchActions: View {
     var alignment: Alignment = .leading
     var transitionDuration: Double = 0.3
     @State private var divisionInsets = EdgeInsets()
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     /// Supplied when the parent coordinates actions across its adaptive layouts.
     var glassNamespace: Namespace.ID? = nil
     @Namespace private var localGlassNamespace
@@ -37,24 +38,43 @@ struct GameLaunchActions: View {
     private func buttons(in namespace: Namespace.ID) -> some View {
         let joining = game.state.isJoining
         return HStack(spacing: 12) {
-            Button(action: primary) {
-                Label(game.state.actionTitle, systemImage: game.state.actionSymbol)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.78)
-                    .contentTransition(.opacity)
-                    .padding(.horizontal, expands ? 0 : 14)
-                    .frame(maxWidth: expands ? .infinity : nil, minHeight: 26)
-                    .foregroundStyle(ShellPalette.buttonText)
+            if gameDetailThemeScope && GameDetailPalette.theme != .nx2apple {
+                Button(action: primary) {
+                    Label(game.state.actionTitle, systemImage: game.state.actionSymbol)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.78)
+                        .contentTransition(.opacity)
+                        .padding(.horizontal, expands ? 0 : 14)
+                        .frame(maxWidth: expands ? .infinity : nil, minHeight: 26)
+                }
+                .buttonStyle(GameDetailActionButtonStyle(prominent: true, fills: expands))
+                .controlSize(.large)
+                .disabled(joining)
+                .glassEffectID("primary", in: namespace)
+                .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
+                .accessibilityLabel(game.state.actionTitle + ", " + game.title)
+                .accessibilityIdentifier("state.action")
+                .shellTarget(focusPrefix + "play", enabled: !joining, radius: ShellFocusTarget.capsule, action: primary)
+            } else {
+                Button(action: primary) {
+                    Label(game.state.actionTitle, systemImage: game.state.actionSymbol)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.78)
+                        .contentTransition(.opacity)
+                        .padding(.horizontal, expands ? 0 : 14)
+                        .frame(maxWidth: expands ? .infinity : nil, minHeight: 26)
+                        .foregroundStyle(ShellPalette.buttonText)
+                }
+                .buttonStyle(.glassProminent)
+                .tint(ShellPalette.controlTint)
+                .controlSize(.large)
+                .disabled(joining)
+                .glassEffectID("primary", in: namespace)
+                .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
+                .accessibilityLabel(game.state.actionTitle + ", " + game.title)
+                .accessibilityIdentifier("state.action")
+                .shellTarget(focusPrefix + "play", enabled: !joining, radius: ShellFocusTarget.capsule, action: primary)
             }
-            .buttonStyle(.glassProminent)
-            .tint(ShellPalette.controlTint)
-            .controlSize(.large)
-            .disabled(joining)
-            .glassEffectID("primary", in: namespace)
-            .glassEffectTransition(reduceMotion ? .identity : .matchedGeometry)
-            .accessibilityLabel(game.state.actionTitle + ", " + game.title)
-            .accessibilityIdentifier("state.action")
-            .shellTarget(focusPrefix + "play", enabled: !joining, radius: ShellFocusTarget.capsule, action: primary)
             if let settings {
                 Button(action: settings) {
                     Label(ShellStrings.text("Game settings"), systemImage: "slider.horizontal.3")

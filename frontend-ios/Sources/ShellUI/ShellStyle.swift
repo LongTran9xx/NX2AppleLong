@@ -155,6 +155,192 @@ public enum ShellPalette {
     }
 }
 
+/// Detail-screen tokens keep the PDF review palette separate from the launcher-wide theme treatment.
+enum GameDetailPalette {
+    static var theme: ShellTheme { ShellSettingsStore.current.launcherTheme }
+
+    static var background: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.background
+        case .cyberpunk: rgb(0x070412)
+        case .nintendoSwitch: rgb(0xECECEC)
+        }
+    }
+
+    static var surface: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.surface
+        case .cyberpunk: rgb(0x180E30)
+        case .nintendoSwitch: rgb(0xFFFFFF)
+        }
+    }
+
+    static var primaryText: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.primaryText
+        case .cyberpunk: rgb(0xFFFFFF)
+        case .nintendoSwitch: rgb(0x28282D)
+        }
+    }
+
+    static var secondaryText: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.secondaryText
+        case .cyberpunk: rgb(0xBEB4DC)
+        case .nintendoSwitch: rgb(0x5F5F64)
+        }
+    }
+
+    static var accent: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.controlTint
+        case .cyberpunk: rgb(0x00F0FF)
+        case .nintendoSwitch: rgb(0x00B4DC)
+        }
+    }
+
+    static var danger: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.attention
+        case .cyberpunk: rgb(0xFF238C)
+        case .nintendoSwitch: rgb(0xFF4554)
+        }
+    }
+
+    static var primaryAction: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.cream
+        case .cyberpunk: rgb(0xFCEE0A)
+        case .nintendoSwitch: rgb(0xFF4554)
+        }
+    }
+
+    static var primaryActionText: Color { theme == .nintendoSwitch ? .white : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
+    static var selectedControlText: Color { theme == .nintendoSwitch ? rgb(0x28282D) : theme == .cyberpunk ? rgb(0x070412) : ShellPalette.buttonText }
+    static var hairline: Color {
+        switch theme {
+        case .nx2apple: ShellPalette.cardBorder
+        case .cyberpunk: rgb(0x00F0FF).opacity(0.75)
+        case .nintendoSwitch: rgb(0x00B4DC).opacity(0.56)
+        }
+    }
+    static var colorScheme: ColorScheme { theme == .nintendoSwitch ? .light : .dark }
+    static var shadow: Color { theme == .cyberpunk ? rgb(0x00F0FF).opacity(0.26) : .clear }
+    static var controlTrack: Color { theme == .cyberpunk ? rgb(0xBEB4DC).opacity(0.28) : rgb(0x5F5F64).opacity(0.25) }
+
+    private static func rgb(_ value: UInt32) -> Color {
+        Color(red: Double((value >> 16) & 0xff) / 255,
+              green: Double((value >> 8) & 0xff) / 255,
+              blue: Double(value & 0xff) / 255)
+    }
+}
+
+/// Cyberpunk cards cut the top-left and bottom-right corners; Switch cards keep the PDF's 15 pt radius.
+struct GameDetailCardShape: Shape {
+    var theme: ShellTheme = GameDetailPalette.theme
+
+    func path(in rect: CGRect) -> Path {
+        if theme == .nintendoSwitch {
+            return RoundedRectangle(cornerRadius: 15, style: .continuous).path(in: rect)
+        }
+        if theme != .cyberpunk {
+            return RoundedRectangle(cornerRadius: 16, style: .continuous).path(in: rect)
+        }
+        let cut = min(11, min(rect.width, rect.height) * 0.22)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX + cut, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - cut))
+        path.addLine(to: CGPoint(x: rect.maxX - cut, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + cut))
+        path.closeSubpath()
+        return path
+    }
+}
+
+struct GameDetailCardStyle: ViewModifier {
+    var padding: CGFloat = 16
+    var accent: Color = GameDetailPalette.accent
+
+    func body(content: Content) -> some View {
+        let shape = GameDetailCardShape()
+        let stroke = GameDetailPalette.theme == .nx2apple ? ShellPalette.cardBorder : accent
+        content
+            .padding(padding)
+            .background(shape.fill(GameDetailPalette.surface))
+            .overlay(shape.stroke(stroke, lineWidth: GameDetailPalette.theme == .cyberpunk ? 1.5 : 1.1))
+            .shadow(color: GameDetailPalette.shadow, radius: GameDetailPalette.theme == .cyberpunk ? 7 : 0)
+    }
+}
+
+extension View {
+    func gameDetailCard(padding: CGFloat = 16, accent: Color = GameDetailPalette.accent) -> some View {
+        modifier(GameDetailCardStyle(padding: padding, accent: accent))
+    }
+}
+
+private struct GameDetailThemeScopeKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var gameDetailThemeScope: Bool {
+        get { self[GameDetailThemeScopeKey.self] }
+        set { self[GameDetailThemeScopeKey.self] = newValue }
+    }
+}
+
+struct GameDetailStateBadge: View {
+    let state: GameState
+
+    var body: some View {
+        if let warning = state.artworkWarning {
+            if GameDetailPalette.theme == .nx2apple {
+                AlertStateChip(state: state)
+            } else {
+                let shape = GameDetailCardShape(theme: GameDetailPalette.theme)
+                HStack(spacing: 6) {
+                    Circle().fill(GameDetailPalette.danger).frame(width: 6, height: 6).accessibilityHidden(true)
+                    Text(warning).shellText(11, .semibold, relativeTo: .caption).lineLimit(1)
+                }
+                .foregroundStyle(GameDetailPalette.danger)
+                .padding(.horizontal, 9).padding(.vertical, 5)
+                .background(shape.fill(GameDetailPalette.danger.opacity(GameDetailPalette.theme == .cyberpunk ? 0.12 : 0.08)))
+                .overlay(shape.stroke(GameDetailPalette.danger.opacity(0.85), lineWidth: 1))
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+struct GameDetailActionButtonStyle: ButtonStyle {
+    var destructive = false
+    var prominent = false
+    var fills = true
+    @Environment(\.isEnabled) private var enabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let theme = GameDetailPalette.theme
+        let shape = GameDetailCardShape(theme: theme)
+        let fill = prominent ? (destructive ? GameDetailPalette.danger : GameDetailPalette.primaryAction) : GameDetailPalette.surface
+        let ink = prominent ? GameDetailPalette.primaryActionText : (destructive ? GameDetailPalette.danger : GameDetailPalette.primaryText)
+        configuration.label
+            .shellType(prominent ? ShellType.primaryButton : ShellType.button)
+            .lineLimit(1)
+            .minimumScaleFactor(0.78)
+            .padding(.horizontal, 14)
+            .frame(maxWidth: fills ? .infinity : nil, minHeight: prominent ? 50 : 44)
+            .foregroundStyle(ink)
+            .background(shape.fill(fill.opacity(configuration.isPressed ? 0.82 : 1)))
+            .overlay(shape.stroke(destructive ? GameDetailPalette.danger : GameDetailPalette.accent,
+                                  lineWidth: prominent ? 1.8 : 1.4))
+            .shadow(color: GameDetailPalette.shadow, radius: theme == .cyberpunk ? 6 : 0)
+            .opacity(enabled ? 1 : 0.42)
+            .contentShape(shape)
+    }
+}
+
 public enum ShellStrings {
     /// Visual QA renders one language's `.lproj` whatever the Mac's language is. Nil in the app.
     nonisolated(unsafe) static var captureBundle: Bundle?
@@ -670,12 +856,13 @@ struct AlertStateChip: View {
 
 /// "Switch 2" in the look of `AlertStateChip` (black capsule, one point ring, 11 semibold), in the secondary white, not a state colour.
 struct ConsoleBadge: View {
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     var body: some View {
         Text(ShellStrings.text("Switch 2")).shellText(11, .semibold, relativeTo: .caption)
-            .foregroundStyle(ShellPalette.primaryText.opacity(0.72)).lineLimit(1)
+            .foregroundStyle(gameDetailThemeScope ? GameDetailPalette.secondaryText : ShellPalette.primaryText.opacity(0.72)).lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .background(ShellPalette.badgeBackground, in: Capsule())
-            .overlay(Capsule().strokeBorder(ShellPalette.primaryText.opacity(0.32), lineWidth: 1))
+            .background(gameDetailThemeScope ? GameDetailPalette.surface : ShellPalette.badgeBackground, in: Capsule())
+            .overlay(Capsule().strokeBorder(gameDetailThemeScope ? GameDetailPalette.accent.opacity(0.7) : ShellPalette.primaryText.opacity(0.32), lineWidth: 1))
     }
 }
 

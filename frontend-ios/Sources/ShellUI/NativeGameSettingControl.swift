@@ -5,6 +5,7 @@ struct NativeGameSettingControl: View {
     let row: SettingRow
     let targetPrefix: String
     let change: (String) -> Void
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
 
     var body: some View {
         Group {
@@ -38,12 +39,13 @@ struct NativeGameSettingControl: View {
                         label
                         Spacer(minLength: 8)
                         Text((Double(row.value) ?? lower).formatted(.number.precision(.fractionLength(0...2))) + unit)
-                            .font(.body.bold()).monospacedDigit().foregroundStyle(ShellPalette.controlTint)
+                            .font(.body.bold()).monospacedDigit()
+                            .foregroundStyle(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint)
                     }
                     if lower < upper && step > 0 {
                         Slider(value: Binding(get: { Double(row.value) ?? lower }, set: { change(String($0)) }),
                                in: lower...upper, step: step)
-                            .tint(ShellPalette.controlTint)
+                            .tint(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint)
                             .accessibilityLabel(row.label)
                             .shellTarget(targetPrefix + row.id, enabled: row.enabled) {
                                 let current = Double(row.value) ?? lower
@@ -77,6 +79,7 @@ struct NativeGameSettingControl: View {
 struct ChangedSettingLabel: View {
     let row: SettingRow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
 
     var body: some View {
         Text(row.label)
@@ -84,7 +87,7 @@ struct ChangedSettingLabel: View {
             .padding(.leading, row.changed ? 13 : 0)
             .overlay(alignment: .leading) {
                 Circle()
-                    .fill(ShellPalette.attention)
+                    .fill(gameDetailThemeScope ? GameDetailPalette.danger : ShellPalette.attention)
                     .frame(width: 6, height: 6)
                     .opacity(row.changed ? 1 : 0)
                     .scaleEffect(row.changed ? 1 : 0.4)

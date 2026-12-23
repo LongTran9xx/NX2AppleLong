@@ -57,7 +57,13 @@ public struct GameDetailView: View {
                 VStack(alignment: .leading, spacing: 30) { contents }
             }
         }
-        .foregroundStyle(ShellPalette.primaryText)
+        .environment(\.gameDetailThemeScope, true)
+        .foregroundStyle(GameDetailPalette.primaryText)
+        .tint(GameDetailPalette.accent)
+        .environment(\.colorScheme, GameDetailPalette.colorScheme)
+        .background(GameDetailPalette.background)
+        .toolbarBackground(GameDetailPalette.background, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .animation(reduceMotion ? nil : .snappy(duration: 0.22), value: sectionRowIDs)
         .alert(
             ShellStrings.text("Saves"),
@@ -81,7 +87,7 @@ public struct GameDetailView: View {
                         localSheet = nil
                     })
                     .presentationDetents([.medium])
-                    .presentationBackground(ShellPalette.background)
+                    .presentationBackground(GameDetailPalette.background)
                 }
             case .saveImport(let prompt):
                 ScrollView {
@@ -104,7 +110,7 @@ public struct GameDetailView: View {
                     })
                 }
                 .presentationDetents([.medium, .large])
-                .presentationBackground(ShellPalette.background)
+                .presentationBackground(GameDetailPalette.background)
             case .homeScreen:
                 ScrollView {
                     AddToHomeScreenView(
@@ -123,7 +129,7 @@ public struct GameDetailView: View {
                     )
                 }
                 .presentationDetents([.medium, .large])
-                .presentationBackground(ShellPalette.background)
+                .presentationBackground(GameDetailPalette.background)
             case .cheats:
                 if actions.supportsCheats {
                     let placeholder = GameCheatsSnapshot(
@@ -145,7 +151,7 @@ public struct GameDetailView: View {
                             }
                     }
                     .presentationDetents([.large])
-                    .presentationBackground(ShellPalette.background)
+                    .presentationBackground(GameDetailPalette.background)
                 }
             }
         }
@@ -321,7 +327,7 @@ public struct GameDetailView: View {
                 .disabled(!detail.hasModifiedSettings)
                 .shellTarget("set.reset", enabled: detail.hasModifiedSettings) { actions.onResetDefaults(detail.id) }
             Text(ShellStrings.text("Brings back the settings this game was tested with."))
-                .shellText(12.5).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
         }
         .id("set.reset")
         if let askDelete {
@@ -331,7 +337,7 @@ public struct GameDetailView: View {
                     .accessibilityIdentifier("set.delete")
                     .shellTarget("set.delete") { askDelete(detail.game) }
                 Text(ShellStrings.text("Deletes the game’s data on this device. You choose whether its saves go too."))
-                    .shellText(12.5).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                    .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
             }
             .id("set.delete")
         }
@@ -382,13 +388,13 @@ public struct GameDetailView: View {
             HStack(spacing: 12) {
                 Image(systemName: "wand.and.stars")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(ShellPalette.controlTint)
+                    .foregroundStyle(GameDetailPalette.accent)
                     .frame(width: 24)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ShellStrings.text("Cheats"))
                         .shellType(ShellType.settingLabel)
-                        .foregroundStyle(ShellPalette.primaryText)
+                        .foregroundStyle(GameDetailPalette.primaryText)
                     Text(ShellStrings.text("Import .txt files, toggle cheats, and inspect iOS support"))
                         .shellType(ShellType.note)
                         .foregroundStyle(.secondary)
@@ -397,7 +403,7 @@ public struct GameDetailView: View {
                 Spacer(minLength: 8)
                 Text(cheatsSummaryText)
                     .shellText(13, .semibold, relativeTo: .footnote)
-                    .foregroundStyle(detail.cheatsSummary?.fuseTripped == true ? ShellPalette.attention : ShellPalette.cream.opacity(0.82))
+                    .foregroundStyle(detail.cheatsSummary?.fuseTripped == true ? GameDetailPalette.danger : GameDetailPalette.accent)
                     .lineLimit(1)
                 Image(systemName: "chevron.right")
                     .font(.system(size: 12, weight: .semibold))
@@ -460,25 +466,29 @@ public struct GameDetailView: View {
         VStack(alignment: .leading, spacing: 16) {
             if showsHeader {
             HStack(alignment: .center, spacing: 16) {
-                CoverView(game: detail.game, radius: 8).frame(width: 112, height: 63)
+                CoverView(game: detail.game, radius: 8)
+                    .frame(width: 112, height: 63)
+                    .clipShape(GameDetailCardShape())
+                    .overlay(GameDetailCardShape().stroke(GameDetailPalette.accent, lineWidth: 1.5))
                 VStack(alignment: .leading, spacing: 6) {
 
                     Text(detail.game.title).shellText(24, .heavy, relativeTo: .title).tracking(-0.6)
+                        .foregroundStyle(GameDetailPalette.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("detail.title")
-                    AlertStateChip(state: detail.game.state)
+                    GameDetailStateBadge(state: detail.game.state)
                         .fixedSize(horizontal: false, vertical: true)
                     if detail.game.isSwitch2 {   // #696: the manifest's console
                         ConsoleBadge().accessibilityIdentifier("detail.switch2")
                         Text(ShellStrings.text("A Switch 2 game. It needs a lot of memory and may not start on every device."))
-                            .shellText(12.5).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                            .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
             }
             if showsPrimaryAction {
                 if !detail.game.state.explanation.isEmpty {
-                    Text(detail.game.state.explanation).shellText(14).foregroundStyle(ShellPalette.primaryText.opacity(0.72))
+                    Text(detail.game.state.explanation).shellText(14).foregroundStyle(GameDetailPalette.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 GameStateView(game: detail.game, actions: actions, showsExplanation: false)
@@ -487,12 +497,33 @@ public struct GameDetailView: View {
     }
 
     @ViewBuilder private var divider: some View {
-        if !nativeSections { Rectangle().fill(ShellPalette.primaryText.opacity(0.06)).frame(height: 1) }
+        Rectangle().fill(GameDetailPalette.hairline).frame(height: nativeSections ? 1 : 1.2)
     }
 
     @ViewBuilder private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        if nativeSections { Section { content() } header: { Text(title) } }
-        else { SettingsGroup(title: title, content: content) }
+        if nativeSections {
+            Section {
+                VStack(alignment: .leading, spacing: 12) { content() }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gameDetailCard(padding: 14)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            } header: {
+                Text(title).foregroundStyle(GameDetailPalette.primaryText)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(title)
+                    .font(ShellFonts.font(ShellType.sectionCaps.size, weight: .semibold, relativeTo: .caption))
+                    .tracking(1.2)
+                    .foregroundStyle(GameDetailPalette.theme == .cyberpunk ? GameDetailPalette.accent : GameDetailPalette.secondaryText)
+                    .textCase(.uppercase)
+                VStack(alignment: .leading, spacing: 12) { content() }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gameDetailCard(padding: 16)
+            }
+        }
     }
 
     private var saveRowNote: String {
@@ -674,14 +705,24 @@ struct GameSettingsGlassButton: View {
     let title: String
     var destructive = false
     let action: () -> Void
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
+
+    @ViewBuilder
     var body: some View {
-        Button(role: destructive ? .destructive : nil, action: action) {
-            Text(title).frame(maxWidth: .infinity)
+        if gameDetailThemeScope && GameDetailPalette.theme != .nx2apple {
+            Button(role: destructive ? .destructive : nil, action: action) {
+                Text(title).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(GameDetailActionButtonStyle(destructive: destructive))
+        } else {
+            Button(role: destructive ? .destructive : nil, action: action) {
+                Text(title).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            .controlSize(.large)
+            .tint(destructive ? DeleteStyle.red : ShellPalette.primaryText)
+            .foregroundStyle(destructive ? DeleteStyle.red : ShellPalette.primaryText)
         }
-        .buttonStyle(.glass)
-        .controlSize(.large)
-        .tint(destructive ? DeleteStyle.red : ShellPalette.primaryText)
-        .foregroundStyle(destructive ? DeleteStyle.red : ShellPalette.primaryText)
     }
 }
 
@@ -767,8 +808,10 @@ struct SegmentedChoice: View {
 
 /// Says that a row shows the shell settings' choice, because the game has none of its own.
 struct FromSettingsMark: View {
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     var body: some View {
-        Text(ShellStrings.text("From Settings")).shellType(ShellType.note).foregroundStyle(ShellPalette.controlTint.opacity(0.85))
+        Text(ShellStrings.text("From Settings")).shellType(ShellType.note)
+            .foregroundStyle(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint.opacity(0.85))
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -776,6 +819,7 @@ struct FromSettingsMark: View {
 /// Says that a row shows an active override from this game's `env.txt`, because the UI has no explicit choice.
 struct FromEnvFileMark: View {
     var rowID: String? = nil
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: "doc.text")
@@ -785,7 +829,7 @@ struct FromEnvFileMark: View {
                 .shellType(ShellType.note)
                 .accessibilityIdentifier(rowID.map { "setting.\($0).envOverride" } ?? "setting.envOverride")
         }
-        .foregroundStyle(ShellPalette.controlTint.opacity(0.9))
+        .foregroundStyle(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint.opacity(0.9))
         .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -821,6 +865,7 @@ struct NativeChoiceControl: View {
     let targetPrefix: String
     let change: (String) -> Void
     @Environment(\.shellIgnoresPress) private var ignoresPress
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
     @State private var width: CGFloat?
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -885,7 +930,7 @@ struct NativeChoiceControl: View {
         } else {
             picker(options)
                 .pickerStyle(.menu)
-                .tint(ShellPalette.controlTint)
+                .tint(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.controlTint)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("setting.\(row.id)")
         }

@@ -31,8 +31,8 @@ struct PaneBanner: View {
                     LinearGradient(
                         stops: [
                             .init(color: .clear, location: 0.2),
-                            .init(color: ShellPalette.background.opacity(0.72), location: 0.72),
-                            .init(color: ShellPalette.background, location: 1)
+                            .init(color: GameDetailPalette.background.opacity(0.72), location: 0.72),
+                            .init(color: GameDetailPalette.background, location: 1)
                         ],
                         startPoint: .top,
                         endPoint: .bottom
@@ -41,11 +41,12 @@ struct PaneBanner: View {
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: bannerHeight)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(ShellPalette.primaryText.opacity(0.10), lineWidth: 1)
-                )
+                .clipShape(GameDetailCardShape())
+                .overlay(GameDetailCardShape().stroke(
+                    GameDetailPalette.theme == .nx2apple ? ShellPalette.cardBorder : GameDetailPalette.accent,
+                    lineWidth: GameDetailPalette.theme == .cyberpunk ? 1.5 : 1
+                ))
+                .shadow(color: GameDetailPalette.shadow, radius: GameDetailPalette.theme == .cyberpunk ? 7 : 0)
                 .accessibilityHidden(true)
 
                 words(title: game.title).fixedSize(horizontal: false, vertical: true)
@@ -64,13 +65,14 @@ struct PaneBanner: View {
     func words(title: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).shellType(ShellType.pageTitle).lineLimit(2)
+                .foregroundStyle(GameDetailPalette.primaryText)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("detail.title")
-            AlertStateChip(state: game.state)
+            GameDetailStateBadge(state: game.state)
             // #696: the manifest's console, beside the state as the hidden detail header had it, with its memory note
             if game.isSwitch2 {
                 ConsoleBadge().accessibilityIdentifier("detail.switch2")
                 Text(ShellStrings.text("A Switch 2 game. It needs a lot of memory and may not start on every device."))
-                    .shellText(12.5).foregroundStyle(ShellPalette.primaryText.opacity(0.62)).fixedSize(horizontal: false, vertical: true)
+                    .shellText(12.5).foregroundStyle(GameDetailPalette.secondaryText).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -81,6 +83,10 @@ struct CoverThumbnail: View {
     let game: GameTile
     var showsShadow = true
     var cornerRadius: CGFloat = 18
+    @Environment(\.gameDetailThemeScope) private var gameDetailThemeScope
+    private var shape: CoverThumbnailShape {
+        CoverThumbnailShape(radius: cornerRadius, themed: gameDetailThemeScope, theme: GameDetailPalette.theme)
+    }
     var body: some View {
         Group {
             if let icon = game.icon {
@@ -92,10 +98,21 @@ struct CoverThumbnail: View {
             }
         }
         .saturation(game.state == .playable ? 1 : 0)
-        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-        .overlay(RoundedRectangle(cornerRadius: cornerRadius).strokeBorder(ShellPalette.primaryText.opacity(0.14)))
+        .clipShape(shape)
+        .overlay(shape.stroke(gameDetailThemeScope ? GameDetailPalette.accent : ShellPalette.primaryText.opacity(0.14)))
         .shadow(color: showsShadow ? .black.opacity(0.4) : .clear, radius: 16, y: 6)
         .accessibilityHidden(true)
+    }
+}
+
+private struct CoverThumbnailShape: Shape {
+    let radius: CGFloat
+    let themed: Bool
+    let theme: ShellTheme
+
+    func path(in rect: CGRect) -> Path {
+        if themed { return GameDetailCardShape(theme: theme).path(in: rect) }
+        return RoundedRectangle(cornerRadius: radius).path(in: rect)
     }
 }
 
