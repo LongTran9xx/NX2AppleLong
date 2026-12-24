@@ -53,9 +53,10 @@ struct ThemedSection<Content: View, Header: View, Footer: View>: View {
 
     private func framed(_ row: Subview, first: Bool, last: Bool) -> some View {
         let bare = row.containerValues.themedRowIsBare
+        let horizontalInset: CGFloat = theme == .cyberpunk ? 16 : 12
         return row
             .modifier(GameDetailInnerItem(enabled: !bare))
-            .listRowInsets(EdgeInsets(top: first ? 12 : 4, leading: 12, bottom: last ? 12 : 4, trailing: 12))
+            .listRowInsets(EdgeInsets(top: first ? 12 : 4, leading: horizontalInset, bottom: last ? 12 : 4, trailing: horizontalInset))
             .listRowBackground(ThemedGroupBackground(theme: theme, first: first, last: last))
             .listRowSeparator(.hidden)
     }
