@@ -98,9 +98,9 @@ private struct ThemedGroupBackground: View {
             ThemedGroupShape(theme: theme, first: first, last: last, closed: true)
                 .fill(GameDetailPalette.surface)
             if theme == .cyberpunk {
-                // These paths are split across Form rows. Square caps keep their corners and row joins from looking shaved off.
-                edge.stroke(ShellPalette.groupFrame,
-                            style: StrokeStyle(lineWidth: 1.5, lineCap: .square, lineJoin: .miter, miterLimit: 10))
+                // Keep the neon outline inside the Form row mask so the cut corners stay continuous.
+                edge.strokeBorder(ShellPalette.groupFrame,
+                                  style: StrokeStyle(lineWidth: 1.5, lineCap: .square, lineJoin: .miter, miterLimit: 100))
             } else {
                 edge.stroke(ShellPalette.groupFrame, lineWidth: 1.5)
             }
@@ -111,14 +111,24 @@ private struct ThemedGroupBackground: View {
 }
 
 /// Inset from the cell so the system's rounded section corners do not clip the frame.
-private struct ThemedGroupShape: Shape {
+private struct ThemedGroupShape: InsettableShape {
+    typealias InsetShape = ThemedGroupShape
+
     let theme: ShellTheme
     let first: Bool
     let last: Bool
     /// Closed for the fill; open for the stroke, so no line crosses between two rows of one group.
     let closed: Bool
+    var insetAmount: CGFloat = 0
+
+    func inset(by amount: CGFloat) -> ThemedGroupShape {
+        var shape = self
+        shape.insetAmount += amount
+        return shape
+    }
 
     func path(in rect: CGRect) -> Path {
+        let rect = rect.insetBy(dx: insetAmount, dy: insetAmount)
         // Form masks each row with rounded system corners. Keep the Cyberpunk miter tips clear of that mask.
         let inset: CGFloat = theme == .cyberpunk ? 7 : 4
         let left = rect.minX + inset, right = rect.maxX - inset
