@@ -125,8 +125,7 @@ struct ShellSettingsView: View {
                 }
 
                 ThemedSection {
-                    RainbowPortTitle()
-                        .frame(maxWidth: .infinity)
+                    RainbowPortTitle(sound: true)
                         .accessibilityIdentifier("shellSettings.portTitle")
                         .themedBareRow()
 

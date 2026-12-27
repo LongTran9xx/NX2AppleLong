@@ -191,11 +191,11 @@ struct CoverFlowView: View, Equatable {
     /// The distance from the top of the safe area to the top bar. A phone on its side has no status bar, so the chips
     /// need their own air above them there. The bar is one centred row, so the title and the chips share a centre.
     nonisolated static func barTop(short: Bool) -> CGFloat { short ? 12 : 16 }
-    nonisolated static let barHeight: CGFloat = 44
+    nonisolated static let barHeight: CGFloat = 56
 
     private func topBar(short: Bool) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            RainbowPortTitle(compact: true)
+            RainbowPortTitle(compact: true, compactHeight: Self.barHeight)
             Text(ShellStrings.text("\(position) of \(games.count)")).shellText(12, .medium, relativeTo: .caption)
                 .monospacedDigit().foregroundStyle(ShellPalette.primaryText.opacity(0.62)).padding(.leading, 4)
             Spacer(minLength: 12)
