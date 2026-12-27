@@ -138,7 +138,7 @@ struct PortraitLibrary: View, Equatable {
                 }
                 .overlay(alignment: .topLeading) {
                     if !nativeBars && !expanded {
-                        RainbowPortTitle(compact: true, compactHeight: 64)
+                        RainbowPortTitle(compact: true)
                             .padding(.top, 7)
                             .padding(.leading, 16)
                             .accessibilityIdentifier("library.portTitle")
@@ -303,7 +303,7 @@ struct PortraitLibrary: View, Equatable {
 
     private var gridHeading: some View {
         HStack {
-            RainbowPortTitle(compact: true, compactHeight: 90)
+            RainbowPortTitle()
             Spacer()
             Text("\(games.count)").font(.caption).monospacedDigit().foregroundStyle(.secondary)
 
