@@ -30,6 +30,7 @@
 #include "SegSnap.h"
 #include "ShellEngine.h"
 #include "ShellMetalHud.h"
+#include "ShellPictureStretch.h"
 #include "ShellOrientation.h"
 
 _Static_assert(DM_SHELL_ORIENT_PORTRAIT == UIInterfaceOrientationMaskPortrait, "Portrait mask mismatch");
@@ -619,117 +620,108 @@ const char *dm_shell_start_game(const char *const *keys, const char *const *valu
     return NULL;
 }
 
-// Picture: Fill / Stretch (DM_PICTURE_FIT). The engine draws Fit by default: on current engines front_ios.m sizes the game's Metal
-// view itself to the centered 16:9 aspect-fit rectangle inside its superview, whereas older engines kept the Metal view
-// full-screen and letterboxed inside Metal. Fill scales uniformly until the picture covers the landscape container (cropping
-// its edges); Stretch scales non-uniformly without cropping. Overlays (touch controls, menus) stay unscaled.
+// Picture: Fill / Stretch (DM_PICTURE_FIT). Fill scales uniformly until the picture covers the screen (cropping).
+// Stretch (DM_PICTURE_FIT=stretch). The engine draws Fit: on current engines front_ios.m sizes the game's
+// clip wrapper (`gameClip`, clipsToBounds=YES) and Metal view to the centered 16:9 aspect-fit rectangle inside the root
+// view, whereas older engines kept the Metal view directly under the root view. Stretch scales the clip wrapper (when
+// present) or the Metal view directly against the root view so the fitted picture covers the full landscape screen
+// without cropping. Sibling overlays (touch controls, menus) stay unscaled.
 // Portrait, split/Duo half-open layouts, off-center layouts and Custom viewport (DM_VIEWPORT_CUSTOM=1) keep their own frame.
 static UIView *shell_find_metal_view(UIView *v) {
     if ([v.layer isKindOfClass:[CAMetalLayer class]]) return v;
     for (UIView *sub in v.subviews) { UIView *m = shell_find_metal_view(sub); if (m) return m; }
     return nil;
 }
-static CGFloat shell_parse_screen_aspect(const char *screenAspect, CGSize containerSize) {
-    if (!screenAspect || !*screenAspect || strcmp(screenAspect, "0") == 0) {
-        return 16.0 / 9.0;
+static UIView *shell_find_stretch_target(UIView *root) {
+    UIView *game = shell_find_metal_view(root);
+    if (!game) return nil;
+    UIView *parent = game.superview;
+    if (parent && parent != root && parent.superview == root) {
+        return parent;
     }
-    if (strcmp(screenAspect, "auto") == 0 || strcmp(screenAspect, "portrait-full") == 0) {
-        if (containerSize.width > 0 && containerSize.height > 0) {
-            CGFloat r = containerSize.width / containerSize.height;
-            if (r >= 0.85 && r < 1.77) return r;
-        }
-        return 16.0 / 9.0;
-    }
-    char *end = NULL;
-    double a = strtod(screenAspect, &end);
-    if (end != screenAspect && end && *end == '\0' && isfinite(a) && a >= 0.85 && a < 1.77) {
-        return (CGFloat)a;
-    }
-    return 16.0 / 9.0;
+    return game;
 }
-static CGAffineTransform shell_picture_stretch_transform(CGSize gameBounds, CGPoint gameCenter, CGSize containerSize,
-                                                         BOOL fillEnabled, BOOL stretchEnabled, BOOL customViewport,
-                                                         const char *screenAspect) {
-    if ((!fillEnabled && !stretchEnabled) || customViewport) return CGAffineTransformIdentity;
-    if (containerSize.width <= containerSize.height || containerSize.height <= 0) return CGAffineTransformIdentity;
-    if (gameBounds.width <= 0 || gameBounds.height <= 0) return CGAffineTransformIdentity;
-    // Leave split / Duo half-open / off-center layouts alone so Stretch only covers centered fullscreen landscape play.
-    if (fabs(gameCenter.x - containerSize.width * 0.5) > 2.0 ||
-        fabs(gameCenter.y - containerSize.height * 0.5) > 2.0) {
-        return CGAffineTransformIdentity;
-    }
-    if (gameBounds.width < containerSize.width * 0.98 && gameBounds.height < containerSize.height * 0.98) {
-        return CGAffineTransformIdentity;
-    }
-    BOOL fillsContainer = (gameBounds.width >= containerSize.width - 1.0 &&
-                           gameBounds.height >= containerSize.height - 1.0);
-    CGFloat fw = gameBounds.width;
-    CGFloat fh = gameBounds.height;
-    if (fillsContainer) {
-        // Older engines keep the Metal view full-screen and letterbox inside Metal; modern engines under DM_SCREEN_ASPECT
-        // can also fill a taller container directly, in which case the parsed aspect matches containerSize and stays Identity.
-        CGFloat aspect = shell_parse_screen_aspect(screenAspect, containerSize);
-        fh = gameBounds.width / aspect;
-        if (fh > gameBounds.height) {
-            fh = gameBounds.height;
-            fw = gameBounds.height * aspect;
-        }
-    }
-    if (fw <= 0 || fh <= 0) return CGAffineTransformIdentity;
-    CGFloat sx = containerSize.width / fw;
-    CGFloat sy = containerSize.height / fh;
-    if (fillEnabled) {
-        CGFloat cover = MAX(sx, sy);
-        sx = cover;
-        sy = cover;
-    }
-    if (!isfinite(sx) || !isfinite(sy) || sx < 0.99 || sy < 0.99 || sx > 4.0 || sy > 4.0) {
-        return CGAffineTransformIdentity;
-    }
-    if (fabs(sx - 1.0) < 0.005 && fabs(sy - 1.0) < 0.005) return CGAffineTransformIdentity;
-    return CGAffineTransformMakeScale(sx, sy);
+static CGAffineTransform shell_picture_stretch_transform(CGSize targetBounds, CGPoint targetCenter, CGSize containerSize,
+                                                         BOOL fillEnabled, BOOL stretchEnabled, BOOL customViewport) {
+    dm_stretch_scale_t sc = dm_shell_picture_stretch_scale(
+        (dm_stretch_size_t){ targetBounds.width, targetBounds.height },
+        (dm_stretch_point_t){ targetCenter.x, targetCenter.y },
+        (dm_stretch_size_t){ containerSize.width, containerSize.height },
+        (fillEnabled || stretchEnabled) ? true : false,
+        customViewport ? true : false
+    );
+    if (fillEnabled) sc.sx = sc.sy = fmax(sc.sx, sc.sy);
+    if (fabs(sc.sx - 1.0) < 0.005 && fabs(sc.sy - 1.0) < 0.005) return CGAffineTransformIdentity;
+    // Align the scaled view to the exact container center so floor() in dm_aspect_fit never leaves a 1 pt edge gap.
+    CGFloat tx = containerSize.width * 0.5 - targetCenter.x;
+    CGFloat ty = containerSize.height * 0.5 - targetCenter.y;
+    return CGAffineTransformMake((CGFloat)sc.sx, 0, 0, (CGFloat)sc.sy, tx, ty);
 }
 static NSTimer *g_stretch_timer;
+static __weak UIView *g_stretch_target;
 static CGAffineTransform g_stretch_set;   // the last transform this code set (zero before the first)
 static CGSize g_stretch_container;
+static CGSize g_stretch_bounds;
+static void shell_reset_stretch_state(void) {
+    UIView *prev = g_stretch_target;
+    if (prev && !CGAffineTransformIsIdentity(prev.transform) && CGAffineTransformEqualToTransform(prev.transform, g_stretch_set)) {
+        prev.transform = CGAffineTransformIdentity;
+    }
+    g_stretch_target = nil;
+    g_stretch_set = CGAffineTransformIdentity;
+    g_stretch_container = CGSizeZero;
+    g_stretch_bounds = CGSizeZero;
+}
 static void shell_apply_picture_stretch(UIWindow *window) {
-    UIView *game = shell_find_metal_view(window.rootViewController.view ?: window);
-    if (!game) return;
-    // An engine that draws Stretch itself (seedds/nxnative: front_ios.m scales its game view) owns the transform: leave it alone
-    if (!CGAffineTransformIsIdentity(game.transform) && !CGAffineTransformEqualToTransform(game.transform, g_stretch_set)) return;
-    UIView *container = game.superview ?: window;
+    UIView *root = window.rootViewController.view ?: window;
+    UIView *target = shell_find_stretch_target(root);
+    if (!target) return;
+    if (g_stretch_target && g_stretch_target != target) {
+        shell_reset_stretch_state();
+    }
+    // An engine that draws Stretch itself (seedds/nxnative: front_ios.m scales its game view) owns the transform: leave it alone.
+    if (!CGAffineTransformIsIdentity(target.transform) && !CGAffineTransformEqualToTransform(target.transform, g_stretch_set)) return;
+    UIView *container = target.superview ?: window;
+    if (CGAffineTransformIsIdentity(target.transform)) {
+        [container layoutIfNeeded];
+    }
     CGSize cs = container.bounds.size;
-    // If container size changed while our non-identity transform was active, reset to Identity first so UIKit lays out
-    // front_ios.m's `self.game.frame = layout.game` cleanly without transform distortion.
-    if (!CGAffineTransformIsIdentity(game.transform) &&
-        (fabs(cs.width - g_stretch_container.width) > 1.0 || fabs(cs.height - g_stretch_container.height) > 1.0 ||
-         game.bounds.size.width > cs.width + 1.0 || game.bounds.size.height > cs.height + 1.0)) {
-        game.transform = CGAffineTransformIdentity;
+    // If container size changed or front_ios.m reassigned target.frame while our non-identity transform was active,
+    // reset to Identity first so UIKit lays out `gameClip.frame = layout.gameClip` cleanly without transform distortion.
+    if (dm_shell_stretch_needs_relayout(
+            !CGAffineTransformIsIdentity(target.transform),
+            (dm_stretch_size_t){ target.bounds.size.width, target.bounds.size.height },
+            (dm_stretch_size_t){ cs.width, cs.height },
+            (dm_stretch_size_t){ g_stretch_bounds.width, g_stretch_bounds.height },
+            (dm_stretch_size_t){ g_stretch_container.width, g_stretch_container.height })) {
+        target.transform = CGAffineTransformIdentity;
         g_stretch_set = CGAffineTransformIdentity;
         g_stretch_container = CGSizeZero;
+        g_stretch_bounds = CGSizeZero;
         [container setNeedsLayout];
         [container layoutIfNeeded];
         cs = container.bounds.size;
     }
     const char *fit = getenv("DM_PICTURE_FIT");
     const char *custom = getenv("DM_VIEWPORT_CUSTOM");
-    const char *screenAspect = getenv("DM_SCREEN_ASPECT");
     BOOL fillOn = (fit && strcmp(fit, "fill") == 0);
     BOOL stretchOn = (fit && strcmp(fit, "stretch") == 0);
     BOOL customOn = (custom && atoi(custom) != 0);
-    CGAffineTransform want = shell_picture_stretch_transform(game.bounds.size, game.center, cs, fillOn, stretchOn, customOn, screenAspect);
-    if (!CGAffineTransformEqualToTransform(game.transform, want)) {
-        game.transform = want; g_stretch_set = want;
+    CGSize tb = target.bounds.size;
+    CGAffineTransform want = shell_picture_stretch_transform(tb, target.center, cs, fillOn, stretchOn, customOn);
+    if (!CGAffineTransformEqualToTransform(target.transform, want)) {
+        target.transform = want;
+        g_stretch_target = CGAffineTransformIsIdentity(want) ? nil : target;
+        g_stretch_set = want;
         g_stretch_container = CGAffineTransformIsIdentity(want) ? CGSizeZero : cs;
-        const char *mode = CGAffineTransformIsIdentity(want) ? "as drawn" : fillOn ? "filled/cropped" : "stretched";
-        fprintf(stderr, "shell: picture %s (scale %.3f x %.3f)\n", mode, want.a, want.d);
+        g_stretch_bounds = CGAffineTransformIsIdentity(want) ? CGSizeZero : tb;
+        fprintf(stderr, "shell: picture %s (scale %.3f x %.3f)\n", CGAffineTransformIsIdentity(want) ? "as drawn" : fillOn ? "filled/cropped" : "stretched", want.a, want.d);
     }
 }
 static void shell_disarm_picture_stretch(void) {
     [g_stretch_timer invalidate];
     g_stretch_timer = nil;
-    g_stretch_set = CGAffineTransformIdentity;
-    g_stretch_container = CGSizeZero;
+    shell_reset_stretch_state();
 }
 static void shell_arm_picture_stretch(UIWindow *window) {
     shell_disarm_picture_stretch();
@@ -763,6 +755,17 @@ static void shell_tv_handoff(void) {
     g_tv_window_fn((__bridge void *)g_tv_window);
     fprintf(stderr, "shell: game handed to external display at %s\n", mode == 1 ? "720p handheld" : "1080p docked");
 }
+__attribute__((used, visibility("default")))
+void dm_shell_refresh_picture_stretch(void) {
+    dispatch_block_t work = ^{
+        if (!g_boot_ok) return;
+        UIWindow *window = shell_key_window();
+        if (window) shell_apply_picture_stretch(window);
+    };
+    if ([NSThread isMainThread]) work();
+    else dispatch_async(dispatch_get_main_queue(), work);
+}
+
 void dm_shell_present_game(void) {
     UIWindow *window = shell_key_window();
     if (!window || !g_present) { fprintf(stderr, "[RED] shell: no window for the game view\n"); return; }

@@ -505,6 +505,7 @@ public struct LibraryView: View {
                                   openShellSettings: openShellSettings, toggleLayoutMode: toggleLandscapeMode, openHomeScreen: homeScreenAction,
                                   openCoverPicker: coverPickerAction, resetCover: resetCoverAction)
                     .equatable()
+                    .overlay(alignment: .topLeading) { landscapeTitle(selected) }
                     .transition(.opacity)
             } else {
                 CoverFlowView(games: games, selected: selected, controllers: controllers.count, showsHints: !touchMode, obscured: menuPresented, screenInsets: insets,
@@ -512,6 +513,7 @@ public struct LibraryView: View {
                               openShellSettings: openShellSettings, toggleLayoutMode: toggleLandscapeMode, openHomeScreen: homeScreenAction,
                               openCoverPicker: coverPickerAction, resetCover: resetCoverAction)
                     .equatable()
+                    .overlay(alignment: .topLeading) { landscapeTitle(selected) }
                     .transition(.opacity)
             }
         } else {
@@ -523,6 +525,21 @@ public struct LibraryView: View {
                 .equatable()
                 .transition(.opacity)
         }
+    }
+
+    /// The logo of the sideways library. It is drawn over the content, because the system top bar limits it to 44 points.
+    private func landscapeTitle(_ selected: GameDetail) -> some View {
+        HStack(spacing: 8) {
+            RainbowPortTitle(compact: true, compactHeight: 76)
+            Text(ShellStrings.text("\((games.firstIndex { $0.id == selected.id } ?? 0) + 1) of \(games.count)"))
+                .font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                .fixedSize()
+        }
+        .padding(.leading, 16)
+        .offset(y: -34)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("library.position")
     }
 
     /// Game settings keep their content column inside the system sheet's safe area.
@@ -649,22 +666,6 @@ public struct LibraryView: View {
     }
 
     @ToolbarContentBuilder var libraryToolbarItems: some ToolbarContent {
-        if landscapeLibrary, let selected {
-            ToolbarItem(placement: libraryTitlePlacement) {
-                HStack(spacing: 8) {
-                    RainbowPortTitle(compact: true)
-                    Text(ShellStrings.text("\((games.firstIndex { $0.id == selected.id } ?? 0) + 1) of \(games.count)"))
-                        .font(.caption).monospacedDigit().foregroundStyle(.secondary)
-                        .fixedSize().layoutPriority(1)
-                }
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("library.position")
-            }
-            .sharedBackgroundVisibility(.hidden)
-        }
-
         if !games.isEmpty || players.count > 1 {
             ToolbarItem(placement: .primaryAction) {
                 if ShellPalette.theme == .nx2apple {

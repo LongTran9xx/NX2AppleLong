@@ -1,7 +1,7 @@
-From 4d382cb2d12abfded4060e078249de12b2987d69 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Long Tran <trantkeelong95@gmail.com>
 Date: Mon, 21 Dec 2026 01:01:23 +0800
-Subject: [PATCH] ios: shell-driven external display modes
+Subject: [PATCH 94/97] ios: shell-driven external display modes
 
 Upstream-Status: pending
 
@@ -15,22 +15,22 @@ Issue: LNPANDY/NX2Apple#502
  3 files changed, 67 insertions(+), 4 deletions(-)
 
 diff --git a/dm/ios/Sources/DmGameMenu.h b/dm/ios/Sources/DmGameMenu.h
-index 7dd9414..ad6b259 100644
+index 6e08c29f4..14385c078 100644
 --- a/dm/ios/Sources/DmGameMenu.h
 +++ b/dm/ios/Sources/DmGameMenu.h
-@@ -6,6 +6,7 @@
+@@ -7,6 +7,7 @@
  #ifdef __cplusplus
  extern "C" {
  #endif
 +int dm_opmode(void);          // current operation mode: 0 handheld, 1 docked
  void *dm_game_menu(void);   // GameMenu.swift: a retained UIMenu, rebuilt each time it opens
  void front_screenshot_take(void);   // front_ios.m: clean async screenshot of the next presented frame → Photos (fallback: DM_ALBUM_DIR / Documents/album)
- bool dm_pad_tap(void);   // DmGamepad.m: Tap mode (no controls, every touch to the game)
+ void front_ios_quit(void);   // front_ios.m: clean in-game quit (delivers ExitRequest while the game holds the exit lock, flushes cloud saves, then shuts down)
 diff --git a/dm/ios/Sources/GameMenu.swift b/dm/ios/Sources/GameMenu.swift
-index b15849e..82ffc58 100644
+index f2953fabc..1b8c36233 100644
 --- a/dm/ios/Sources/GameMenu.swift
 +++ b/dm/ios/Sources/GameMenu.swift
-@@ -105,8 +105,11 @@ private func touchControlsMenu() -> UIMenu {
+@@ -442,8 +442,11 @@ func amiiboSubmenu() -> UIMenuElement {
  }
  
  private func gameMenuRow(_ m: LauncherModel, _ s: Setting) -> UIMenuElement {
@@ -45,10 +45,10 @@ index b15849e..82ffc58 100644
      if s.kind == "toggle" {
          let a = UIAction(title: s.label, attributes: attributes, state: now == s.onValue ? .on : .off) { _ in pick(now == s.onValue ? s.offValue : s.onValue) }
 diff --git a/dm/ios/Sources/front_ios.m b/dm/ios/Sources/front_ios.m
-index 13f818e..22dbcd9 100644
+index 8a72d3c79..4e4636028 100644
 --- a/dm/ios/Sources/front_ios.m
 +++ b/dm/ios/Sources/front_ios.m
-@@ -47,6 +47,8 @@ static void screen_refresh(void);
+@@ -59,6 +59,8 @@ static void screen_refresh(void);
  static void front_ios_audio_watch(void);
  static void front_ios_audio_mute_changed(void);
  static UILabel *front_ios_fps_label(void);
@@ -57,7 +57,7 @@ index 13f818e..22dbcd9 100644
  
  @interface DmGameView : UIView
  @property (nonatomic) CGFloat maxPixelWidth;   // 0: the screen's own pixels; a TV caps the drawable at 1920 across (tv_attach)
-@@ -101,6 +103,7 @@ static void tv_attach(void);
+@@ -118,6 +120,7 @@ static void tv_attach(void);
  @property (nonatomic, strong) DmGameView *game;
  @property (nonatomic, strong) UIView *pad;
  @property (nonatomic, strong) UILabel *fps;
@@ -65,7 +65,7 @@ index 13f818e..22dbcd9 100644
  @property (nonatomic) BOOL launched;
  @property (nonatomic, strong) id tv;   // the TV scene accessory's registration (iOS 27)
  @property (nonatomic) BOOL customPicture;   // DM_VIEWPORT_CUSTOM: custom landscape viewport (DmLayout.h dm_layout_custom_picture)
-@@ -258,6 +261,12 @@ static void launcher_done(void) { [g_root startGame]; }
+@@ -293,6 +296,12 @@ static void launcher_done(void) { [g_root startGame]; }
          CGFloat u = layout.separated ? MIN(MIN(s.size.height / 430.0, s.size.width / 700.0), 1.3) : MIN(b.size.height / 430.0, 1.3);
          self.fps.frame = CGRectMake(floor(CGRectGetMinX(s) + 130 * u), floor(CGRectGetMinY(s) + 22 * u - 11), 64, 22);
      }
@@ -78,7 +78,7 @@ index 13f818e..22dbcd9 100644
  }
  - (void)showFPS:(BOOL)on {   // the frame-rate counter: DM_SHOW_FPS at Play, then the in-game menu
      if (on && !self.fps) { self.fps = front_ios_fps_label(); [self.view addSubview:self.fps]; [self.view setNeedsLayout]; }   // above the pad, which hides while a controller is connected
-@@ -324,6 +333,7 @@ void dm_rotation_set(const char *value) {
+@@ -369,6 +378,7 @@ void dm_rotation_set(const char *value) {
  - (void)viewDidLayoutSubviews { [super viewDidLayoutSubviews]; for (UIView *v in self.view.subviews) v.frame = dm_aspect_fit(self.view.bounds, g_picture_aspect); }
  @end
  static UIWindow *g_tv; static int g_tv_mode_was = -1;
@@ -86,7 +86,7 @@ index 13f818e..22dbcd9 100644
  static void tv_attach(void) {
      DmGameView *v = g_root.game; if (!g_tv || !v || v.superview == g_tv.rootViewController.view) return;
      // at most 1080p: the game renders 1080p docked, and a 4K drawable only adds an upscale and a 4K stream (an AirPlay TV showed black, the GPU went from 15 to 60 ms a frame).
-@@ -332,8 +342,9 @@ static void tv_attach(void) {
+@@ -377,8 +387,9 @@ static void tv_attach(void) {
      [g_tv.rootViewController.view addSubview:v]; [g_tv.rootViewController.view setNeedsLayout]; [g_root.view setNeedsLayout];   // the phone's pad takes the whole screen
      CGRect f = dm_aspect_fit(g_tv.bounds, g_picture_aspect); CGFloat scale = MIN(g_tv.windowScene.screen.nativeScale, 1920.0 / MAX(f.size.width, 1));
      if (g_tv_mode_was < 0) g_tv_mode_was = dm_opmode();
@@ -98,7 +98,7 @@ index 13f818e..22dbcd9 100644
  }
  static void tv_detach(void) {
      DmGameView *v = g_root.game; g_tv = nil; v.maxPixelWidth = 0;
-@@ -341,6 +352,38 @@ static void tv_detach(void) {
+@@ -390,6 +401,38 @@ static void tv_detach(void) {
      if (g_tv_mode_was >= 0) { dm_set_opmode(g_tv_mode_was); g_tv_mode_was = -1; dm_gamepad_opmode_changed(); }
      LOG("front end: TV disconnected, the picture is back on the phone");
  }
@@ -134,10 +134,10 @@ index 13f818e..22dbcd9 100644
 +    else dispatch_async(dispatch_get_main_queue(), work);
 +}
 +
- void front_picture_shape(int w, int h) {   // front.h: the views take the presented picture's shape (a taller one under DM_SCREEN_ASPECT) instead of 16:9
+ void front_picture_shape(int w, int h) {   // front.h: the views take the presented picture's shape (a sized vi::CreateLayer's) instead of 16:9
      if (w <= 0 || h <= 0) return;
      CGFloat a = (CGFloat)w / h;
-@@ -444,6 +487,22 @@ static UILabel *front_ios_fps_label(void) {
+@@ -547,6 +590,22 @@ static UILabel *front_ios_fps_label(void) {
      return l;
  }
  

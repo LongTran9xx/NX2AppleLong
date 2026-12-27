@@ -1,7 +1,8 @@
-From deb8819cfc54377641712d32cd3e5111c663020c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: LongTran9xx <trantkeelong95@gmail.com>
 Date: Mon, 21 Dec 2026 13:37:20 +0800
-Subject: [PATCH] build: reuse stamped defaults RomFS when extraction is absent
+Subject: [PATCH 95/97] build: reuse stamped defaults RomFS when extraction is
+ absent
 
 Upstream-Status: pending
 
@@ -13,10 +14,10 @@ Issue: LNPANDY/NX2Apple#1967
  1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/scripts/build_ipa_from_nsp.py b/scripts/build_ipa_from_nsp.py
-index 346f766..f7f7c70 100755
+index 74fd69ac8..80d454672 100755
 --- a/scripts/build_ipa_from_nsp.py
 +++ b/scripts/build_ipa_from_nsp.py
-@@ -2251,6 +2251,26 @@ def stage_upgrade_split(game, app, dlc_roms):
+@@ -2382,6 +2382,26 @@ def stage_upgrade_split(game, app, dlc_roms):
  
  def packed_romfs(repo, game, app, *, trinity_overlay=None, source=None):
      source = rfs.source(game) if source is None else source
@@ -43,7 +44,7 @@ index 346f766..f7f7c70 100755
      profile = repo / 'dm/games' / f'{app:016X}'
      defaults = profile / 'romfs_defaults'
      files = sorted(p for p in defaults.rglob('*') if p.is_file())
-@@ -2278,8 +2298,6 @@ def packed_romfs(repo, game, app, *, trinity_overlay=None, source=None):
+@@ -2409,8 +2429,6 @@ def packed_romfs(repo, game, app, *, trinity_overlay=None, source=None):
              return source
          adapter, path = None, None
      # The title can have a provisional profile. Keep its native defaults with the title's build inputs in the repository.
