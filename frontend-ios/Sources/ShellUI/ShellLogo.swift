@@ -162,14 +162,14 @@ private struct LogoVideo: UIViewRepresentable {
             player.play()
             // The link retains this view, so it is invalidated above whenever playback stops.
             if link == nil {
-                let new = CADisplayLink(target: self, selector: #selector(draw))
+                let new = CADisplayLink(target: self, selector: #selector(renderFrame))
                 new.preferredFrameRateRange = CAFrameRateRange(minimum: 20, maximum: 30, preferred: 24)
                 new.add(to: .main, forMode: .common)
                 link = new
             }
         }
 
-        @objc private func draw() {
+        @objc private func renderFrame() {
             let time = output.itemTime(forHostTime: CACurrentMediaTime())
             guard output.hasNewPixelBuffer(forItemTime: time),
                   let buffer = output.copyPixelBuffer(forItemTime: time, itemTimeForDisplay: nil),
