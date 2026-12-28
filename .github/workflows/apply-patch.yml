@@ -8,8 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          git apply --index upgrade-1.5.7.patch*
+          U=frontend-ios/Sources/ShellUI
+          git apply --index --exclude=$U/ShellLogo.swift upgrade-1.5.7.patch*
+          mv ShellLogo.swift* $U/ShellLogo.swift
+          mv LibraryView.swift* $U/LibraryView.swift
+          git rm -q --cached --ignore-unmatch 'ShellLogo.swift*' 'LibraryView.swift*'
           git rm -q upgrade-1.5.7.patch*
+          git add -A
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Upgrade to NX2Apple 1.5.7 and fix logo build error"
