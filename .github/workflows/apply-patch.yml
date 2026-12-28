@@ -7,15 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - run: |
+          git apply --index upgrade-1.5.7.patch*
+          git rm -q upgrade-1.5.7.patch*
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f frontend-ios/Sources/ShellUI/ShellLogo.swift ]; then
-            git revert --no-edit "$(git log -1 --format=%H --grep='^Animated Long Tran Port logo')"
-          fi
-          git apply --index upgrade-1.5.6.patch
-          git rm -q upgrade-1.5.6.patch
-          git commit -m "Upgrade to NX2Apple 1.5.6 with looping Long Tran Port logo"
+          git commit -m "Upgrade to NX2Apple 1.5.7 and fix logo build error"
           git push
