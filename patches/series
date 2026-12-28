@@ -36,6 +36,7 @@
 0088-build-seed-preserve-dlc-aoc-and-harden-shader-ma.patch
 0089-tools-arm32-xlate-use-binary-stdin-and-lf-fixups.patch
 0090-tools-romfs-image-include-supplemental-gl-shader.patch
+0091-cheats-support-16-kb-rx-tail-page-code-caves-and.patch
 0094-ios-shell-driven-external-display-modes.patch
 0095-build-reuse-stamped-defaults-romfs.patch
 0096-ios-keep-external-display-phone-blank-with-a-con.patch

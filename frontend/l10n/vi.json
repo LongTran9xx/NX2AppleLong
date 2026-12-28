@@ -3701,5 +3701,14 @@
   "ios.host.menuQuitGame": "Thoát game",
   "launch.set.DM_WINDOW_TOP": "Giữ cửa sổ game luôn ở trên",
   "launch.set.DM_WINDOW_TOP.note": "Luôn nằm trên cửa sổ của ứng dụng khác. Toàn màn hình vẫn hoạt động.",
-  "macMenu.window.keepOnTop": "Giữ ở trên cùng"
+  "macMenu.window.keepOnTop": "Giữ ở trên cùng",
+  "cheats.cap.unbakedCode": "Không bake được trên iOS",
+  "cheats.overview.unbakedCodeHint": "%d cheat dạng code không bake ngoại tuyến được cho iOS nên vẫn bị tắt trên iPhone.",
+  "cheats.stat.unbakedCode": "%d không bake được",
+  "ios.ui.cheats.statUnbakedCode": "%lld không bake được",
+  "ios.ui.cheats.triageUnbakedText": "%lld cheat dạng code không bake ngoại tuyến được cho iPhone nên vẫn bị tắt.",
+  "ios.ui.cheats.unbakedBadge": "Không bake được trên iPhone",
+  "ios.ui.cheats.unbakedDefaultReason": "Đã bỏ qua khi bake code ngoại tuyến cho iPhone.",
+  "ios.ui.cheats.unbakedShort": "Không bake được",
+  "ios.ui.cheats.unbakedTapHint": "Cheat dạng code này không bake ngoại tuyến được cho iPhone."
 }
