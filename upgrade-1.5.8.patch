@@ -1,0 +1,1284 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index de849499..925b9f8f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,7 @@ Newest first. The fork follows upstream daily, so its game list and host fixes a
+ 
+ | Date | Version | What changed |
+ |---|---|---|
++| 2026-12-28 | v1.5.8 | **Fixed**: Backported `seedds/nxnative@1bc744425` as `patches/0092` to compute NVN zcull storage size with the hardware slice alignment while keeping `DMSH_CHAIN` unchanged (`e467dfaeb0f3`), fixing Unity texture initialization out-of-bounds boot crashes without forcing shader rebuilds (#2021, #2035). Updated `frontend-ios/Shell/App/SegSnap.h` to preserve Objective-C and Swift class and metaclass objects in `__DATA,__data` during teardown restore so returning to the iOS shared shell library and launching a second game no longer aborts with `Cycle in class list` (#2022 by @Mach-Chan). Aligned Windows `oodle_emu.py` with upstream `hle_oodle.c` bit-63 `legacy_lzna` and `fuzzSafe` handling plus the `OODLE ERROR : OodleLZ_Decompress` redirect signature, and prevented `driver.py` from clearing the Oodle callback on `decoder_sources`, DLC packs, or probe errors (#2035). Disabled MSBuild and VBCSCompiler resident nodes (`-nodeReuse:false`, `-p:UseSharedCompilation=false`, `MSBUILDDISABLENODEREUSE=1`, `DOTNET_CLI_UI_LANGUAGE=en`) in Windows `dotnet` build and publish steps, set `PYTHONIOENCODING=utf-8:replace`, enforced `errors='replace'` across all text-mode `subprocess` calls in `frontend-qt/nspb_qt/`, and added permanent CI protocol and AST contract tests (#2017, #2035, #2036). **Known issues**: `v1.5.8-rc1` awaits physical Mac/iPhone Unity and consecutive shared-shell game switching verification plus physical Windows build verification before promoting to final `v1.5.8`, Windows self-updater file replacement (#2017 item 4) remains open, previously built NVN games from `v1.5.5` or older compile once on first launch (#449, #1996), and physical CoreNFC tag reading remains omitted on iOS (#1740). |
+ | 2026-12-27 | v1.5.7 | **Fixed**: Fixed the Windows `v1.5.6` build startup crash (`TypeError: function() argument 'code' must be code, not str`) by replacing `class _WinCDLL(_orig_cdll)` with a callable wrapper in `driver.py`, removing the duplicate `ctypes.CDLL` hook in `shim.py`, and adding end-to-end `sitecustomize.py` composition regression tests (#2006, #2007). Added `patches/0091` to pad the RX image to 16 KB `rx_end` when baking cheats so community ARM64 code caves placed in zero-filled tail padding (including shared multi-variant caves) bake offline while keeping non-zero `.rodata` protected, and split amber "Baking not supported" (`unbaked_code`) badges from red "Safety block" (`unsafe_code`) badges across Mac, Windows Qt, and iOS in all 10 languages (#2019). Restored the Mac iOS cheat fast-bake button for standalone `.ipa`/`.framework` builds and already-baked code cheats with explicit export and disconnected-device guidance, and fixed "Rebuild with existing seed and .img" on up-to-date games dropping `--from-seed` and `--title-id` (#2015, #2018). **Changed**: Refreshed all 6 README languages and both `2400x848` README hero banners to 754 game profiles, 82 Switch 2 titles, and `v1.5.6` highlights while removing retired patch references (#2002). **Known issues**: `v1.5.7-rc2` awaits physical Windows 11 end-to-end build verification and physical iPhone/iPad cheat verification with the packaged builds before promoting to final `v1.5.7`, previously built NVN games from `v1.5.5` or older compile once on first launch (#449, #1996), and physical CoreNFC tag reading remains omitted on iOS (#1740). |
+ | 2026-12-27 | v1.5.6 | **New**: Added a tri-state select-all and deselect-all checkbox to the batch refresh summary row in both the Mac (SwiftUI) and Windows (Qt) launchers (#1971). Refreshed all 6 README languages, `GAMES*.md`, `.github/badges/games.json`, and the GitHub Pages compatibility index to 754 documented game profiles and 82 Switch 2 titles. **Changed**: Synced the bundled engine upstream pin from `4a226034aec1` to `60ee926e97d1` across 495 upstream commits (`DMSH_CHAIN` `52ce8b6964cb` to `e467dfaeb0f3`), expanding documented game profiles from 645 to 754 (+109, including 82 Switch 2 titles, +31) while retiring 7 redundant or high-conflict fork patches (`0032` shader prefetch, `0033` display-interval, `0038` CPU BC decode, `0055` adaptive memory convergence, `0056` `DM_NVN_TEX_MIP_SKIP`, `0080` Pokopia / virtual Switch 2 mouse, and `0081` GPU BC-to-ASTC transcode) down to 37 patches, stripping `DM_SCREEN_ASPECT` and `portrait-full` from patch `0020` while keeping shared-shell landscape `DM_PICTURE_FIT=stretch`, re-anchoring concurrent Metal compilation in patch `0058`, auto-generating `dm/ios/Sources/player_env.h`, extending `verify_teardown_statics.py` across `nvn_dirty.c` and `nvn_owner.m`, fixing `nvn_dirty_teardown`, `own_teardown`, and `nvn_ft_poll` cross-game teardown and self-deadlocks, wiring `0009` runtime `DM_GAME_FPS_MAX`, `mem_stack`, and `app_pool` profile overrides, and aligning Windows Qt with `extra_dirs(env=None)`, JSON array encoding for `DM_GAMES_DIR`, 8-slot `DM_GAME_MENU_TEXT`, `Launcher.m` in-game gear menu parity, and `front_ios_quit()` (#1996). **Fixed**: Stopped `nvn_teardown.inc` from passing `hm_rel` (`CFRelease`) on `(void *)1` sentinel eviction tables (`g_pso_evict`, `g_pso_hy_evict`, `g_cps_evict`, and `g_pso_mtk_evict`), cleared `g_pbase_trimmed` and `g_pso_mtk_warm`, and added a `t_mtl_teardown.m` regression test so NVN games return cleanly to the iOS shared shell instead of crashing to the Home Screen (#1999). Fixed iOS shared-shell Picture Stretch (`DM_PICTURE_FIT=stretch`) by positioning `gameClip` with `bounds` and `center` in `front_ios.m` `viewDidLayoutSubviews` so layout passes no longer overwrite `ShellMain.m` stretch transforms, adding centered offset math plus `dm_shell_refresh_picture_stretch()` for instant in-game toggling, and enforcing mutual exclusion with `DM_VIEWPORT_CUSTOM=1` across iOS game settings and the Mac, iOS, and Windows `Launcher.m` in-game gear menus (#1966, #1976, #1999). Guarded `ctypes.CDLL(None)` calls in `dmsh_mtlcache.py` and `pack_ipa.py` so Windows packaging no longer aborts with `TypeError` (#1998). Restored the `Increased Memory Limit` entitlement during Mac re-signing by removing stale `DM_ENTITLEMENTS=""` poisoning, forcing a fresh rebuild when the entitlement is missing, and adding a single automatic fallback retry (#1994). Fixed Windows LLVM-MinGW 23.1.4 SPIRV-Cross builds importing `__hash_memory` so exported iOS/iPadOS 26.2 frameworks load cleanly (#1988 by @lyx5220). **Known issues**: Previously built NVN games compile once on first launch after updating because `DMSH_CHAIN` moved to `e467dfaeb0f3` (#449, #1996), physical iPadOS tablet layouts and broader multi-game soak testing await community feedback after physical macOS, Windows 11, and iPhone 17 Pro Max (iOS 27.2.1) verification passed, and physical CoreNFC tag reading remains omitted on iOS because `NFC TAG` breaks free 7-day signing (#1740). |
+ | 2026-12-20 | v1.5.5 | **New**: Added a Switch-style landscape square-icon grid library mode (`LandscapeGridView`) alongside Cover Flow in the iOS shared shell with a persisted single-icon native Liquid Glass top-bar switcher, adaptive 6-to-7 column layout preferring native 1:1 NACP icons, floating bottom focus dock with touch and 2D off-screen controller navigation, and full context menu parity (#1938, #1954). Added an automated static teardown coverage gate (`verify_teardown_statics.py`), cleared all 74 remaining `pending_teardown` statics in patch `0041`, and serialized `mp_census_queue` draining after `nq_worker` joins (#1854, #1859, #1934). Added Windows spaceless ASCII iPhoneOS SDK path resolution and `xcrun_shim --kill-cache` support (#1851, #1934), launched the bilingual `/10k` GitHub Pages milestone page, and updated all 6 README languages, `GAMES*.md`, and badges to 645 profiles and 51 Switch 2 titles (#1862, #1892, #1921, #1922, #1926, #1931, #1937). **Changed**: Synced the bundled engine upstream pin from `100a5f2fe9e5` to `4a226034aec1` across 522 upstream commits (`DMSH_CHAIN` `e35f77e5041d` to `52ce8b6964cb`), expanding documented game profiles from 486 to 645 (+159, including 51 Switch 2 titles) while maintaining 44 fork patches, bringing upstream iOS ARM32 `.ipa` packaging with mirrored Windows `# ARCH 32` validation, `arm32_bridges_gen.h` generation, and iOS `arm32_teardown()`, Mac `Window > Keep on Top`, `DM_AUDIO_MUTE`, `DM_PAD_LETTERS`, relaxed minimum and recommended Metal compiler gating, and 10-language UI localization (#1885, #1894, #1916, #1917, #1918, #1934, #1937, #1942). Externalized fork settings docs into `patches/fork_settings.md` (#1855) and refactored patch `0053` pipeline argument binding with an AST scope gate (#1852). **Fixed**: Made `MTL_HUD_ENABLED` and `DM_HUD_PER_LAYER` strictly opt-in in iOS `ShellMain.m` using the 5-tier Performance HUD priority to stop iPadOS 26.2 `libMTLHud` memory leaks and frame-rate collapse after ~10 minutes (#1961, #1965). Prioritized `RomFS.defaults.img` matched against `game.manifest.json` `romfs_identity` across Mac and Windows builds, archives, shared-shell copies, and post-build cleanup so default-overlay titles such as Persona 5 Royal and GRID Autosport pass shared-shell validation (#1959, #1964, #1967). Deferred Mac Manage menu shader-seed scans to eliminate multi-second freezes (#1935 by @liyaoxuan) and parsed fragment-first GameMaker shader tables such as Katana ZERO in Windows `gm_shaders.py` (#1951 by @tylika93). Fixed permanent hangs when quitting OpenGL/EGL games back to the iOS shared shell by releasing `g_gl_mu` and clearing `g_cur_key` TLS before parking guest threads, and fixed iOS multi-user preselection by always emitting `DM_USER` (including slot 1), scoping `UserDefaults["account.user"]` fallback to standalone apps, and resetting `g_last_user` to `-1` in `dm_account_teardown()` (#1955). Fixed unresponsive Windows build-page Cheats and Amiibo selection buttons, Amiibo folder reveal, and leftover Chinese Mac wording (#1952), and made Windows top-bar `LauncherSegmented` switch immediately on press with hover feedback and an expanded 56pt vertical hit target (#1953). Hardened the Windows build and runtime pipeline by fixing `arm32_xlate` binary stdin handling and bundling precompiled `arm32_xlate`, adding offline `metal-pack` support with spaced and non-ASCII path handling, packing `pso_manifest.tsv.gz`, supporting NVN plus GL hybrid shared-shell `DMMSLTR1` trailers, aligning standalone and shared-shell `Launcher.m` lock keys and 60 Hz filtering, fixing the `CheatSlips` dialog (#1919) and `llvm` toolchain detection (#1928) with cross-platform contract tests, capping `shader_split` workers under emulated Oodle (#1839), normalizing RomFS paths to POSIX slashes (#1840), and stabilizing Windows CI fetches for `SPIRV-Cross` and `glslang.zip` (#1940, #1941, #1942). Fixed iOS shared-shell `ShellDataIndex` scan cache poisoning, blocked importing shared `save_device` archives into secondary player slots, synced landscape grid touch and controller focus with a persistent Settings entry in the dock, filtered `DM_PAD_LAYOUT_PORTRAIT`, aligned single-game `DM_USER` save slots, paired `DM_PICTURE_FIT=stretch` with `DM_SCREEN_ASPECT`, filtered 40 and 120 fps on 60 Hz screens or Low Power Mode, aligned the landscape view toggle with single-icon native Liquid Glass controls, and repaired detail `PaneBanner` rendering (#1946, #1954). Fixed Windows `DM_PROF_TEX_BC_CPU=1` toggling and persistence, prevented `RefreshQueueManager` full-rebuild deadlocks, passed `--env-file` on Mac standalone IPA fast refreshes, aligned `MetalPin` with `32023.920` and Xcode 27.0 minimum gating, fixed Mac fast cheat baking alongside queue Bundle ID and `nxkit` fast-refresh prechecks, adapted Windows File Explorer wording across all 10 languages, and repaired `ScrollMemory` (#1947). Updated 11 Mac-only iOS shell prompts to platform-neutral wording across all 10 languages, completed the Chinese `ios.ui.needsNewerApp` reinstall text, unified player slot labels to `Player %lld`, removed macOS permission text from non-English `ios.setting.DM_KBD_PLAYER.note` translations, and added localization hygiene tests (#1949). Restored the iOS shared-shell `Picture Stretch` setting and scaling calculation (#1916), fixed 127-byte UTF-8 cheat key truncation, `unbaked_code` status reporting, and Mac IPA metadata lookup (#1886), skipped baking iOS cheat trampolines on macOS builds (#1905, #1933), lazily bound `oodle` during `--from-seed` NVN fast refreshes (#1904, #1930), kept the iOS settings gear reachable by touch during TV play with a controller (#1882), distinguished incomplete from version-mismatched `romfs.img` files in iOS data folder diagnostics (#1883), supported `IPPROTO_IP` options on offline local UDP sockets (#1881), aligned Mac and Windows `metal.other` failure classifiers with upstream compiler halt text (#1934), switched Mac top-bar `PlayerPicker` to `LauncherDropdown`, prevented Qt top-nav clicks from reaching the window title bar, wrote `v1` `save.users` for older-engine games, and stopped double-counting game files in build space estimates. **Known issues**: Previously built NVN games compile once on first launch after updating because `DMSH_CHAIN` moved to `52ce8b6964cb` (#449, #1885, #1917, #1934), physical iPadOS 26.2 10-minute `libMTLHud` soak, iOS/Windows ARM32 packaging, `xcrun_shim --kill-cache`, and physical iPad layout checks await broader hardware validation after Windows 11, macOS, and iPhone 17 Pro Max core flows and dual-platform standalone IPAs passed, and physical CoreNFC tag reading remains omitted on iOS because `NFC TAG` breaks free 7-day signing (#1740). |
+diff --git a/CHANGELOG.zh-CN.md b/CHANGELOG.zh-CN.md
+index ce2a9ad8..1f25e8ed 100644
+--- a/CHANGELOG.zh-CN.md
++++ b/CHANGELOG.zh-CN.md
+@@ -6,6 +6,7 @@ NX2Apple 的版本历史，最新在上，每个版本的完整说明见[发布
+ 
+ | 日期 | 版本 | 变更 |
+ |---|---|---|
++| 2026-12-28 | v1.5.8 | **修复**：单点回移植上游 `seedds/nxnative@1bc744425` 为补丁 `0092`，按硬件切片对齐计算 `nvn_zcull_size` 且保持着色器链 `DMSH_CHAIN`（`e467dfaeb0f3`）不变，修复 Unity 游戏启动纹理初始化内存越界闪退并免除 `v1.5.6` / `v1.5.7` 重编着色器缓存（#2021、#2035）。更新 `frontend-ios/Shell/App/SegSnap.h` 在退回书架还原 `__DATA,__data` 时跳过 Swift 与 Objective-C 类及元类对象，修复 iOS 共享壳从一款游戏返回书架后直接启动下一款游戏触发 `Cycle in class list` 崩溃的问题（#2022，@Mach-Chan）。将 Windows 端 `oodle_emu.py` 对齐上游 `hle_oodle.c` 的 63 位 `legacy_lzna` 标志、`fuzzSafe` 处理与 `OODLE ERROR : OodleLZ_Decompress` 特征串，并阻止 `driver.py` 在 `decoder_sources`、DLC 包或探测异常时误清 Oodle 回调（#2035）。为 Windows 端 `dotnet` 构建与发布步骤统一禁用 MSBuild/VBCSCompiler 常驻节点与共享编译（`-nodeReuse:false`、`-p:UseSharedCompilation=false`、`MSBUILDDISABLENODEREUSE=1`、`DOTNET_CLI_UI_LANGUAGE=en`），设置 `PYTHONIOENCODING=utf-8:replace`，为 `frontend-qt/nspb_qt/` 全仓文本模式子进程调用补齐 `errors='replace'` 并新增永久 CI 协议与 AST 契约测试（#2017、#2035、#2036）。**已知问题**：`v1.5.8-rc1` 尚待在物理 Mac/iPhone 复测 Unity 游戏与共享壳连续切换游戏回归并在物理 Windows 实测构建链路后再发正式版 `v1.5.8`，Windows 应用内自更新器替换文件问题（#2017 第 4 项）仍待后续修复，从 `v1.5.5` 或更早版本升级的 NVN 游戏首次启动会重新编译一次（#449、#1996），且 iOS 端仍不接入实体 CoreNFC 刷卡（#1740）。 |
+ | 2026-12-27 | v1.5.7 | **修复**：修复 Windows `v1.5.6` 启动构建必现的 `TypeError: function() argument 'code' must be code, not str` 回归崩溃，将 `driver.py` 中的 `class _WinCDLL(_orig_cdll)` 改为函数包装、清除 `shim.py` 顶部重复 `ctypes.CDLL` 补丁并补充 `sitecustomize.py` 串联回归单测（#2006、#2007）。新增补丁 `0091` 在烘焙阶段将 RX 镜像对齐至 16 KB `rx_end`，离线烘焙落在全 0 尾页填充区的社区 ARM64 代码洞金手指（含多条目共用同一尾洞的变体分派）并保护非零 `.rodata`，同时在 Mac、Windows Qt 与 iOS 全 10 语种中将琥珀色「暂不支持烘焙」（`unbaked_code`）与红色「安全拦截」（`unsafe_code`）彻底拆分（#2019）。恢复 Mac 端单游戏 `.ipa`/独立 `.framework` 与已烘焙代码类金手指的 iOS 快刷重烘入口并补齐导出与未连机交付指引，同时修复已是最新版本游戏使用现有种子与 `.img` 重新构建时漏传 `--from-seed` 与 `--title-id` 的问题（#2015、#2018）。**变更**：刷新全部 6 语种 README 与 `2400x848` 中英文首页横幅至 754 款游戏配置、82 款 Switch 2 与 `v1.5.6` 最新特性并清除退役补丁说明（#2002）。**已知问题**：`v1.5.7-rc2` 尚待使用最终打包的成品包在物理 Windows 11 跑通构建验收及在物理 iPhone/iPad 验证金手指修复后再推正式版 `v1.5.7`，从 `v1.5.5` 或更早版本升级的 NVN 游戏首次启动会重新编译一次（#449、#1996），且 iOS 端仍不接入实体 CoreNFC 刷卡（#1740）。 |
+ | 2026-12-27 | v1.5.6 | **新增**：在 Mac（SwiftUI）与 Windows（Qt）启动器的批量刷新汇总行中新增三态全选与全不选复选框（#1971）。同步刷新全部 6 语种 README、`GAMES*.md`、`.github/badges/games.json` 与 GitHub Pages 兼容索引至 754 款已收录游戏配置与 82 款 Switch 2 游戏。**变更**：将内置引擎上游固定点从 `4a226034aec1` 推进至 `60ee926e97d1`，累计合入 495 次上游提交（着色器链 `DMSH_CHAIN` 由 `52ce8b6964cb` 更新至 `e467dfaeb0f3`），已收录兼容游戏从 645 款扩充至 754 款（新增 109 款，含 82 款 Switch 2 游戏，新增 31 款），精简退役 7 枚冗余或高冲突分支补丁（`0032` 着色器预取、`0033` 显示刷新间隔、`0038` CPU BC 解码、`0055` 自适应内存收敛、`0056` `DM_NVN_TEX_MIP_SKIP`、`0080` Pokopia / 虚拟 Switch 2 鼠标与 `0081` GPU BC 转 ASTC）至 37 枚补丁，从补丁 `0020` 剥离 `DM_SCREEN_ASPECT` 与 `portrait-full` 并完整保留共享壳横屏 `DM_PICTURE_FIT=stretch`，在补丁 `0058` 新架构中重挂并发 Metal 编译，自动生成 `dm/ios/Sources/player_env.h`，将 `verify_teardown_statics.py` 扩展覆盖 `nvn_dirty.c` 与 `nvn_owner.m` 并修复 `nvn_dirty_teardown`、`own_teardown` 与 `nvn_ft_poll` 跨游戏清理与自死锁，打通补丁 `0009` 的 `DM_GAME_FPS_MAX`、`mem_stack` 与 `app_pool` 运行时配置，并使 Windows Qt 全量对齐 `extra_dirs(env=None)`、`DM_GAMES_DIR` JSON 数组编码、8 槽位 `DM_GAME_MENU_TEXT`、`Launcher.m` 局内齿轮菜单及 `front_ios_quit()`（#1996）。**修复**：修复 `nvn_teardown.inc` 对存 `(void *)1` 哨兵值的分代驱逐表（`g_pso_evict`、`g_pso_hy_evict`、`g_cps_evict`、`g_pso_mtk_evict`）误调 `hm_rel`（`CFRelease`）引发 `SIGBUS` 导致 NVN 游戏退回共享壳书架闪退回桌面的问题，补清 `g_pbase_trimmed` 与 `g_pso_mtk_warm` 并新增 `t_mtl_teardown.m` 回归单测（#1999）。修复 iOS 共享壳横屏画面拉伸（`DM_PICTURE_FIT=stretch`），将 `front_ios.m` `viewDidLayoutSubviews` 改为用 `bounds` 与 `center` 布局 `gameClip` 防止重排破坏 `ShellMain.m` 拉伸 `transform`，补齐居中偏移与 `dm_shell_refresh_picture_stretch()` 局内即时切换，并在 iOS 游戏设置与 Mac、iOS、Windows `Launcher.m` 三端局内齿轮菜单打通 `DM_PICTURE_FIT=stretch` 与 `DM_VIEWPORT_CUSTOM=1` 双向互斥（#1966、#1976、#1999）。为 `dmsh_mtlcache.py` 与 `pack_ipa.py` 中的 `ctypes.CDLL(None)` 调用补充平台防护，修复 Windows 打包阶段 `TypeError` 崩溃（#1998）。修复 Mac 端续签（Resign）漏掉大内存模式（Increased Memory Limit）权限的问题，移除旧 `DM_ENTITLEMENTS=""` 毒化并补齐缺失权限强制重建与单次自动降级回退（#1994）。修复 Windows LLVM-MinGW 23.1.4 编译 SPIRV-Cross 导入 `__hash_memory` 导致 iOS/iPadOS 26.2 无法加载框架的 libc++ 可用性问题（#1988，@lyx5220）。**已知问题**：由于着色器链 `DMSH_CHAIN` 更新至 `e467dfaeb0f3`，此前构建的 NVN 游戏在升级后首次启动会重新编译一次（#449、#1996），在物理 macOS、Windows 11 与 iPhone 17 Pro Max（iOS 27.2.1）通过端到端实测后，物理 iPadOS 平板排版与更广泛多游戏压力回归仍待后续社区反馈，且由于 `NFC TAG` 权限会破坏免费 7 天签名，iOS 端仍不接入实体 CoreNFC 刷卡（#1740）。 |
+ | 2026-12-20 | v1.5.5 | **新增**：在 iOS 共享壳横屏游戏库中新增与封面流并列的 Switch「所有软件」风格方形图标网格模式（`LandscapeGridView`），右上角提供持久化单图标原生液态玻璃切换按钮、优先展示原生 1:1 NACP 图标的 6 至 7 列自适应封面墙、兼顾触屏快捷按钮与跨离屏行 2D 手柄导航的底部悬浮聚焦条，并完整保留长按上下文菜单（#1938、#1954）。新增静态变量卸载覆盖门禁（`verify_teardown_statics.py`），清零补丁 `0041` 全部 74 项 `pending_teardown` 遗留，并将 `mp_census_queue` 排空顺序调整至 `nq_worker` 线程回收之后（#1854、#1859、#1934）。新增 Windows 无空格 ASCII iPhoneOS SDK 路径解析与 `xcrun_shim --kill-cache` 兼容（#1851、#1934），上线中英双语 `/10k` GitHub Pages 里程碑页面，并将全 6 语种 README、`GAMES*.md` 与徽章同步至 645 款游戏与 51 款 Switch 2（#1862、#1892、#1921、#1922、#1926、#1931、#1937）。**变更**：将内置引擎上游固定点从 `100a5f2fe9e5` 推进至 `4a226034aec1`，累计合入 522 次上游提交（着色器链 `DMSH_CHAIN` 由 `e35f77e5041d` 更新至 `52ce8b6964cb`），已收录游戏配置从 486 款扩充至 645 款（新增 159 款，含 51 款 Switch 2），当前维护 44 枚分支补丁，引入上游 iOS ARM32 `.ipa` 打包并同步 Windows `# ARCH 32` 校验、`arm32_bridges_gen.h` 生成与 iOS `arm32_teardown()`、Mac 窗口置顶 `Window > Keep on Top`、`DM_AUDIO_MUTE`、`DM_PAD_LETTERS`、放宽的 Metal 最低/推荐编译器版本门槛与 10 语种界面本地化（#1885、#1894、#1916、#1917、#1918、#1934、#1937、#1942）。将分支设置文档外置至 `patches/fork_settings.md`（#1855），并重构补丁 `0053` 管线参数签名绑定与 AST 作用域门禁（#1852）。**修复**：将 iOS 共享壳 `ShellMain.m` 的 `MTL_HUD_ENABLED` 与 `DM_HUD_PER_LAYER` 改为严格按 5 层性能 HUD 优先级按需启用，消除 iPadOS 26.2 `libMTLHud` 持续内存泄漏与约 10 分钟后严重掉帧（#1961、#1965）。在 Mac 与 Windows 构建、归档、共享壳数据拷贝及构后清理中优先选取与 `game.manifest.json` `romfs_identity` 匹配的 `RomFS.defaults.img`，修复《女神异闻录 5 皇家版》与《GRID Autosport》等游戏在共享壳校验失败的问题（#1959、#1964、#1967）。将 Mac「管理」菜单种子重建检测改为惰性求值以消除打开卡顿（#1935，@liyaoxuan），并在 Windows `gm_shaders.py` 中支持 fragment-first GameMaker 着色器表以兼容《武士零》等游戏（#1951，@tylika93）。修复 OpenGL/EGL 游戏点击局内齿轮退回 iOS 共享壳时因停泊线程持 `g_gl_mu` 并在 `cur_release` 自死锁导致的永久卡死，同时修复 `ShellHostModel` 切回玩家 1 漏传 `DM_USER="1"`、`front_ios.m` 共享壳误读 `account.user` 与 `dm_account_teardown()` 未复位 `g_last_user = -1` 导致切换玩家仍加载旧用户存档的问题（#1955）。修复 Windows 构建页金手指与 Amiibo 自选按钮点击无反应、Amiibo 目录打开与中文 Mac 残留文案（#1952），并优化顶部 `LauncherSegmented` 改为按下即切、悬停微亮高亮与 56pt 垂直热区，消除切换不跟手与误拖窗口问题（#1953）。全面加固 Windows 构建与运行管线，修复 `arm32_xlate` 二进制 stdin 读取并随包预编译，补齐离线 `metal-pack` 与含空格及非 ASCII 路径兼容、打包 `pso_manifest.tsv.gz`、支持 NVN 与 GL 混合共享壳 `DMMSLTR1` 尾块，对齐独立包与共享壳 `Launcher.m` 锁键与 60Hz 过滤，修复 `CheatSlips` 弹窗（#1919）与 `llvm` 工具链检测（#1928）并补充跨端契约测试，限制模拟 Oodle 着色器拆分并发数（#1839），规范 RomFS 路径为 POSIX 斜杠（#1840），并加固 Windows 构建工作流中的 `SPIRV-Cross` 与 `glslang.zip` 获取解压（#1940、#1941、#1942）。修复 iOS 共享壳 `ShellDataIndex` 扫描缓存污染、禁止非主玩家槽导入共享 `save_device` 存档、同步横屏网格触控与手柄焦点并在全部状态保留 Dock 设置入口、过滤 `DM_PAD_LAYOUT_PORTRAIT`、对齐单游戏 `DM_USER` 存档槽位、让 `DM_PICTURE_FIT=stretch` 适配 `DM_SCREEN_ASPECT`、在 60Hz 或低电量模式过滤 40 与 120fps、统一横屏顶栏单图标原生液态玻璃切换按钮并修复详情页 `PaneBanner` 横幅（#1946、#1954）。修复 Windows `DM_PROF_TEX_BC_CPU=1` 开关与持久化、消除 `RefreshQueueManager` 完整重建死锁、为 Mac 独立 IPA 快刷补传 `--env-file`、将 `MetalPin` 对齐至 `32023.920` 与 Xcode 27.0 最低门槛、修复 Mac 金手指快烘及队列 Bundle ID 与 `nxkit` 快刷预检、适配 Windows 全 10 语种文件资源管理器文案并修复 `ScrollMemory`（#1947）。将全部 10 语种中 11 条仅提 Mac 的 iOS 壳提示改为平台中性表述、补全中文 `ios.ui.needsNewerApp` 重新安装提示、统一玩家槽位为「玩家 %lld」、清理非英语 `ios.setting.DM_KBD_PLAYER.note` 中的 macOS 权限说明并新增本地化校验单测（#1949）。恢复 iOS 共享壳游戏设置中的画面拉伸（`Stretch`）选项与缩放计算（#1916），修复 127 字节 UTF-8 金手指键截断、`unbaked_code` 状态误判与 Mac IPA 元数据读取（#1886），修复 macOS 构建误烘 iOS 金手指 trampoline 的问题（#1905、#1933），在 `--from-seed` NVN 快刷中按需懒绑定 `oodle`（#1904、#1930），修复 iOS 外接电视配手柄时设置齿轮无法触屏唤醒（#1882），细分 iOS 数据目录中不完整与版本不匹配的 `romfs.img` 诊断提示（#1883），支持离线本地 UDP socket 的 `IPPROTO_IP` 选项（#1881），双端对齐上游编译器停机文案的 `metal.other` 失败分类（#1934），Mac 顶栏玩家选择器切换为 `LauncherDropdown`，阻止 Qt 顶栏点击穿透窗口标题栏，旧引擎游戏写回 `v1` 格式 `save.users`，构建空间估算不再重复计入同一游戏文件。**已知问题**：由于着色器链 `DMSH_CHAIN` 更新至 `52ce8b6964cb`，已构建的 NVN 游戏升级后首次启动会重新编译一次（#449、#1885、#1917、#1934），在 Windows 11、macOS 成品包及双端独立 IPA 通过 iPhone 17 Pro Max 核心功能实测后，物理 iPadOS 26.2 连续 10 分钟 `libMTLHud` 长烤、iOS/Windows ARM32 打包、`xcrun_shim --kill-cache` 与物理 iPad 排版仍待更广泛物理设备验收，且由于 `NFC TAG` 权限会破坏免费 7 天签名，iOS 端仍不接入实体 CoreNFC 刷卡（#1740）。 |
+diff --git a/frontend-ios/Shell/App/SegSnap.h b/frontend-ios/Shell/App/SegSnap.h
+index 5ce27ed5..8630836e 100644
+--- a/frontend-ios/Shell/App/SegSnap.h
++++ b/frontend-ios/Shell/App/SegSnap.h
+@@ -2,11 +2,13 @@
+ // Preserves initial non-zero bytes in __data, __common and __bss (including unaligned head and
+ // tail bytes in [0..7] around 8-byte aligned interior words) so returning to the library resets
+ // a game framework's static state cleanly without losing dyld or initializer writes.
++// Class objects in __data are left out of the restore, because the Objective-C runtime owns them.
+ #ifndef DM_SHELL_SEG_SNAP_H
+ #define DM_SHELL_SEG_SNAP_H
+ 
+ #include <mach-o/getsect.h>
+ #include <mach-o/loader.h>
++#include <objc/runtime.h>
+ #include <stddef.h>
+ #include <stdint.h>
+ #include <stdlib.h>
+@@ -14,10 +16,22 @@
+ #include <sys/mman.h>
+ #include <unistd.h>
+ 
++// isa, superclass, cache (two words) and data. Swift metadata may follow.
++#define DM_OBJC_CLASS_SIZE (5U * sizeof(void *))
++
++// ShellMain.m builds this header with ARC, the tests build it as C.
++#if __has_feature(objc_arc)
++#define DM_OBJC_CAST(type, value) ((__bridge type)(value))
++#else
++#define DM_OBJC_CAST(type, value) ((type)(value))
++#endif
++
+ typedef struct {
+     uint8_t *data_ptr;
+     uint8_t *data_snap;
+     size_t data_sz;
++    size_t *class_off; // ascending offsets into data_ptr
++    size_t nclass;
+     uint8_t *common_ptr;
+     uint8_t *common_snap;
+     size_t common_sz;
+@@ -34,6 +48,7 @@ typedef struct {
+ static inline __attribute__((unused)) void dm_seg_snap_free(DmSegSnap *s) {
+     if (!s) return;
+     free(s->data_snap);
++    free(s->class_off);
+     free(s->common_snap);
+     free(s->bss_nz);
+     memset(s, 0, sizeof *s);
+@@ -134,6 +149,29 @@ static inline __attribute__((unused)) void dm_seg_snap_save_raw(
+     }
+ }
+ 
++// Swift puts class objects, and the metaclasses of its NSObject subclasses, into __data. Once such a class is used,
++// the runtime keeps its state in the object and links it into the process-wide class tree. Putting the initial bytes
++// back makes the runtime add the class a second time, and the next walk of the tree aborts with "Cycle in class list".
++static inline __attribute__((unused)) void dm_seg_snap_find_classes(const struct mach_header_64 *mh, DmSegSnap *s) {
++    unsigned long sz = 0;
++    void **list = (void **)(void *)getsectiondata(mh, "__DATA_CONST", "__objc_classlist", &sz);
++    if (!list) list = (void **)(void *)getsectiondata(mh, "__DATA", "__objc_classlist", &sz);
++    size_t n = list ? sz / sizeof *list : 0;
++    if (!n || !s->data_ptr || s->data_sz < DM_OBJC_CLASS_SIZE) return;
++    s->class_off = (size_t *)malloc(2U * n * sizeof *s->class_off);
++    if (!s->class_off) return;
++    uintptr_t d0 = (uintptr_t)s->data_ptr;
++    for (size_t i = 0; i < n; i++) {
++        uintptr_t objs[2] = { (uintptr_t)list[i], (uintptr_t)DM_OBJC_CAST(void *, object_getClass(DM_OBJC_CAST(id, list[i]))) };
++        for (int j = 0; j < 2; j++) {
++            if (objs[j] < d0 || objs[j] - d0 > s->data_sz - DM_OBJC_CLASS_SIZE) continue;
++            size_t k = s->nclass++;
++            for (; k > 0 && s->class_off[k - 1U] > objs[j] - d0; k--) s->class_off[k] = s->class_off[k - 1U];
++            s->class_off[k] = objs[j] - d0;
++        }
++    }
++}
++
+ static inline __attribute__((unused)) void dm_seg_snap_save(const struct mach_header_64 *mh, const char *segname, DmSegSnap *s) {
+     if (!mh || !segname || !s) return;
+     unsigned long dsz = 0, csz = 0, bsz = 0;
+@@ -141,11 +179,19 @@ static inline __attribute__((unused)) void dm_seg_snap_save(const struct mach_he
+     uint8_t *cptr = getsectiondata(mh, segname, "__common", &csz);
+     uint8_t *bptr = getsectiondata(mh, segname, "__bss", &bsz);
+     dm_seg_snap_save_raw(s, dptr, (size_t)dsz, cptr, (size_t)csz, bptr, (size_t)bsz);
++    dm_seg_snap_find_classes(mh, s);
+ }
+ 
+ static inline __attribute__((unused)) void dm_seg_snap_restore(const DmSegSnap *s) {
+     if (!s) return;
+-    if (s->data_ptr && s->data_snap && s->data_sz) memcpy(s->data_ptr, s->data_snap, s->data_sz);
++    if (s->data_ptr && s->data_snap && s->data_sz) {
++        size_t at = 0;
++        for (size_t i = 0; i < s->nclass; i++) {
++            if (s->class_off[i] > at) memcpy(s->data_ptr + at, s->data_snap + at, s->class_off[i] - at);
++            at = s->class_off[i] + DM_OBJC_CLASS_SIZE;
++        }
++        memcpy(s->data_ptr + at, s->data_snap + at, s->data_sz - at);
++    }
+     if (s->common_ptr && s->common_snap && s->common_sz) memcpy(s->common_ptr, s->common_snap, s->common_sz);
+     if (s->bss_ptr && s->bss_sz) {
+         uintptr_t b0 = (uintptr_t)s->bss_ptr;
+diff --git a/frontend-qt/nspb_qt/amiibo.py b/frontend-qt/nspb_qt/amiibo.py
+index 1fcbeed1..9090186a 100644
+--- a/frontend-qt/nspb_qt/amiibo.py
++++ b/frontend-qt/nspb_qt/amiibo.py
+@@ -901,6 +901,7 @@ def _list_device_apps_devicectl(device_id: str, *, xcrun_path: str = '/usr/bin/x
+             devicectl_list_apps_command(xcrun_path, device_id, tmp_json),
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=15,
+         )
+         if res.returncode != 0 or not os.path.isfile(tmp_json):
+@@ -937,6 +938,7 @@ def _push_file_devicectl(
+             devicectl_copy_to_command(xcrun_path, device_id, bundle_id, local_file, remote_path),
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=30,
+         )
+         if res.returncode == 0:
+diff --git a/frontend-qt/nspb_qt/app_update.py b/frontend-qt/nspb_qt/app_update.py
+index 545229f6..74e16b2a 100644
+--- a/frontend-qt/nspb_qt/app_update.py
++++ b/frontend-qt/nspb_qt/app_update.py
+@@ -22,7 +22,7 @@ import zipfile
+ from . import archive_guard as ag
+ 
+ #: Bump together with each release tag and `AppUpdateStore.appVersion` in Swift.
+-APP_VERSION = '1.5.7'
++APP_VERSION = '1.5.8'
+ 
+ MAX_UPDATE_ENTRIES = 40_000
+ MAX_UPDATE_BYTES = 2 * 1024 * 1024 * 1024
+diff --git a/frontend-qt/nspb_qt/model.py b/frontend-qt/nspb_qt/model.py
+index d2f27c6e..be069e61 100644
+--- a/frontend-qt/nspb_qt/model.py
++++ b/frontend-qt/nspb_qt/model.py
+@@ -1466,8 +1466,8 @@ class Model(QObject):
+                 try:
+                     r = subprocess.run([git, '-C', self.repo_path, 'rev-list', '--count',
+                                         'HEAD..origin/main'],
+-                                       capture_output=True, text=True, env=pu.child_env(),
+-                                       **pu.no_window_kwargs())
++                                       capture_output=True, text=True, errors='replace',
++                                       env=pu.child_env(), **pu.no_window_kwargs())
+                     behind = int(r.stdout.strip() or 0) if r.returncode == 0 else -1
+                 except (OSError, ValueError):
+                     behind = -1
+diff --git a/frontend-qt/nspb_qt/platform_util.py b/frontend-qt/nspb_qt/platform_util.py
+index ea051a63..9818df29 100644
+--- a/frontend-qt/nspb_qt/platform_util.py
++++ b/frontend-qt/nspb_qt/platform_util.py
+@@ -244,7 +244,8 @@ def venv_base(preferred: str) -> str | None:
+ def _python_version(py: str) -> str:
+     try:
+         r = subprocess.run([py, '-c', 'import sys;print("%d.%d"%sys.version_info[:2])'],
+-                           capture_output=True, text=True, timeout=20, env=child_env())
++                           capture_output=True, text=True, errors='replace',
++                           timeout=20, env=child_env())
+         return r.stdout.strip() if r.returncode == 0 else ''
+     except Exception:
+         return ''
+@@ -432,7 +433,8 @@ def dotnet_root(dotnet: str) -> str | None:
+     the build script derives and verifies its own in that case.
+     """
+     try:
+-        r = subprocess.run([dotnet, '--list-runtimes'], capture_output=True, text=True, timeout=60)
++        r = subprocess.run([dotnet, '--list-runtimes'], capture_output=True,
++                           text=True, errors='replace', timeout=60)
+         if r.returncode != 0:
+             return None
+     except Exception:
+@@ -491,7 +493,7 @@ def xcode_developer_dir() -> str:
+         return ''
+     try:
+         r = subprocess.run(['/usr/bin/xcode-select', '-p'], capture_output=True, text=True,
+-                           timeout=30)
++                           errors='replace', timeout=30)
+     except (OSError, subprocess.SubprocessError):
+         return ''
+     return (r.stdout or '').strip() if r.returncode == 0 else ''
+diff --git a/frontend-qt/nspb_qt/refresh_flow.py b/frontend-qt/nspb_qt/refresh_flow.py
+index 781519d7..dfdbc1de 100644
+--- a/frontend-qt/nspb_qt/refresh_flow.py
++++ b/frontend-qt/nspb_qt/refresh_flow.py
+@@ -789,6 +789,7 @@ def _read_engine_commit(engine_path: str) -> str:
+             ['git', '-C', engine_path, 'rev-parse', '--short=12', 'HEAD'],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=3,
+             **pu.no_window_kwargs(),
+         )
+@@ -798,6 +799,7 @@ def _read_engine_commit(engine_path: str) -> str:
+                 ['git', '-C', engine_path, 'status', '--porcelain', '--untracked-files=no'],
+                 capture_output=True,
+                 text=True,
++                errors='replace',
+                 timeout=3,
+                 **pu.no_window_kwargs(),
+             )
+@@ -827,6 +829,7 @@ def check_git_specific_changed(
+             ['git', '-C', engine_path, 'cat-file', '-e', f'{clean_commit}^{{commit}}'],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=3,
+             **pu.no_window_kwargs(),
+         )
+@@ -836,6 +839,7 @@ def check_git_specific_changed(
+             ['git', '-C', engine_path, 'diff', '--quiet', clean_commit, 'HEAD', '--', rel_dir],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=3,
+             **pu.no_window_kwargs(),
+         )
+@@ -1643,6 +1647,7 @@ def list_connected_ios_devices(xcrun_path: str = '/usr/bin/xcrun') -> list[Conne
+             [xcrun_path, 'devicectl', 'list', 'devices', '--json-output', tmp_json],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=10,
+         )
+         if res.returncode != 0 or not os.path.isfile(tmp_json):
+@@ -1761,6 +1766,7 @@ def pull_img_from_ios_device(
+             ],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=20,
+         )
+         if r.returncode == 0 and os.path.isfile(list_json):
+diff --git a/frontend-qt/nspb_qt/s2arm_builder.py b/frontend-qt/nspb_qt/s2arm_builder.py
+index 06fd090d..e5435c26 100644
+--- a/frontend-qt/nspb_qt/s2arm_builder.py
++++ b/frontend-qt/nspb_qt/s2arm_builder.py
+@@ -162,7 +162,8 @@ def find_dotnet_for_s2arm(
+ 
+     def _default_run(cmd: list[str], env: dict[str, str]) -> tuple[int, str]:
+         try:
+-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, env=env, **pu.no_window_kwargs())
++            r = subprocess.run(cmd, capture_output=True, text=True, errors='replace',
++                               timeout=30, env=env, **pu.no_window_kwargs())
+             return r.returncode, r.stdout or ''
+         except Exception:
+             return 1, ''
+@@ -235,6 +236,7 @@ def missing_python_packages(
+                 [python_exe, '-c', probe],
+                 capture_output=True,
+                 text=True,
++                errors='replace',
+                 timeout=30,
+                 env=pu.child_env(),
+                 **pu.no_window_kwargs(),
+diff --git a/frontend-qt/nspb_qt/seed_compression.py b/frontend-qt/nspb_qt/seed_compression.py
+index a6dcd766..87af5c15 100644
+--- a/frontend-qt/nspb_qt/seed_compression.py
++++ b/frontend-qt/nspb_qt/seed_compression.py
+@@ -170,6 +170,7 @@ def _python_has_zstd(python_exe: str, env: Mapping[str, str] | None = None) -> b
+             [python_exe, '-c', probe],
+             capture_output=True,
+             text=True,
++            errors='replace',
+             timeout=10,
+             env=dict(env) if env is not None else pu.child_env(),
+             **pu.no_window_kwargs(),
+diff --git a/frontend-qt/nspb_qt/win/driver.py b/frontend-qt/nspb_qt/win/driver.py
+index 751a2882..89fa9cdd 100644
+--- a/frontend-qt/nspb_qt/win/driver.py
++++ b/frontend-qt/nspb_qt/win/driver.py
+@@ -627,6 +627,16 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+             raise BuildError(f'nx_extract was not built from the in-repo source '
+                              f'(embedded {got} / in repo {want})')
+ 
++    def _dotnet_build_env(env):
++        base = dict(env if env is not None else os.environ)
++        # Prevent MSBuild/VBCSCompiler background server nodes from outliving `dotnet.exe`
++        # and tripping the 5 s process-group straggler watchdog, and keep build output UTF-8 safe
++        # on non-English Windows code pages (issue #2017).
++        base['MSBUILDDISABLENODEREUSE'] = '1'
++        base['DOTNET_CLI_UI_LANGUAGE'] = 'en'
++        base.setdefault('DOTNET_CLI_TELEMETRY_OPTOUT', '1')
++        return base
++
+     def build_nx_extract(repo_: Path, work: Path, logs: Path, env, *a, **kw):
+         """Use the executable shipped with this engine, or build it for a source checkout."""
+         repo_p = Path(repo_)
+@@ -655,9 +665,10 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+         with tempfile.TemporaryDirectory(prefix='nx_extract_') as td, \
+                 tempfile.TemporaryDirectory(prefix='nx_extract_art_') as art:
+             mod.run([dotnet, 'build', proj, '-c', 'Release',
+-                     '-p:PublishAot=false', *tc.csc_tool_args(), '--artifacts-path', art,
++                     '-p:PublishAot=false', '-nodeReuse:false', '-p:UseSharedCompilation=false',
++                     *tc.csc_tool_args(), '--artifacts-path', art,
+                      '-o', td, '-v', 'quiet', '-nologo'],
+-                    Path(logs) / 'nx_extract_build.log', env=env)
++                    Path(logs) / 'nx_extract_build.log', env=_dotnet_build_env(env))
+             exe = Path(td) / 'nx_extract.exe'
+             if not exe.exists():
+                 raise BuildError(f'nx_extract built without nx_extract.exe (see '
+@@ -695,9 +706,10 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+         with tempfile.TemporaryDirectory(prefix='nx_extract_') as td, \
+                 tempfile.TemporaryDirectory(prefix='nx_extract_art_') as art:
+             mod.run([dotnet, 'build', proj, '-c', 'Release', '-p:PublishAot=false',
++                     '-nodeReuse:false', '-p:UseSharedCompilation=false',
+                      *tc.csc_tool_args(), '--artifacts-path', art, '-o', td, '-v', 'quiet',
+                      '-nologo'],
+-                    log, env=env if env is not None else os.environ)
++                    log, env=_dotnet_build_env(env))
+             exe = Path(td) / 'nx_extract.exe'
+             if not exe.exists():
+                 raise BuildError(f'nx_extract built without nx_extract.exe (see {log})')
+@@ -1246,6 +1258,9 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+         except Exception:
+             pg = None
+ 
++    def _norm_rom_key(path) -> str:
++        return os.path.normcase(os.path.normpath(str(path)))
++
+     if pg is not None:
+         if not hasattr(pg, '_nspb_orig_build_sources') and hasattr(pg, 'build_sources'):
+             pg._nspb_orig_build_sources = pg.build_sources
+@@ -1259,13 +1274,50 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+                     if not isinstance(cache, dict):
+                         cache = {}
+                         mod._nspb_build_sources_oodle = cache
+-                    cache[str(romfs)] = bool(res['oodle_packs'][0])
++                    val = bool(res['oodle_packs'][0])
++                    cache[str(romfs)] = val
++                    cache[_norm_rom_key(romfs)] = val
+                 return res
+ 
+             pg.build_sources = build_sources
+ 
++        if not hasattr(pg, '_nspb_orig_decoder_sources') and hasattr(pg, 'decoder_sources'):
++            pg._nspb_orig_decoder_sources = pg.decoder_sources
++        if hasattr(pg, '_nspb_orig_decoder_sources'):
++            _orig_decoder_sources = pg._nspb_orig_decoder_sources
++
++            def decoder_sources(roots, mains=(), *a, **kw):
++                res = _orig_decoder_sources(roots, mains, *a, **kw)
++                if isinstance(res, dict) and 'oodle_packs' in res:
++                    cache = getattr(mod, '_nspb_build_sources_oodle', None)
++                    if not isinstance(cache, dict):
++                        cache = {}
++                        mod._nspb_build_sources_oodle = cache
++                    val = bool(res['oodle_packs'][0])
++                    for r in (roots or ()):
++                        cache[str(r)] = val
++                        cache[_norm_rom_key(r)] = val
++                return res
++
++            pg.decoder_sources = decoder_sources
++
+     def _rom_has_oodle_packs(pg_mod, romfs, main_path) -> bool:
+-        if pg_mod is None or main_path is None or not callable(getattr(pg_mod, 'build_sources', None)):
++        if pg_mod is None:
++            return False
++        # Prefer upstream `decoder_sources([romfs], mains=...)` when available: it handles both
++        # RomFS folders and packed `RomFS.img` images (including Visual Concepts stores, idcl,
++        # dcx, drp, sdf, and method-15 Oodle ZIPs) without re-parsing ExeFS imports.
++        dec_fn = getattr(pg_mod, 'decoder_sources', None)
++        if callable(dec_fn):
++            try:
++                mains_arg = [str(main_path)] if main_path is not None and Path(main_path).is_file() else []
++                res = dec_fn([str(romfs)], mains=mains_arg)
++                if isinstance(res, dict) and 'oodle_packs' in res:
++                    return bool(res['oodle_packs'][0])
++            except Exception:
++                # Never silently drop an upstream-requested Oodle decoder on probe error.
++                return True
++        if main_path is None or not callable(getattr(pg_mod, 'build_sources', None)):
+             return False
+         mp = Path(main_path)
+         if not mp.is_file():
+@@ -1280,7 +1332,7 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+             if isinstance(res, dict) and 'oodle_packs' in res:
+                 return bool(res['oodle_packs'][0])
+         except Exception:
+-            pass
++            return True
+         return False
+ 
+     if not hasattr(mod, '_nspb_orig_split_shaders') and hasattr(mod, 'split_shaders'):
+@@ -1293,25 +1345,31 @@ def patch(mod: ModuleType, repo: Path, *, j: int | None = None) -> None:
+                           provisional=False, oodle=None, *a, **kw):
+             """Wire `oodle_emu.py` for Oodle/LZ5 games while keeping pure Zlib/LZ4 paks zero-overhead.
+ 
+-            When `oodle_packs` is empty and the game's `ExeFS/main` embeds no Oodle or LZ5 decoder
+-            (e.g., OCTOPATH TRAVELER I or Yoshi's Crafted World), `oodle` is cleared to `None` so
+-            `shader_split.py` runs purely in Python with zero child-process overhead. When the game
+-            does have Oodle packs or an embedded Oodle/LZ5 decoder, `oodle` resolves `DM_OODLE_HOST`
+-            to `oodle_emu.py`.
++            When `oodle_packs` is empty across RomFS and DLC roots and the game's modules embed no
++            Oodle or LZ5 decoder (e.g., OCTOPATH TRAVELER I or Yoshi's Crafted World), `oodle` is
++            cleared to `None` so `shader_split.py` runs purely in Python with zero child-process
++            overhead. When the game does have Oodle packs (including Visual Concepts ZIP / legacy
++            LZNA) or an embedded Oodle/LZ5 decoder, `oodle` resolves `DM_OODLE_HOST` to `oodle_emu.py`.
+             """
+             if oodle is not None:
+                 cur_pg = getattr(mod, 'pg', None) or pg
+                 cache = getattr(mod, '_nspb_build_sources_oodle', None)
+                 recorded = cache if isinstance(cache, dict) else {}
++                dlc_roms = kw.get('dlc_roms') if 'dlc_roms' in kw else (a[0] if a else ())
+                 pairs = [
+                     (r, mains[i] if mains and i < len(mains) else None)
+                     for i, r in enumerate(roms)
+                 ]
++                for dr in (dlc_roms or ()):
++                    pairs.append((dr, mains[0] if mains else None))
+                 has_oodle_packs = False
+                 for r, m in pairs:
+                     key = str(r)
++                    nkey = _norm_rom_key(r)
+                     if key in recorded:
+-                        val = bool(recorded.pop(key))
++                        val = bool(recorded[key])
++                    elif nkey in recorded:
++                        val = bool(recorded[nkey])
+                     else:
+                         val = _rom_has_oodle_packs(cur_pg, r, m)
+                     if val:
+diff --git a/frontend-qt/nspb_qt/win/fetch.py b/frontend-qt/nspb_qt/win/fetch.py
+index 08af9ccd..3f5359ba 100644
+--- a/frontend-qt/nspb_qt/win/fetch.py
++++ b/frontend-qt/nspb_qt/win/fetch.py
+@@ -508,7 +508,7 @@ def install_python(dest: Path | None = None,
+             f'Install it by hand from python.org, or point "python_dir" in toolchain.json at an '
+             f'existing interpreter.')
+     ver = subprocess.run([str(target / 'python.exe'), '--version'], capture_output=True,
+-                         text=True, timeout=60, env=tc._clean_python_env(), **tc.no_window())
++                         text=True, errors='replace', timeout=60, env=tc._clean_python_env(), **tc.no_window())
+     log(f'Python installed: {(ver.stdout or ver.stderr or "").strip()} at {target}')
+     return target
+ 
+diff --git a/frontend-qt/nspb_qt/win/oodle_emu.py b/frontend-qt/nspb_qt/win/oodle_emu.py
+index 805e3ae4..36f21006 100644
+--- a/frontend-qt/nspb_qt/win/oodle_emu.py
++++ b/frontend-qt/nspb_qt/win/oodle_emu.py
+@@ -51,7 +51,12 @@ else:
+     import arm64_emu as E  # type: ignore[no-redef]
+ 
+ _CACHE_VERSION = b'nspb-oodle-cache-v3-json-bin'
+-_REDIRECT_SIGNATURES = (b'LZ5_decompress_safe', b'OodleLZ_Decompress', b'oodlelzcompressors.cpp')
++_REDIRECT_SIGNATURES = (
++    b'LZ5_decompress_safe',
++    b'OodleLZ_Decompress',
++    b'oodlelzcompressors.cpp',
++    b'OODLE ERROR : OodleLZ_Decompress',
++)
+ _MAX_CALL_TIMEOUT_US = 300_000_000
+ 
+ 
+@@ -204,17 +209,18 @@ class NativeOodleDll:
+         self._out_cap = 16 << 20
+         self._out_buf = ctypes.create_string_buffer(self._out_cap)
+ 
+-    def decompress(self, comp: bytes, rl: int) -> bytes | None:
++    def decompress(self, comp: bytes, rl: int, *, legacy_lzna: bool = False) -> bytes | None:
+         if rl < 0:
+             return None
+         if rl == 0:
+             return b''
+         need_out = rl + 0x10000
+         out_buf = self._out_buf if need_out <= self._out_cap else ctypes.create_string_buffer(need_out)
++        fuzz_safe = 0 if legacy_lzna else 1
+         got = self._fn(
+             comp, len(comp),
+             out_buf, rl,
+-            1, 0, 0,
++            fuzz_safe, 0, 0,
+             None, 0,
+             None, None,
+             self._scratch, self._scratch_n,
+@@ -654,13 +660,16 @@ class Decoder:
+                 off = addr - mod.base
+                 mod.img[off:off + len(patch)] = patch
+ 
+-    def run(self, comp: bytes, rl: int) -> bytes | None:
++    def run(self, comp: bytes, rl: int, *, legacy_lzna: bool = False) -> bytes | None:
+         if rl < 0:
+             return None
+         if rl == 0:
+             return b''
+         if self.native_dll is not None and self.kind != 'LZ5_decompress_safe':
+-            res = self.native_dll.decompress(comp, rl)
++            if legacy_lzna:
++                res = self.native_dll.decompress(comp, rl, legacy_lzna=True)
++            else:
++                res = self.native_dll.decompress(comp, rl)
+             if res is not None:
+                 return res
+             if self.m is None:
+@@ -685,8 +694,9 @@ class Decoder:
+                 )
+                 got = got - (1 << 64) if got >= 1 << 63 else got
+             elif self.kind == 'OodleLZ_Decompress':
++                fuzz_safe = 0 if legacy_lzna else 1
+                 got = m.call_fast(
+-                    self.fn, c, cl, r, rl, 1, 0, 0, 0, self._oodle_stack, timeout_us=timeout_us
++                    self.fn, c, cl, r, rl, fuzz_safe, 0, 0, 0, self._oodle_stack, timeout_us=timeout_us
+                 )
+                 got = got - (1 << 64) if got >= 1 << 63 else got
+             else:
+@@ -774,14 +784,16 @@ def serve(dec: Decoder) -> int:
+         h = read_all(i, 16)
+         if h is None:
+             break
+-        cl, rl = struct.unpack('<QQ', h)
++        cl, raw_hdr = struct.unpack('<QQ', h)
++        legacy_lzna = bool(raw_hdr >> 63)
++        rl = raw_hdr & ((1 << 63) - 1)
+         if cl > 1 << 32 or rl > 1 << 32:
+             die(f'DM_OODLE_SERVE: request too large ({cl:#x} -> {rl:#x})')
+         comp = read_all(i, cl)
+         if comp is None:
+             die('DM_OODLE_SERVE: request cut short')
+         try:
+-            out = dec.run(comp, rl)
++            out = dec.run(comp, rl, legacy_lzna=legacy_lzna)
+         except E.EmuError as e:
+             out = None
+             log(f'[RED] DM_OODLE_SERVE: request {n}: {e}')
+diff --git a/frontend-qt/nspb_qt/win/sdk_fetch.py b/frontend-qt/nspb_qt/win/sdk_fetch.py
+index c6adf3d0..76b9fab4 100644
+--- a/frontend-qt/nspb_qt/win/sdk_fetch.py
++++ b/frontend-qt/nspb_qt/win/sdk_fetch.py
+@@ -474,7 +474,7 @@ def available_versions(log: Callable[[str], None] | None = None) -> list[str]:
+         return []
+     try:
+         r = subprocess.run([git, 'ls-remote', '--heads', tc.SDK_REPO], capture_output=True,
+-                           text=True, timeout=120, env=_git_env(), **tc.no_window())
++                           text=True, errors='replace', timeout=120, env=_git_env(), **tc.no_window())
+     except (OSError, subprocess.SubprocessError):
+         return []
+     return [] if r.returncode else list(tc.SDK_ACCEPTED)
+diff --git a/frontend-qt/nspb_qt/win/shell_export.py b/frontend-qt/nspb_qt/win/shell_export.py
+index b3203d54..93673468 100644
+--- a/frontend-qt/nspb_qt/win/shell_export.py
++++ b/frontend-qt/nspb_qt/win/shell_export.py
+@@ -697,11 +697,11 @@ def _dm_chain(repo: Path) -> str:
+ def _dm_commit(repo: Path) -> str:
+     try:
+         r = subprocess.run(['git', '-C', str(repo), 'rev-parse', '--short=12', 'HEAD'],
+-                           capture_output=True, text=True, timeout=5, **pu.no_window_kwargs())
++                           capture_output=True, text=True, errors='replace', timeout=5, **pu.no_window_kwargs())
+         if r.returncode == 0 and r.stdout.strip():
+             commit = r.stdout.strip()
+             s = subprocess.run(['git', '-C', str(repo), 'status', '--porcelain', '--untracked-files=no'],
+-                               capture_output=True, text=True, timeout=5, **pu.no_window_kwargs())
++                               capture_output=True, text=True, errors='replace', timeout=5, **pu.no_window_kwargs())
+             if s.returncode == 0 and s.stdout.strip():
+                 commit += '+dirty'
+             return commit
+diff --git a/frontend-qt/nspb_qt/win/shim.py b/frontend-qt/nspb_qt/win/shim.py
+index d34ac6a1..e4a9f5b7 100644
+--- a/frontend-qt/nspb_qt/win/shim.py
++++ b/frontend-qt/nspb_qt/win/shim.py
+@@ -917,7 +917,7 @@ if os.name == 'nt' and not os.environ.get('NSPB_SHIM_OFF'):
+                 py_exe = os.environ.get('NSPB_PYTHON') or sys.executable
+                 try:
+                     r = _run([py_exe, str(chain_py), '--xlate-source-sha'],
+-                             capture_output=True, text=True,
++                             capture_output=True, text=True, encoding='utf-8', errors='replace',
+                              env={**os.environ, 'NSPB_SHIM_OFF': '1'},
+                              check=False, **tc.no_window())
+                     out = (r.stdout or '').strip() if r.returncode == 0 else ''
+@@ -953,12 +953,15 @@ if os.name == 'nt' and not os.environ.get('NSPB_SHIM_OFF'):
+         with tempfile.TemporaryDirectory(prefix='dmsh_xlate_') as td, \
+                 tempfile.TemporaryDirectory(prefix='dmsh_xlate_art_') as art:
+             pub_args = [dotnet, 'publish', str(proj), '-c', 'Release', '--self-contained', 'false',
+-                        '-p:PublishAot=false', '-p:SatelliteResourceLanguages=en']
++                        '-p:PublishAot=false', '-nodeReuse:false', '-p:UseSharedCompilation=false',
++                        '-p:SatelliteResourceLanguages=en']
+             if xlate_sha:
+                 pub_args.append(f'-p:XlateSourceSha={xlate_sha}')
+             pub_args.extend([*tc.csc_tool_args(),   # the SDK's csc.exe apphost cannot start on every Windows
+                              '--artifacts-path', art, '-o', td, '-v', 'quiet', '-nologo'])
+-            _run(pub_args, check=True, **tc.no_window())
++            pub_env = {**os.environ, 'MSBUILDDISABLENODEREUSE': '1',
++                       'DOTNET_CLI_UI_LANGUAGE': 'en', 'DOTNET_CLI_TELEMETRY_OPTOUT': '1'}
++            _run(pub_args, check=True, env=pub_env, **tc.no_window())
+             shutil.rmtree(cache_dir, ignore_errors=True)
+             try:
+                 shutil.copytree(td, cache_dir)
+@@ -1313,7 +1316,7 @@ def build_env(base: dict[str, str] | None = None, python_exe: str | None = None)
+     env['PYTHONPATH'] = os.pathsep.join(
+         dict.fromkeys([str(sd), pkg_root] + existing_pypath))
+     env.setdefault('PYTHONUTF8', '1')     # the pipeline reads and writes UTF-8 without naming it
+-    env.setdefault('PYTHONIOENCODING', 'utf-8')
++    env.setdefault('PYTHONIOENCODING', 'utf-8:replace')
+ 
+     sdk = tc.ios_sdk()
+     if sdk:
+@@ -1351,7 +1354,7 @@ def verify_shim(env: dict[str, str]) -> tuple[bool, str]:
+     try:
+         r = subprocess.run([env.get('NSPB_PYTHON') or sys.executable, '-c',
+                             'import sys; sys.exit(0 if "sitecustomize" in sys.modules else 3)'],
+-                           capture_output=True, text=True, env=env, timeout=60, **tc.no_window())
++                           capture_output=True, text=True, errors='replace', env=env, timeout=60, **tc.no_window())
+     except (OSError, subprocess.SubprocessError) as e:
+         return False, f'cannot run a probe interpreter: {e}'
+     if r.returncode == 0:
+diff --git a/frontend-qt/nspb_qt/win/toolchain.py b/frontend-qt/nspb_qt/win/toolchain.py
+index 1a865c12..1fe30373 100644
+--- a/frontend-qt/nspb_qt/win/toolchain.py
++++ b/frontend-qt/nspb_qt/win/toolchain.py
+@@ -674,7 +674,7 @@ def _clean_python_env() -> dict[str, str]:
+ def _runs_quiet(exe: Path) -> bool:
+     try:
+         r = subprocess.run([str(exe), '-c', 'print(1)'], capture_output=True, text=True,
+-                           timeout=60, env=_clean_python_env(), **no_window())
++                           errors='replace', timeout=60, env=_clean_python_env(), **no_window())
+     except (OSError, subprocess.SubprocessError):
+         return False
+     return r.returncode == 0 and (r.stdout or '').strip() == '1'
+@@ -712,7 +712,7 @@ def dotnet_sdks(root: Path) -> list[str]:
+     """The SDK versions `dotnet --list-sdks` reports, newest first. Empty when it will not run."""
+     try:
+         r = subprocess.run([str(root / 'dotnet.exe'), '--list-sdks'], capture_output=True,
+-                           text=True, timeout=120, **no_window())
++                           text=True, errors='replace', timeout=120, **no_window())
+     except (OSError, subprocess.SubprocessError):
+         return []
+     if r.returncode != 0:
+@@ -771,7 +771,7 @@ def csc_tool_args() -> list[str]:
+         env = {**os.environ, 'DOTNET_ROOT': str(root), 'DOTNET_ROOT_X64': str(root)}
+         try:
+             r = subprocess.run([str(apphost), '-?'], capture_output=True, text=True,
+-                               timeout=120, env=env, **no_window())
++                               errors='replace', timeout=120, env=env, **no_window())
+         except (OSError, subprocess.SubprocessError):
+             return []
+         needed = r.returncode != 0 and 'CET' in ((r.stdout or '') + (r.stderr or ''))
+@@ -1129,6 +1129,7 @@ def spaceless_sdk_path(sdk: Path) -> Path:
+                     ['cmd', '/c', 'mklink', '/J', str(link), str(sdk)],
+                     capture_output=True,
+                     text=True,
++                    errors='replace',
+                     timeout=30,
+                     **no_window(),
+                 )
+@@ -1360,7 +1361,7 @@ def metal_version() -> str:
+         return ''
+     try:
+         r = subprocess.run([str(m), '--version'], capture_output=True, text=True,
+-                           timeout=60, **no_window())
++                           errors='replace', timeout=60, **no_window())
+     except (OSError, subprocess.SubprocessError):
+         return ''
+     text = (r.stdout or '') + (r.stderr or '')
+@@ -1474,7 +1475,7 @@ def probe_compile(sdk: Path, clang: Path | None = None) -> tuple[bool, str]:
+         cmd = [str(clang), '-target', f'arm64-apple-ios{IOS_DEPLOYMENT}', '-isysroot', str(sdk),
+                '-fobjc-arc', '-c', str(c), '-o', str(o)]
+         try:
+-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=180, **no_window())
++            r = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=180, **no_window())
+         except subprocess.TimeoutExpired:
+             return False, 'clang timed out on the probe'
+         except OSError as e:
+@@ -1573,7 +1574,7 @@ def probe_metal(sdk: Path) -> tuple[bool, str]:
+             ([str(metallib), str(a), '-o', str(lib)], 'metallib'),
+         ):
+             try:
+-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=180,
++                r = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=180,
+                                    cwd=td, **no_window())
+             except subprocess.TimeoutExpired:
+                 return False, f'{what} timed out'
+@@ -1644,7 +1645,7 @@ def probe_link(sdk: Path, t=None) -> tuple[bool, str]:
+     # either stream) cannot say whether the linker is broken or clang's drive of it is, and the
+     # two have different fixes. lld --version is the smallest probe that separates them.
+     try:
+-        v = subprocess.run([str(lld), '--version'], capture_output=True, text=True, timeout=60,
++        v = subprocess.run([str(lld), '--version'], capture_output=True, text=True, errors='replace', timeout=60,
+                            **no_window())
+     except OSError as e:
+         return False, f'cannot run {lld.name}: {e}'
+@@ -1688,7 +1689,7 @@ def probe_link(sdk: Path, t=None) -> tuple[bool, str]:
+             if extra[:1] == ['-fuse-ld=lld'] and how.startswith('fuse-ld'):
+                 run_env['PATH'] = str(lld.parent) + os.pathsep + run_env.get('PATH', '')
+             cmd = [*base, *extra, '-o', str(out), str(c)]
+-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=180,
++            r = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=180,
+                                env=run_env, **no_window())
+             if r.returncode == 0:
+                 how_ok = how
+@@ -1699,7 +1700,7 @@ def probe_link(sdk: Path, t=None) -> tuple[bool, str]:
+             # (-lSystem, crt) and the library search paths — the three things that decide whether
+             # libc (puts) resolves. Capped, since -v prints hundreds of lines.
+             rv = subprocess.run([*base, '-fuse-ld=lld', '-v', '-o', str(out), str(c)],
+-                                capture_output=True, text=True, timeout=180,
++                                capture_output=True, text=True, errors='replace', timeout=180,
+                                 env=dict(os.environ), **no_window())
+             interesting = [l.strip() for l in (rv.stderr or rv.stdout or '').splitlines()
+                            if any(k in l for k in ('-lSystem', 'crt', 'Library search',
+diff --git a/frontend-qt/tests/test_win_upstream_contracts.py b/frontend-qt/tests/test_win_upstream_contracts.py
+index e816d3e1..fe6d1c90 100644
+--- a/frontend-qt/tests/test_win_upstream_contracts.py
++++ b/frontend-qt/tests/test_win_upstream_contracts.py
+@@ -935,6 +935,235 @@ class WinP0P1HardeningBehaviorTests(unittest.TestCase):
+         finally:
+             dlg.close()
+ 
++    def test_oodle_emu_matches_upstream_hle_oodle_legacy_lzna_protocol(self) -> None:
++        import ctypes
++        import io
++        import struct
++        from nspb_qt.win import oodle_emu
++
++        # 1) Upstream contract: verify hle_oodle.c legacy_lzna wire format is mirrored in oodle_emu.
++        hle_src = (ENGINE / 'dm' / 'host' / 'hle_oodle.c').read_text(encoding='utf-8')
++        self.assertIn('hdr[1] >> 63', hle_src)
++        self.assertIn('!legacy_lzna', hle_src)
++
++        # 2) NativeOodleDll.decompress forwards fuzzSafe = 0 for legacy_lzna, 1 otherwise.
++        native_calls: list[tuple] = []
++
++        def fake_native_fn(comp, cl, out_buf, rl, fuzz_safe, *_rest):
++            native_calls.append((bytes(comp), cl, rl, fuzz_safe))
++            ctypes.memmove(out_buf, b'Z' * rl, rl)
++            return rl
++
++        ndll = oodle_emu.NativeOodleDll.__new__(oodle_emu.NativeOodleDll)
++        ndll._fn = fake_native_fn
++        ndll._scratch_n = 1024
++        ndll._scratch = ctypes.create_string_buffer(1024)
++        ndll._out_cap = 1024
++        ndll._out_buf = ctypes.create_string_buffer(1024)
++        self.assertEqual(ndll.decompress(b'abc', 4, legacy_lzna=False), b'ZZZZ')
++        self.assertEqual(ndll.decompress(b'def', 3, legacy_lzna=True), b'ZZZ')
++        self.assertEqual([c[3] for c in native_calls], [1, 0])
++
++        # 3) Emulated Decoder.run forwards fuzz_safe = 0 when legacy_lzna=True, 1 when False.
++        emu_calls: list[tuple] = []
++
++        class _FakeEmu:
++            heap_size = 1024
++            initial_heap_size = 1024
++
++            def heap_reset(self, _mark):
++                pass
++
++            def write(self, _addr, _data):
++                pass
++
++            def read(self, _addr, n):
++                return b'Q' * n
++
++            def call_fast(self, fn, c, cl, r, rl, fuzz_safe, *_rest, **_kw):
++                emu_calls.append((fn, cl, rl, fuzz_safe))
++                return rl
++
++        dec = oodle_emu.Decoder.__new__(oodle_emu.Decoder)
++        dec.native_dll = None
++        dec.kind = 'OodleLZ_Decompress'
++        dec.fn = 0x1000
++        dec.m = _FakeEmu()
++        dec.mark = 0
++        dec.in_cap = 1024
++        dec.out_cap = 0x20000
++        dec.in_buf = 0x2000
++        dec.out_buf = 0x3000
++        dec._oodle_stack = b'\x00' * 48
++        self.assertEqual(dec.run(b'12', 5, legacy_lzna=False), b'QQQQQ')
++        self.assertEqual(dec.run(b'34', 6, legacy_lzna=True), b'QQQQQQ')
++        self.assertEqual([c[3] for c in emu_calls], [1, 0])
++
++        # 4) serve() strips the bit-63 legacy_lzna flag instead of dying on request-too-large.
++        seen_serve: list[tuple[bytes, int, bool]] = []
++
++        class _StubDec:
++            kind = 'OodleLZ_Decompress'
++            using_native_dll = False
++            mod_name = 'main'
++            off = 0x1234
++
++            def run(self, comp: bytes, rl: int, *, legacy_lzna: bool = False):
++                seen_serve.append((comp, rl, legacy_lzna))
++                return b'X' * rl
++
++        req_normal = struct.pack('<QQ', 2, 3) + b'ab'
++        req_lzna = struct.pack('<QQ', 3, 4 | (1 << 63)) + b'cde'
++        in_buf = io.BytesIO(req_normal + req_lzna)
++        out_buf = io.BytesIO()
++        fake_stdin = types.SimpleNamespace(buffer=in_buf)
++        fake_stdout = types.SimpleNamespace(buffer=out_buf)
++        with mock.patch.object(sys, 'stdin', fake_stdin), mock.patch.object(sys, 'stdout', fake_stdout):
++            rc = oodle_emu.serve(_StubDec())
++        self.assertEqual(rc, 0)
++        self.assertEqual(seen_serve, [(b'ab', 3, False), (b'cde', 4, True)])
++        expected_out = struct.pack('<Q', 3) + b'XXX' + struct.pack('<Q', 4) + b'XXXX'
++        self.assertEqual(out_buf.getvalue(), expected_out)
++
++    def test_driver_split_shaders_preserves_oodle_for_vc_img_dlc_and_probe_errors(self) -> None:
++        from nspb_qt.win import driver, oodle_emu
++
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            rom_img = root / 'RomFS.img'
++            rom_img.write_bytes(b'DMROMFS1')
++            dlc_img = root / 'dlc.img'
++            dlc_img.write_bytes(b'DMROMFS1')
++            main_nso = root / 'main'
++            main_nso.write_bytes(b'NSO0' + bytes(0x80))
++
++            recorded_oodles: list[object] = []
++
++            def fake_orig_split(py_, repo_, roms, mains, pkg, env, logs, g,
++                                provisional=False, oodle=None, *a, **kw):
++                recorded_oodles.append(oodle)
++                return 'pkg-key'
++
++            def make_mod(dec_fn):
++                pg = types.SimpleNamespace(decoder_sources=dec_fn)
++                return types.SimpleNamespace(
++                    pg=pg,
++                    say=lambda *a, **kw: None,
++                    run=lambda *a, **kw: 0,
++                    split_shaders=fake_orig_split,
++                    BuildError=RuntimeError,
++                )
++
++            dummy_oodle = lambda: {'DM_OODLE_HOST': 'host'}
++
++            # 1) Visual Concepts / Oodle pack in RomFS.img keeps oodle even if has_decoder() is False.
++            mod1 = make_mod(lambda roots, mains=(): {'oodle_packs': (True, 'Visual Concepts'), 'ue_legacy': (False, '')})
++            with mock.patch.object(driver, '_UPSTREAM_RUN', None), \
++                    mock.patch.object(oodle_emu, 'has_decoder', return_value=False):
++                driver.patch(mod1, ENGINE)
++                mod1.split_shaders(Path(sys.executable), ENGINE, [rom_img], [main_nso], Path('pkg'), {}, Path('logs'), None, False, dummy_oodle)
++            self.assertIsNotNone(recorded_oodles[-1])
++
++            # 2) Oodle pack only in DLC root keeps oodle.
++            mod2 = make_mod(lambda roots, mains=(): {'oodle_packs': (str(dlc_img) in [str(r) for r in roots], ''), 'ue_legacy': (False, '')})
++            with mock.patch.object(driver, '_UPSTREAM_RUN', None), \
++                    mock.patch.object(oodle_emu, 'has_decoder', return_value=False):
++                driver.patch(mod2, ENGINE)
++                mod2.split_shaders(Path(sys.executable), ENGINE, [rom_img], [main_nso], Path('pkg'), {}, Path('logs'), None, False, dummy_oodle, [dlc_img])
++            self.assertIsNotNone(recorded_oodles[-1])
++
++            # 3) Probe exception must conservatively keep oodle rather than silently clearing it to None.
++            def boom_dec(*_a, **_kw):
++                raise OSError('probe failed')
++
++            mod3 = make_mod(boom_dec)
++            with mock.patch.object(driver, '_UPSTREAM_RUN', None), \
++                    mock.patch.object(oodle_emu, 'has_decoder', return_value=False):
++                driver.patch(mod3, ENGINE)
++                mod3.split_shaders(Path(sys.executable), ENGINE, [rom_img], [main_nso], Path('pkg'), {}, Path('logs'), None, False, dummy_oodle)
++            self.assertIsNotNone(recorded_oodles[-1])
++
++            # 4) Confirmed pure Zlib ue_legacy with no oodle_packs and no decoder still clears oodle.
++            mod4 = make_mod(lambda roots, mains=(): {'oodle_packs': (False, ''), 'ue_legacy': (True, '')})
++            with mock.patch.object(driver, '_UPSTREAM_RUN', None), \
++                    mock.patch.object(oodle_emu, 'has_decoder', return_value=False):
++                driver.patch(mod4, ENGINE)
++                mod4.split_shaders(Path(sys.executable), ENGINE, [rom_img], [main_nso], Path('pkg'), {}, Path('logs'), None, False, dummy_oodle)
++            self.assertIsNone(recorded_oodles[-1])
++
++    def test_win_dotnet_invocations_disable_node_reuse_and_shared_compilation(self) -> None:
++        from nspb_qt.win import driver, toolchain as tc
++
++        # 1) Behavioral check on build_nx_extract and find_nx_extract (#2017).
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            repo = root / 'engine'
++            (repo / 'dm' / 'tools' / 'nx_extract').mkdir(parents=True)
++            (repo / 'dm' / 'tools' / 'nx_extract' / 'Program.cs').write_text('class P{}', encoding='utf-8')
++            (repo / 'dm' / 'tools' / 'nx_extract' / 'nx_extract.csproj').write_text('<Project/>', encoding='utf-8')
++            seen: list[tuple[list[str], dict]] = []
++
++            def fake_run(cmd, log, env=None, **_kw):
++                seen.append(([str(x) for x in cmd], dict(env or {})))
++                out_idx = cmd.index('-o') + 1
++                Path(cmd[out_idx], 'nx_extract.exe').write_bytes(b'MZ')
++
++            mod = types.SimpleNamespace(
++                say=lambda *a, **kw: None,
++                run=fake_run,
++                rmtree=lambda p: None,
++                BuildError=RuntimeError,
++                nx_extract_source_sha=lambda _r: '',
++            )
++            with mock.patch.object(driver, '_UPSTREAM_RUN', None), \
++                    mock.patch.object(tc, 'dotnet_dir', return_value=Path('C:/dotnet')), \
++                    mock.patch.object(tc, 'csc_tool_args', return_value=[]), \
++                    mock.patch.object(tc, 'tools_dir', return_value=root / 'tools'):
++                driver.patch(mod, repo)
++                mod.build_nx_extract(repo, root / 'work', root / 'logs', {})
++                mod.find_nx_extract(repo, {})
++
++            self.assertEqual(len(seen), 2)
++            for cmd, env in seen:
++                self.assertIn('-nodeReuse:false', cmd)
++                self.assertIn('-p:UseSharedCompilation=false', cmd)
++                self.assertEqual(env.get('MSBUILDDISABLENODEREUSE'), '1')
++                self.assertEqual(env.get('DOTNET_CLI_UI_LANGUAGE'), 'en')
++
++        # 2) Contract check on shim.py's dotnet publish call.
++        shim_src = (ROOT / 'frontend-qt' / 'nspb_qt' / 'win' / 'shim.py').read_text(encoding='utf-8')
++        self.assertIn("'-nodeReuse:false'", shim_src)
++        self.assertIn("'-p:UseSharedCompilation=false'", shim_src)
++        self.assertIn("'MSBUILDDISABLENODEREUSE': '1'", shim_src)
++        self.assertIn("'DOTNET_CLI_UI_LANGUAGE': 'en'", shim_src)
++
++    def test_win_subprocess_text_calls_always_use_errors_replace(self) -> None:
++        pkg_dir = ROOT / 'frontend-qt' / 'nspb_qt'
++        offenders: list[str] = []
++        for py_file in sorted(pkg_dir.rglob('*.py')):
++            tree = ast.parse(py_file.read_text(encoding='utf-8'), filename=str(py_file))
++            for node in ast.walk(tree):
++                if not isinstance(node, ast.Call):
++                    continue
++                fn_name = getattr(node.func, 'attr', getattr(node.func, 'id', ''))
++                if fn_name not in ('run', 'Popen', 'check_output', '_run'):
++                    continue
++                kws = {k.arg: k.value for k in node.keywords if k.arg}
++                is_text = (
++                    (isinstance(kws.get('text'), ast.Constant) and kws['text'].value is True)
++                    or (isinstance(kws.get('universal_newlines'), ast.Constant) and kws['universal_newlines'].value is True)
++                    or ('encoding' in kws)
++                )
++                if is_text and 'errors' not in kws:
++                    rel = py_file.relative_to(pkg_dir).as_posix()
++                    offenders.append(f'{rel}:{node.lineno} ({fn_name})')
++        self.assertEqual(
++            offenders,
++            [],
++            'Every text-mode subprocess call under nspb_qt/ must specify errors="replace" '
++            'to avoid GBK UnicodeDecodeError on Chinese Windows (#2017): ' + ', '.join(offenders),
++        )
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/frontend/Sources/NXModel/AppUpdateStore.swift b/frontend/Sources/NXModel/AppUpdateStore.swift
+index 3ea304bb..e03c0312 100644
+--- a/frontend/Sources/NXModel/AppUpdateStore.swift
++++ b/frontend/Sources/NXModel/AppUpdateStore.swift
+@@ -19,7 +19,7 @@ import NXCore
+ @MainActor package final class AppUpdateStore: ObservableObject {
+     /// Bump together with each release tag: the update check compares it with the latest release.
+     /// `build-mac-app.yml`, `sync-upstream.yml`, `tools/try-local` and `RELEASING.md` read this line. Keep it in this form.
+-    nonisolated package static let appVersion = "1.5.7"
++    nonisolated package static let appVersion = "1.5.8"
+ 
+     /// The version this store compares releases with: `appVersion`, unless a test passes another.
+     nonisolated package let version: String
+diff --git a/patches/0092-nvn-textures-compute-nvn-zcull-storage-size-with.patch b/patches/0092-nvn-textures-compute-nvn-zcull-storage-size-with.patch
+new file mode 100644
+index 00000000..ed01c9d4
+--- /dev/null
++++ b/patches/0092-nvn-textures-compute-nvn-zcull-storage-size-with.patch
+@@ -0,0 +1,122 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: LNPANDY <lnp-andy@hotmail.com>
++Date: Mon, 28 Dec 2026 19:29:45 +0800
++Subject: [PATCH] nvn/textures: compute NVN ZCull storage size with Tegra X1
++ formula
++
++Backport seedds/nxnative@1bc744425 so 1920x1080 depth buffers report 0xffe0 ZCull storage and Unity swapchain pools no longer overflow to offset -1 in tex_init_fill.
++
++Upstream-Status: backport seedds/nxnative@1bc744425
++Reason: Fix Unity launch crash in tex_init_fill without bumping DMSH_CHAIN
++Issue: LNPANDY/NX2Apple#2021
++
++---
++ dm/gfx/nvn/hle_nvn.c          | 22 +++++++++++++-------
++ dm/gfx/tests/t_nvn.c          | 39 +++++++++++++++++++++++++++++++++++
++ docs/reference/nvn-objects.md |  9 ++++----
++ 3 files changed, 58 insertions(+), 12 deletions(-)
++
++diff --git a/dm/gfx/nvn/hle_nvn.c b/dm/gfx/nvn/hle_nvn.c
++index 5a71fbb..4b414ec 100644
++--- a/dm/gfx/nvn/hle_nvn.c
+++++ b/dm/gfx/nvn/hle_nvn.c
++@@ -1230,15 +1230,21 @@ NVN(nvnTextureGetTextureAddress, NVNtextureAddress, const NVNtexture *t) {
++     }
++     return o->pool ? (NVNtextureAddress)(o->pool->mem + o->off) : 0;
++ }
++-// The size of a texture's ZCull save area (SaveZCullData / RestoreZCullData). The host does no ZCull and never touches the area, but games allocate it from their own pools, and NVN
++-// does not report 0. Cuphead (Unity 2017.4) allocates one per depth target (main+0x1948060) from its pool allocator, which gives a zero-size request the offset of a live block; its
++-// map of allocations then loses that block (the zero-size one's size overwrites it, and freeing the zero-size one deletes it), and the block's own free later pushes a garbage-sized
++-// range onto the free list (main+0x1945b10). Buffers allocated after that overlap live ones: copies read staging bytes other copies had overwritten, and sprites broke into slivers,
++-// went missing, or flickered every fourth frame (the upload ring's period). The hardware's formula is not known; this one grows with the texture: 8 bytes per 32x32 tile and layer,
++-// at least 256
+++// The size of a texture's ZCull save area (SaveZCullData / RestoreZCullData). The host does no ZCull and never touches the area, but games allocate it from their own pools.
+++// Matches NVN's non-adaptive ZCull calculation (Switch 1 SDK 17.5.9 sdk+0x468fa0 / 0x49a010, Switch 2 SDK 21 sdk+0x5ec120) with Tegra X1 GM20B parameters
+++// (width_align=32, height_align=32, pixel_squares_by_aliquots=1024, region_byte_multiplier=32, region_header_size=32, subregion_header_size=192):
+++//   aliquots = ceil(align32(w) * align32(h) / 1024) * layers = ceil(w / 32) * ceil(h / 32) * layers
+++//   size     = aliquots * 32 + 224   (0 for non-depth/stencil formats; STENCIL8 requires NVN_TEXTURE_FLAGS_ZCULL_SUPPORT_STENCIL)
+++// Cuphead (Unity 2017.4) broke when this returned 0 (its pool allocator gave a zero-size block the offset of a live block). SULFUR (Unity, SDK 22.2.13) broke when the
+++// previous 8-byte/tile placeholder returned 0x4000 for 1920x1080 instead of 0xffe0: Unity sized its swapchain pool to 4 * 0x870000 + align_4k(zcull) = 0x21c4000, then
+++// allocated depth (+0), ZCull (+0x870000..0x874000), and three 64 KiB-aligned compressible color targets (+0x880000, +0x10f0000, third overflows -> offset -1). With 0xffe0
+++// Unity sizes the pool to 0x21d0000 and all three color targets fit exactly.
++ static size_t zcull_size(const nvn_texdesc *d) {
++-    uint64_t tiles = (uint64_t)((d->width + 31) / 32) * ((d->height + 31) / 32) * (d->depth ? d->depth : 1);
++-    return tiles ? (size_t)((tiles * 8 + 0xff) & ~0xffull) : 0x100;
+++    int has_depth = d->format >= NVN_FORMAT_DEPTH16 && d->format <= NVN_FORMAT_DEPTH32F_STENCIL8;
+++    int has_stencil = d->format == NVN_FORMAT_STENCIL8 && (d->flags & NVN_TEXTURE_FLAGS_ZCULL_SUPPORT_STENCIL);
+++    if (!has_depth && !has_stencil) return 0;
+++    uint64_t aliquots = (((uint64_t)d->width + 31) / 32) * (((uint64_t)d->height + 31) / 32) * (d->depth ? d->depth : 1);
+++    return (size_t)(aliquots * 32 + 32 + 192);
++ }
++ NVN(nvnTextureGetZCullStorageSize, size_t, const NVNtexture *t) { return zcull_size(&CTX(t)->d); }
++ static unsigned tex_swz(const tex_t *t) { return t->set_swz ? t->swz : 2u | 3u << 3 | 4u << 6 | 5u << 9; }   // the channel mapping: identity R G B A when TextureBuilderSetSwizzle was not called
++diff --git a/dm/gfx/tests/t_nvn.c b/dm/gfx/tests/t_nvn.c
++index 213124a..649f8a0 100644
++--- a/dm/gfx/tests/t_nvn.c
+++++ b/dm/gfx/tests/t_nvn.c
++@@ -2130,6 +2130,45 @@ int main(void) {
++         P(nvnTextureFinalize)(&texture); P(nvnMemoryPoolFinalize)(&pool);
++     }
++ 
+++    // ZCull storage size follows Tegra X1's non-adaptive formula (aliquots * 32 + 224) for depth/stencil targets and 0 for color.
+++    // Unity sizes its 1920x1080 swapchain pool as 4 * 0x870000 + align_4k(zcull), then allocates depth, ZCull, and three 64 KiB-aligned color targets.
+++    {
+++        NVNtextureBuilder b; NVNtexture depth_tex;
+++        static uint8_t storage[65536] __attribute__((aligned(16384)));
+++        NVNmemoryPoolBuilder pb; NVNmemoryPool pool;
+++        P(nvnMemoryPoolBuilderSetDefaults)(&pb); P(nvnMemoryPoolBuilderSetStorage)(&pb, storage, sizeof storage);
+++        P(nvnMemoryPoolInitialize)(&pool, &pb);
+++        P(nvnTextureBuilderSetDevice)(&b, &dev); P(nvnTextureBuilderSetDefaults)(&b);
+++        P(nvnTextureBuilderSetSize2D)(&b, 1920, 1080); P(nvnTextureBuilderSetFormat)(&b, NVN_FORMAT_RGBA8);
+++        P(nvnTextureBuilderSetFlags)(&b, NVN_TEXTURE_FLAGS_DISPLAY | NVN_TEXTURE_FLAGS_COMPRESSIBLE);
+++        size_t color_sz = P(nvnTextureBuilderGetStorageSize)(&b);
+++        size_t color_al = P(nvnTextureBuilderGetStorageAlignment)(&b);
+++        EXPECT("color target reports 0 ZCull storage", 0, P(nvnTextureBuilderGetZCullStorageSize)(&b));
+++        P(nvnTextureBuilderSetFormat)(&b, NVN_FORMAT_DEPTH24_STENCIL8);
+++        P(nvnTextureBuilderSetFlags)(&b, NVN_TEXTURE_FLAGS_COMPRESSIBLE);
+++        size_t depth_sz = P(nvnTextureBuilderGetStorageSize)(&b);
+++        size_t depth_al = P(nvnTextureBuilderGetStorageAlignment)(&b);
+++        size_t zcull_sz = P(nvnTextureBuilderGetZCullStorageSize)(&b);
+++        EXPECT("1920x1080 depth ZCull size matches Tegra X1 (0xffe0)", 0xffe0, zcull_sz);
+++        size_t pool_sz = (((((3 * ((color_sz + color_al - 1) & ~(color_al - 1)) + depth_al - 1) & ~(depth_al - 1)) + depth_sz + 0xfff) & ~(size_t)0xfff) + zcull_sz + 0xfff) & ~(size_t)0xfff;
+++        size_t color0 = (depth_sz + zcull_sz + color_al - 1) & ~(color_al - 1);
+++        EXPECT("Unity 1920x1080 swapchain pool sizes to 0x21d0000", 0x21d0000, pool_sz);
+++        EXPECT("all three 64 KiB-aligned color targets fit after depth + ZCull", 1, color0 + 3 * color_sz <= pool_sz);
+++        P(nvnTextureBuilderSetSize2D)(&b, 64, 64); P(nvnTextureBuilderSetStorage)(&b, &pool, 0);
+++        P(nvnTextureInitialize)(&depth_tex, &b);
+++        EXPECT("64x64 depth texture ZCull matches builder (352)", 352, P(nvnTextureGetZCullStorageSize)(&depth_tex));
+++        P(nvnTextureFinalize)(&depth_tex);
+++        P(nvnTextureBuilderSetTarget)(&b, NVN_TEXTURE_TARGET_2D_ARRAY); P(nvnTextureBuilderSetSize3D)(&b, 64, 64, 3);
+++        P(nvnTextureBuilderSetFormat)(&b, NVN_FORMAT_DEPTH32F);
+++        EXPECT("layered 64x64x3 depth ZCull scales with layers (608)", 608, P(nvnTextureBuilderGetZCullStorageSize)(&b));
+++        P(nvnTextureBuilderSetTarget)(&b, NVN_TEXTURE_TARGET_2D); P(nvnTextureBuilderSetSize2D)(&b, 64, 64);
+++        P(nvnTextureBuilderSetFormat)(&b, NVN_FORMAT_STENCIL8); P(nvnTextureBuilderSetFlags)(&b, 0);
+++        EXPECT("STENCIL8 without ZCULL_SUPPORT_STENCIL reports 0", 0, P(nvnTextureBuilderGetZCullStorageSize)(&b));
+++        P(nvnTextureBuilderSetFlags)(&b, NVN_TEXTURE_FLAGS_ZCULL_SUPPORT_STENCIL);
+++        EXPECT("STENCIL8 with ZCULL_SUPPORT_STENCIL reports 352", 352, P(nvnTextureBuilderGetZCullStorageSize)(&b));
+++        P(nvnMemoryPoolFinalize)(&pool);
+++    }
+++
++     // An untracked texture can reuse its upload until an ordered write or the next submission.
++     {
++         enum { bytes = 16 * 8 * 4 };
++diff --git a/docs/reference/nvn-objects.md b/docs/reference/nvn-objects.md
++index cca74c4..3f87371 100644
++--- a/docs/reference/nvn-objects.md
+++++ b/docs/reference/nvn-objects.md
++@@ -47,10 +47,11 @@ A game may tell NVN objects apart by their bytes, without an NVN call. A host re
++ 
++ ### Sizes the hardware never reports as 0 (ZCull save area)
++ 
++-- **Symptom:** sprites broke apart in some runs only, depending on the allocation order; buffers overlapped.
++-- **Cause:** host answers that size the game's own allocations count too. A size the hardware never reports as 0 must not be 0 on the host, even where the host needs no memory: Cuphead (Unity 2017.4) allocates each depth target's ZCull save area from its NVN pool allocator, which gives a zero-size request the offset of a live block. Its map of allocations then lost that block, and freeing it later released a garbage-sized range.
++-- **Fix:** the host never reports a ZCull storage size of 0 (`hle_nvn.c` `zcull_size`).
++-- **Found on:** [Cuphead](../../dm/games/0100A5C00D162000/README.md). Found by tracking the allocator from observation gates (`OBS` in its `patches.py`) on its free-list push and after its map insert, checking at every event that each block allocated so far was still in the game's map.
+++- **Symptom:** sprites broke apart in some runs only, depending on the allocation order, with overlapping buffers (Cuphead); or a first-frame crash in `tex_init_fill` (`CRASH sig=10`) one byte before a swapchain memory pool when a Unity game's allocator returns offset `−1` for the third 1920×1080 compressible swapchain color target (SULFUR).
+++- **Cause:** host answers that size the game's own allocations count even where the host never touches the memory. Cuphead (Unity 2017.4) allocates each depth target's ZCull save area from its NVN pool allocator, which gave a zero-size request the offset of a live block and corrupted its allocation map. The placeholder 8 bytes per 32×32 tile returned `0x4000` (16 KiB) for a 1920×1080 depth buffer instead of Tegra X1's `0xffe0`: Unity sizes its swapchain pool as `4 × 0x870000 + align_4k(zcull)` (`0x21c4000`) and then allocates depth (`+0`), ZCull (`+0x870000..0x874000`), and three 64 KiB-aligned compressible color targets (`+0x880000`, `+0x10f0000`, third overflows `0x21c4000` → offset `−1`). Disassembling Switch 1's native NVN1 driver (`0100B04011742000` SDK 11 and `0100965017338000` SDK 17.5.9) confirms compressible alignment is 64 KiB (`NVN_DEVICE_INFO_MEMORY_POOL_PAGE_SIZE`) on NVN1 as well as NVN2, and gives the exact non-adaptive ZCull formula (`sdk+0x468fa0` / `0x49a010`, identical on NVN2 `sdk+0x5ec120`): `ceil(w / 32) × ceil(h / 32) × layers × 32 + 224` (`0xffe0` for 1920×1080, which rounds to `0x10000` so Unity sizes the pool to `0x21d0000` and all three color targets fit to the exact byte).
+++- **Fix:** `zcull_size` (`dm/gfx/nvn/hle_nvn.c`) computes NVN's Tegra X1 non-adaptive ZCull formula (`aliquots * 32 + 224`) for depth formats (`DEPTH16..DEPTH32F_STENCIL8`) and `STENCIL8` with `NVN_TEXTURE_FLAGS_ZCULL_SUPPORT_STENCIL`, and `0` for other formats.
+++- **Check:** `t_nvn` checks `GetZCullStorageSize` on builder and texture for 1920×1080 depth (`0xffe0`), Unity's exact 1920×1080 swapchain pool fit with 64 KiB compressible alignment, layered depth, `STENCIL8` with and without `ZCULL_SUPPORT_STENCIL`, and color (`0`).
+++- **Found on:** [Cuphead](../../dm/games/0100A5C00D162000/README.md) (tracked via `OBS` in its `patches.py`); SULFUR (`01007A101AD02000`, SDK 22.2.13, provisional profile, reported in [PR #4528](https://github.com/seedds/nxnative/pull/4528)). Open: live retest on SULFUR; adaptive ZCull (`NVN_TEXTURE_FLAGS_ADAPTIVE_ZCULL`) still uses the non-adaptive formula.
++ 
++ ## Builder and state defaults
++ 
+diff --git a/patches/series b/patches/series
+index 08d30076..719b9ddb 100644
+--- a/patches/series
++++ b/patches/series
+@@ -37,6 +37,7 @@
+ 0089-tools-arm32-xlate-use-binary-stdin-and-lf-fixups.patch
+ 0090-tools-romfs-image-include-supplemental-gl-shader.patch
+ 0091-cheats-support-16-kb-rx-tail-page-code-caves-and.patch
++0092-nvn-textures-compute-nvn-zcull-storage-size-with.patch
+ 0094-ios-shell-driven-external-display-modes.patch
+ 0095-build-reuse-stamped-defaults-romfs.patch
+ 0096-ios-keep-external-display-phone-blank-with-a-con.patch
+diff --git a/release-notes/v1.5.8.md b/release-notes/v1.5.8.md
+new file mode 100644
+index 00000000..f3c1c750
+--- /dev/null
++++ b/release-notes/v1.5.8.md
+@@ -0,0 +1,41 @@
++**v1.5.8: Unity Texture Crash Fix, iOS Multi-Game Return Fix & Windows Oodle/GBK Hotfix / Unity 纹理闪退修复、iOS 连续切换游戏修复与 Windows Oodle/GBK 热修**
++
++## English
++
++**Fixed**
++- **Unity texture initialization out-of-bounds crash**: Backports upstream `seedds/nxnative@1bc744425` as `patches/0092` so `nvn_zcull_size` uses the hardware slice alignment while keeping `DMSH_CHAIN` unchanged (`e467dfaeb0f3`), fixing boot crashes in Unity titles without forcing shader cache rebuilds for `v1.5.6` / `v1.5.7` builds (#2021, #2035)
++- **iOS shared shell crash when starting a second game after returning to the library**: Updates `SegSnap.h` to skip Objective-C and Swift class and metaclass objects in `__DATA,__data` during teardown restore so returning from one game and launching another no longer aborts with `Cycle in class list` (#2022 by @Mach-Chan)
++- **Windows Oodle Legacy LZNA / Visual Concepts `shader split` failures**: Aligns `oodle_emu.py` with upstream `hle_oodle.c` bit-63 `legacy_lzna` and `fuzzSafe` handling plus the `OODLE ERROR : OodleLZ_Decompress` redirect signature, and stops `driver.py` from clearing the Oodle callback on `decoder_sources`, DLC packs, or probe errors (#2035)
++- **Simplified Chinese Windows GBK decoding crashes and MSBuild watchdog kills**: Passes `-nodeReuse:false`, `-p:UseSharedCompilation=false`, `MSBUILDDISABLENODEREUSE=1`, and `DOTNET_CLI_UI_LANGUAGE=en` to Windows `dotnet` build and publish steps, sets `PYTHONIOENCODING=utf-8:replace`, adds `errors='replace'` across all text-mode `subprocess` calls in `frontend-qt/nspb_qt/`, and locks all three guarantees with CI contract tests (#2017, #2035, #2036)
++
++**Known issues**
++- **Hardware verification pending on RC**: `v1.5.8-rc1` awaits physical Mac/iPhone validation of patch `0092` on affected Unity titles, consecutive multi-game shared-shell switching for #2022, and physical Windows build verification before promoting to final `v1.5.8`
++- **Windows in-app self-updater file replacement**: Item 4 of #2017 remains open and is not changed in this release (#2017)
++- **First launch rebuilds NVN shader caches only from v1.5.5 or older**: Upgrading from `v1.5.6` or `v1.5.7` keeps the same `DMSH_CHAIN` (`e467dfaeb0f3`), while older builds compile once on first launch (#449, #1996)
++- **Physical NFC card reading is not included on iOS**: Reading physical NTAG215 Amiibo tags via CoreNFC requires a paid Apple Developer `NFC TAG` entitlement that breaks free 7-day signing and sideloading, so iOS loads virtual `.bin` cards through the in-game gear menu instead (#1740)
++
++**Requires**
++- iOS or iPadOS 26 or later
++- On Mac for NVN games: Xcode 27.2 and macOS 26.6 or later
++
++## 中文
++
++**修复**
++- **Unity 游戏启动纹理初始化内存越界闪退**：单点回移植上游 `seedds/nxnative@1bc744425` 为补丁 `0092`，以硬件切片对齐方式计算 `nvn_zcull_size` 并保持着色器链 `DMSH_CHAIN`（`e467dfaeb0f3`）不变，修复多款 Unity 游戏在 `v1.5.7` 启动闪退的同时免除 `v1.5.6` / `v1.5.7` 玩家重编着色器缓存（#2021、#2035）
++- **iOS 共享壳退回书架后再启动下一款游戏闪退**：更新 `SegSnap.h` 在还原 `__DATA,__data` 时跳过 Swift 与 Objective-C 类和元类对象，彻底修复游戏退出返回书架后不杀进程连续启动下一款游戏触发 `Cycle in class list` 崩溃的问题（#2022，@Mach-Chan）
++- **Windows 端 Oodle Legacy LZNA / Visual Concepts 游戏 `shader split` 报 `set DM_OODLE_HOST`**：使 `oodle_emu.py` 对齐上游 `hle_oodle.c` 的 63 位 `legacy_lzna` 标志、`fuzzSafe` 处理与 `OODLE ERROR : OodleLZ_Decompress` 重定向特征，并修复 `driver.py` 在 `decoder_sources`、DLC 包或探测异常时误清 Oodle 回调的问题（#2035）
++- **简体中文 Windows GBK 解码崩溃与 MSBuild 看门狗误杀**：为 Windows 端 `dotnet` 构建与发布步骤统一添加 `-nodeReuse:false`、`-p:UseSharedCompilation=false`、`MSBUILDDISABLENODEREUSE=1` 与 `DOTNET_CLI_UI_LANGUAGE=en`，配置 `PYTHONIOENCODING=utf-8:replace`，为 `frontend-qt/nspb_qt/` 全仓文本模式子进程调用补齐 `errors='replace'`，并通过永久 CI 契约单测锁死（#2017、#2035、#2036）
++
++**已知问题**
++- **候选版待物理真机验收**：`v1.5.8-rc1` 尚待在物理 Mac/iPhone 复测补丁 `0092` 的受影响 Unity 游戏与 #2022 共享壳连续切游戏回归，以及在物理 Windows 实测构建链路后再发布正式版 `v1.5.8`
++- **Windows 端应用内自更新器替换文件问题**：#2017 第 4 项仍待后续修复，本版未改动自更新逻辑（#2017）
++- **仅从 v1.5.5 或更早版本升级后首次启动会重编 NVN 着色器缓存**：从 `v1.5.6` / `v1.5.7` 升级共用同一 `DMSH_CHAIN`（`e467dfaeb0f3`）无需重编，更早版本首次启动会重新编译一次（#449、#1996）
++- **iOS 端不接入实体 CoreNFC 刷卡**：调用 CoreNFC 读取实体 NTAG215 Amiibo 需付费 Apple 开发者账号的 `NFC TAG` 权限，会破坏免费 7 天签名与侧载安装，iOS 端统一通过局内齿轮菜单加载虚拟 `.bin` 卡片（#1740）
++
++**系统要求**
++- iOS 或 iPadOS 26 或更新版本
++- Mac 端构建 NVN 游戏需要 Xcode 27.2 及 macOS 26.6 或更新版本
++
++---
++
++**Install:** download `NX2Apple-macOS-arm64.zip` (Mac) or `NX2Apple-windows-x64.zip` (Windows). 中文：Mac 下载 `NX2Apple-macOS-arm64.zip` 解压拖进「应用程序」，Windows 下载 `NX2Apple-windows-x64.zip` 解压运行。
+diff --git a/tools/tests/test_seg_snap.py b/tools/tests/test_seg_snap.py
+index 0e82eee8..4bf6a993 100644
+--- a/tools/tests/test_seg_snap.py
++++ b/tools/tests/test_seg_snap.py
+@@ -168,7 +168,7 @@ class MachOSegSnapTests(unittest.TestCase):
+                                capture_output=True, text=True)
+         self.assertEqual(r_lib.returncode, 0, r_lib.stderr)
+ 
+-        r_host = subprocess.run(['clang', '-O1', '-Wall', '-Werror', f'-I{SHELL_APP_DIR}', str(host_c), '-o', str(host)],
++        r_host = subprocess.run(['clang', '-O1', '-Wall', '-Werror', f'-I{SHELL_APP_DIR}', str(host_c), '-lobjc', '-o', str(host)],
+                                 capture_output=True, text=True)
+         self.assertEqual(r_host.returncode, 0, r_host.stderr)
+ 
+@@ -236,7 +236,7 @@ class MachOSegSnapTests(unittest.TestCase):
+                                capture_output=True, text=True)
+         self.assertEqual(r_lib.returncode, 0, r_lib.stderr)
+ 
+-        r_host = subprocess.run(['clang', '-O1', '-Wall', '-Werror', f'-I{SHELL_APP_DIR}', str(host_c), '-o', str(host)],
++        r_host = subprocess.run(['clang', '-O1', '-Wall', '-Werror', f'-I{SHELL_APP_DIR}', str(host_c), '-lobjc', '-o', str(host)],
+                                 capture_output=True, text=True)
+         self.assertEqual(r_host.returncode, 0, r_host.stderr)
+ 
+@@ -244,5 +244,100 @@ class MachOSegSnapTests(unittest.TestCase):
+         self.assertEqual(r_run.returncode, 0, r_run.stderr)
+ 
+ 
++@unittest.skipUnless(sys.platform == 'darwin' and shutil.which('clang') and shutil.which('swiftc'), 'needs macOS swiftc')
++class SwiftClassSegSnapTests(unittest.TestCase):
++    """Return to the library from a dylib with Swift classes, then use the runtime the way the next game does."""
++
++    DYLIB_SWIFT = """\
++    import ObjectiveC
++
++    // Swift puts both class objects of Session into __DATA,__data.
++    final class Session {
++        static let shared = Session()
++        var runs: Int32 = 0
++    }
++
++    // Only the metaclass of an NSObject subclass is in __DATA,__data.
++    final class Panel: NSObject {}
++
++    @_cdecl("game_run") public func gameRun() -> Int32 {
++        _ = Panel()
++        Session.shared.runs += 1
++        return Session.shared.runs
++    }
++    """
++
++    HOST_C = """\
++    #include "SegSnap.h"
++    #include <dlfcn.h>
++    #include <stdio.h>
++
++    static int in_data(const DmSegSnap *s, const void *p) {
++        return (const uint8_t *)p >= s->data_ptr && (const uint8_t *)p < s->data_ptr + s->data_sz;
++    }
++
++    int main(int argc, char **argv) {
++        if (argc != 2) return 1;
++        void *h = dlopen(argv[1], RTLD_LAZY | RTLD_LOCAL);
++        if (!h) {
++            fprintf(stderr, "dlopen: %s\\n", dlerror());
++            return 2;
++        }
++        int (*run)(void) = (int (*)(void))dlsym(h, "game_run");
++        Dl_info info;
++        if (!run || !dladdr((const void *)run, &info) || !info.dli_fbase) return 3;
++
++        DmSegSnap seg;
++        dm_seg_snap_save((const struct mach_header_64 *)info.dli_fbase, "__DATA", &seg);
++
++        Class session = objc_getClass("_TtC4Game7Session");
++        Class panel = objc_getClass("_TtC4Game5Panel");
++        if (!in_data(&seg, session) || !in_data(&seg, object_getClass((id)session))) return 4;
++        if (in_data(&seg, panel) || !in_data(&seg, object_getClass((id)panel))) return 5;
++
++        Class bases[2] = { session, panel };
++        Method m = class_getInstanceMethod(objc_getClass("NSObject"), sel_registerName("description"));
++        for (int round = 0; round < 3; round++) {
++            if (run() != 1 || run() != 2) return 6; // the game's own statics start afresh each time
++            dm_seg_snap_restore(&seg);
++            free(objc_copyClassList(NULL)); // sets up every class that looks unused
++            method_setImplementation(m, method_getImplementation(m)); // walks the class tree, as Metal does
++            for (int i = 0; i < 2; i++) { // a subclass joins the class and the metaclass, as key-value observing does
++                char name[32];
++                snprintf(name, sizeof name, "Sub%d_%d", round, i);
++                Class sub = objc_allocateClassPair(bases[i], name, 0);
++                if (!sub) return 7;
++                objc_registerClassPair(sub);
++            }
++        }
++        dm_seg_snap_free(&seg);
++        return 0;
++    }
++    """
++
++    def test_restore_keeps_class_objects_of_the_runtime(self):
++        root = Path(tempfile.mkdtemp(prefix='test_swift_segsnap_')).resolve()
++        self.addCleanup(shutil.rmtree, root)
++
++        game_swift = root / 'game.swift'
++        dylib = root / 'libgame.dylib'
++        host_c = root / 'host.c'
++        host = root / 'host'
++
++        game_swift.write_text(textwrap.dedent(self.DYLIB_SWIFT), encoding='utf-8')
++        host_c.write_text(textwrap.dedent(self.HOST_C), encoding='utf-8')
++
++        r_lib = subprocess.run(['swiftc', '-Onone', '-emit-library', '-module-name', 'Game', str(game_swift), '-o', str(dylib)],
++                               capture_output=True, text=True, cwd=root)
++        self.assertEqual(r_lib.returncode, 0, r_lib.stderr)
++
++        r_host = subprocess.run(['clang', '-O1', '-Wall', '-Werror', f'-I{SHELL_APP_DIR}', str(host_c), '-lobjc', '-o', str(host)],
++                                capture_output=True, text=True)
++        self.assertEqual(r_host.returncode, 0, r_host.stderr)
++
++        r_run = subprocess.run([str(host), str(dylib)], capture_output=True, text=True, timeout=60)
++        self.assertEqual(r_run.returncode, 0, r_run.stderr)
++
++
+ if __name__ == '__main__':
+     unittest.main()
