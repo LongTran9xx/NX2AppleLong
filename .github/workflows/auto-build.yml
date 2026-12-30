@@ -1,0 +1,65 @@
+name: Auto build (tự chạy lại)
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Nhánh cần build
+        default: port-v1.5.5-final
+        required: true
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: auto-build
+  cancel-in-progress: true
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ inputs.branch }}
+      WF: build-qt.yml
+    steps:
+      - name: Build và tự chạy lại khi không có máy nhận job
+        run: |
+          latest() { gh run list --workflow "$WF" --branch "$BRANCH" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId // 0'; }
+          old=$(latest)
+          gh workflow run "$WF" --ref "$BRANCH"
+          id=$old
+          for _ in $(seq 30); do
+            sleep 10
+            id=$(latest)
+            [ "$id" != "$old" ] && break
+          done
+          [ "$id" != "$old" ] || { echo "Không tìm thấy lần build vừa tạo"; exit 1; }
+          echo "Lần build: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$id"
+
+          attempt=1
+          while true; do
+            read -r status result now < <(gh api "repos/$GH_REPO/actions/runs/$id" --jq '"\(.status) \(.conclusion) \(.run_attempt)"' || echo "unknown null 0")
+            if [ "$status" != completed ] || [ "$now" -lt "$attempt" ]; then
+              sleep 60
+              continue
+            fi
+            if [ "$result" = success ]; then
+              echo "Build xong. Tải file ở mục Artifacts của lần build."
+              exit 0
+            fi
+            # Chỉ chạy lại khi mọi job hỏng đều chưa chạy được bước nào (không có máy nhận)
+            ran=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select((.steps | length) > 0)] | length')
+            if [ "$ran" != 0 ]; then
+              echo "Build lỗi thật (không phải do chờ máy). Mở link trên để xem log."
+              exit 1
+            fi
+            if [ "$attempt" -ge 30 ]; then
+              echo "Đã thử 30 lần vẫn không có máy."
+              exit 1
+            fi
+            attempt=$((attempt + 1))
+            echo "Không có máy nhận job, chạy lại lần $attempt..."
+            sleep 60
+            gh run rerun "$id" --failed || gh run rerun "$id"
+            sleep 30
+          done
